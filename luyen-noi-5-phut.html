@@ -1,0 +1,1309 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Không gian Ôn tập Vấn đáp 5 Phút — HIS 2061 (13/01/2027)</title>
+    <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('his2061_hub_theme');
+        var dark = t === 'dark' || (!t && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        if (dark) document.documentElement.classList.add('dark');
+      } catch (e) {}
+    })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --card: #ffffff;
+      --content: #f1f5f9;
+      --sidebar: #ffffff;
+      --border: #e2e8f0;
+      --card-border: #e2e8f0;
+      --foreground: #0f172a;
+      --muted-foreground: #64748b;
+      --placeholder: #94a3b8;
+      --code-foreground: #0f172a;
+      --primary: #4f46e5;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #1e293b;
+      --accent: #6366f1;
+      --link: #4f46e5;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+      --chart-1: #4f46e5; --chart-2: #0ea5e9; --chart-3: #10b981; --chart-4: #f59e0b; --chart-5: #ef4444; --chart-6: #8b5cf6;
+      color-scheme: light;
+    }
+    html.dark {
+      --background: #0b1120;
+      --card: #111827;
+      --content: #1e293b;
+      --sidebar: #111827;
+      --border: #273449;
+      --card-border: #1f2937;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --code-foreground: #e2e8f0;
+      --primary: #818cf8;
+      --primary-foreground: #0b1120;
+      --secondary: #1e293b;
+      --secondary-foreground: #e2e8f0;
+      --accent: #818cf8;
+      --link: #818cf8;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #818cf8; --chart-2: #38bdf8; --chart-3: #34d399; --chart-4: #fbbf24; --chart-5: #f87171; --chart-6: #a78bfa;
+      color-scheme: dark;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+  </style>
+  <style>
+    .script-body { line-height: 1.8; }
+    .kw-highlight {
+      font-weight: 700;
+      color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 10%, transparent);
+      padding: 0 3px;
+      border-radius: 3px;
+    }
+    .pause-pipe {
+      font-weight: 700;
+      color: var(--error);
+      margin: 0 4px;
+      user-select: none;
+    }
+    .cloze-dim .prose-frag {
+      color: transparent;
+      background: color-mix(in srgb, var(--muted-foreground) 16%, transparent);
+      border-radius: 3px;
+      user-select: none;
+      transition: color 0.18s ease, background 0.18s ease;
+    }
+    .cloze-dim.revealed .prose-frag {
+      color: var(--foreground);
+      background: transparent;
+      user-select: auto;
+    }
+    .seg-active {
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 22%, transparent);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--card)]/92 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 h-12 flex items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <a href="./index.html" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] font-semibold no-underline text-[var(--foreground)]">← Hub</a>
+        <a href="./moc-thoi-gian.html" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg no-underline transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">⚡ Mốc thời gian</a>
+        <a href="./noi-tu-luan-diem.html" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg no-underline transition text-[var(--muted-foreground)] hover:text-[var(--foreground)]">🧩 Nối từ</a>
+        <a href="./luyen-noi-5-phut.html" class="whitespace-nowrap px-2.5 py-1.5 rounded-lg no-underline transition bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">🗣️ Nói 5 phút</a>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden sm:inline text-[var(--muted-foreground)]">Tác giả: <strong class="text-[var(--foreground)]">Phượng Tiến Quang</strong></span>
+        <button id="hub-theme-toggle" title="Chuyển Sáng / Tối" class="w-8 h-8 rounded-lg bg-[var(--content)] border border-[var(--border)] hover:border-[var(--primary)] flex items-center justify-center cursor-pointer">🌓</button>
+      </div>
+    </div>
+  </div>
+  <div id="app" class="max-w-7xl mx-auto px-3 sm:px-5 py-3 sm:py-4 space-y-4">
+
+    <!-- TOP HEADER -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-[var(--muted-foreground)] font-medium">
+            <span>HIS 2061 • Khoa Lịch sử — ĐH KHXH&amp;NV</span>
+            <span>•</span>
+            <span id="countdown-badge" class="font-semibold text-[var(--primary)]">Đang tính ngày thi...</span>
+          </div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight mt-0.5">
+            Phòng Luyện Vấn Đáp 5 Phút — 20 Kịch Bản Chính Thức
+          </h1>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs flex items-center gap-2">
+            <span class="text-[var(--muted-foreground)]">Thuần thục:</span>
+            <span id="mastery-counter" class="font-bold text-[var(--success)] tabular-nums">0/20</span>
+          </div>
+          <button id="btn-random-top" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold hover:opacity-90 active:scale-95 transition cursor-pointer">
+            🎲 Bốc thăm phòng thi
+          </button>
+        </div>
+      </div>
+
+      <!-- NAVIGATION TABS -->
+      <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2 border-t border-[var(--card-border)]">
+        <button data-tab="studio" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+          🎤 Luyện Nói 5 Phút
+        </button>
+        <button data-tab="followups" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+          ⚡ Hỏi Phụ 30 Giây (40)
+        </button>
+        <button data-tab="quiz" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+          🌙 Đấu Trường Đính Chính &amp; Niên Biểu
+        </button>
+        <button data-tab="roadmap" class="tab-btn whitespace-nowrap px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer">
+          📅 Lộ Trình &amp; Tiến Độ
+        </button>
+      </nav>
+    </header>
+
+    <!-- ==================== TAB 1: STUDIO 5 PHÚT ==================== -->
+    <section id="view-studio" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- LEFT LIST (Desktop always visible; Mobile toggleable) -->
+      <aside id="studio-sidebar" class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wide text-[var(--muted-foreground)]">20 Kịch bản chuẩn 5 phút</span>
+          <button id="btn-hide-list-mobile" class="lg:hidden px-2 py-1 rounded text-xs bg-[var(--secondary)] text-[var(--secondary-foreground)]">
+            Xem kịch bản →
+          </button>
+        </div>
+
+        <input id="search-input" type="text" placeholder="Tìm nhanh câu, nhân vật, niên đại..."
+          class="w-full px-3 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]" />
+
+        <div class="flex flex-wrap gap-1">
+          <button data-filter="all" class="filter-btn px-2 py-1 rounded-md text-xs font-medium cursor-pointer">Tất cả (20)</button>
+          <button data-filter="nhomA" class="filter-btn px-2 py-1 rounded-md text-xs font-medium cursor-pointer">Nhóm A Mới (5)</button>
+          <button data-filter="nhomB" class="filter-btn px-2 py-1 rounded-md text-xs font-medium cursor-pointer">Nhóm B Sâu (4)</button>
+          <button data-filter="nhomC" class="filter-btn px-2 py-1 rounded-md text-xs font-medium cursor-pointer">Nhóm C (11)</button>
+          <button data-filter="todo" class="filter-btn px-2 py-1 rounded-md text-xs font-medium cursor-pointer">Chưa thuộc</button>
+        </div>
+
+        <div id="question-list" class="space-y-1.5 max-h-[68vh] overflow-y-auto pr-1"></div>
+      </aside>
+
+      <!-- RIGHT TELEPROMPTER & TIMER WORKSPACE -->
+      <main id="studio-main" class="lg:col-span-8 space-y-3 min-w-0">
+
+        <!-- Mobile quick switcher bar -->
+        <div class="flex lg:hidden items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-xl px-3 py-2">
+          <button id="btn-show-list-mobile" class="px-2.5 py-1 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold">
+            ← Danh sách 20 câu
+          </button>
+          <div class="flex items-center gap-1.5">
+            <button id="btn-prev-mob" class="px-2 py-1 rounded-lg border border-[var(--border)] text-xs">◀</button>
+            <span id="mob-q-indicator" class="text-xs font-bold tabular-nums">Câu 1/20</span>
+            <button id="btn-next-mob" class="px-2 py-1 rounded-lg border border-[var(--border)] text-xs">▶</button>
+          </div>
+        </div>
+
+        <!-- TIMER + PACING CONTROL DECK -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 sm:p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div id="timer-display" class="font-mono text-2xl sm:text-3xl font-bold tabular-nums tracking-tight text-[var(--foreground)]">
+                00:00
+              </div>
+              <div class="space-y-0.5">
+                <div id="timer-phase-label" class="text-xs font-semibold text-[var(--primary)]">Sẵn sàng bấm giờ 5:00</div>
+                <div id="timer-best-record" class="text-xs text-[var(--muted-foreground)]">Chưa có kỷ lục cho câu này</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btn-timer-toggle" class="px-3.5 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold hover:opacity-90 cursor-pointer">
+                ▶ Bắt đầu nói
+              </button>
+              <button id="btn-timer-reset" class="px-2.5 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-medium cursor-pointer">
+                ↻ Đặt lại
+              </button>
+              <button id="btn-timer-save" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] text-xs font-semibold text-[var(--success)] hover:bg-[var(--content)] cursor-pointer">
+                ✓ Lưu lượt nói
+              </button>
+              <select id="timer-target-select" class="px-2 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs text-[var(--foreground)] cursor-pointer">
+                <option value="300">Mốc 5:00 (Chuẩn)</option>
+                <option value="180">Mốc 3:00 (Cắt khẩn cấp)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Progress bar with segment markers -->
+          <div class="space-y-1">
+            <div class="w-full h-2.5 rounded-full bg-[var(--content)] border border-[var(--border)] overflow-hidden">
+              <div id="timer-progress-bar" class="h-full rounded-full transition-all duration-300" style="width:0%; background: var(--primary);"></div>
+            </div>
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)] font-mono tabular-nums">
+              <span>0:00 Mở đầu</span>
+              <span>0:30 Khung xương</span>
+              <span>4:20 Chốt</span>
+              <span>5:00 Đích</span>
+            </div>
+          </div>
+
+          <!-- 3 ACTIVE RECALL MODES -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-xs font-semibold text-[var(--muted-foreground)]">Chế độ não bộ:</span>
+              <button data-recall="full" class="recall-btn px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer">👁️ 1. Nguyên văn</button>
+              <button data-recall="cloze" class="recall-btn px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer">🧠 2. Chỉ Từ khóa vàng</button>
+              <button data-recall="blind" class="recall-btn px-2.5 py-1 rounded-md text-xs font-semibold cursor-pointer">🎤 3. Phòng thi thật</button>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-xs text-[var(--muted-foreground)]">Trạng thái:</span>
+              <select id="status-select" class="px-2 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] text-xs font-semibold text-[var(--foreground)] cursor-pointer">
+                <option value="new">⚪ Chưa học</option>
+                <option value="learning">🟡 Đang luyện</option>
+                <option value="mastered">🟢 Thuần thục ≤5p</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SCRIPT CARD -->
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="space-y-1.5 pb-3 border-b border-[var(--card-border)]">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span id="q-tier-badge" class="px-2 py-0.5 rounded-md text-xs font-bold"></span>
+                <span id="q-cluster-badge" class="text-xs text-[var(--muted-foreground)] font-medium"></span>
+              </div>
+              <span id="q-length-badge" class="text-xs font-mono font-semibold text-[var(--primary)]"></span>
+            </div>
+            <h2 id="q-title" class="text-base sm:text-lg font-bold leading-snug"></h2>
+            <p id="recall-hint-banner" class="hidden text-xs text-[var(--muted-foreground)] bg-[var(--content)] border border-[var(--border)] rounded-lg px-3 py-1.5"></p>
+          </div>
+
+          <!-- SEGMENTS CONTAINER -->
+          <div id="segments-container" class="space-y-3"></div>
+
+          <!-- ERRATA CALLOUT -->
+          <div id="errata-box" class="hidden rounded-lg border-l-4 border-[var(--warning)] bg-[var(--content)] p-3 space-y-1">
+            <div class="text-xs font-bold text-[var(--warning)] uppercase">⚠ Cảnh báo đính chính — Tránh nói nhầm trong phòng thi</div>
+            <p id="errata-text" class="text-xs sm:text-sm leading-relaxed"></p>
+          </div>
+
+          <!-- QUICK INLINE FOLLOW-UPS FOR THIS QUESTION -->
+          <div class="pt-2 border-t border-[var(--card-border)] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <h3 class="text-xs font-bold uppercase tracking-wide text-[var(--error)]">Câu hỏi phụ hội đồng của câu này (Trả lời 20–30 giây)</h3>
+              <button id="btn-jump-q-fu" class="text-xs text-[var(--link)] font-medium hover:underline cursor-pointer">Luyện Flashcard 30s →</button>
+            </div>
+            <div id="inline-followups" class="space-y-2"></div>
+          </div>
+
+          <!-- RUBRIC 10-POINT SELF-SCORING -->
+          <details class="rounded-lg bg-[var(--content)] border border-[var(--border)] p-3">
+            <summary class="text-xs font-bold cursor-pointer flex items-center justify-between">
+              <span>📋 Tự chấm Rubric 10 điểm sau khi luyện nói</span>
+              <span id="rubric-score-badge" class="font-mono text-[var(--primary)]">Chưa chấm</span>
+            </summary>
+            <div class="mt-3 space-y-2 text-xs">
+              <label class="flex items-center justify-between gap-2 cursor-pointer">
+                <span><input type="checkbox" class="rubric-chk mr-2 accent-[var(--primary)]" data-pts="1.0" />1. Mở đầu đĩnh đạc, báo rõ bố cục trong 30 giây</span>
+                <span class="font-mono font-bold">+1,0đ</span>
+              </label>
+              <label class="flex items-center justify-between gap-2 cursor-pointer">
+                <span><input type="checkbox" class="rubric-chk mr-2 accent-[var(--primary)]" data-pts="3.0" />2a. Nêu đủ các vế câu hỏi, đúng hệ thống luận điểm xương sống</span>
+                <span class="font-mono font-bold">+3,0đ</span>
+              </label>
+              <label class="flex items-center justify-between gap-2 cursor-pointer">
+                <span><input type="checkbox" class="rubric-chk mr-2 accent-[var(--primary)]" data-pts="2.0" />2b. Bật chuẩn niên đại, số liệu vàng &amp; ít nhất 1 dẫn chứng sử liệu gốc</span>
+                <span class="font-mono font-bold">+2,0đ</span>
+              </label>
+              <label class="flex items-center justify-between gap-2 cursor-pointer">
+                <span><input type="checkbox" class="rubric-chk mr-2 accent-[var(--primary)]" data-pts="1.5" />3. Chốt đánh giá hai mặt khách quan &amp; không quá giờ 5 phút</span>
+                <span class="font-mono font-bold">+1,5đ</span>
+              </label>
+              <label class="flex items-center justify-between gap-2 cursor-pointer">
+                <span><input type="checkbox" class="rubric-chk mr-2 accent-[var(--primary)]" data-pts="1.5" />4. Trả lời thẳng trọng tâm 2 câu hỏi phụ trong 20–30 giây/câu</span>
+                <span class="font-mono font-bold">+1,5đ</span>
+              </label>
+              <label class="flex items-center justify-between gap-2 cursor-pointer">
+                <span><input type="checkbox" class="rubric-chk mr-2 accent-[var(--primary)]" data-pts="1.0" />5. Không mắc lỗi đính chính sử liệu, giọng rõ &amp; giao tiếp mắt tự tin</span>
+                <span class="font-mono font-bold">+1,0đ</span>
+              </label>
+              <div class="pt-2 border-t border-[var(--card-border)] flex items-center justify-between">
+                <span id="rubric-verdict" class="font-semibold text-[var(--muted-foreground)]">Tích các tiêu chí bạn vừa đạt được</span>
+                <button id="btn-save-rubric" class="px-3 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">Lưu điểm câu này</button>
+              </div>
+            </div>
+          </details>
+
+          <!-- BOTTOM PREV/NEXT -->
+          <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)]">
+            <button id="btn-prev-q" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold cursor-pointer">← Câu trước</button>
+            <span id="footer-q-pos" class="text-xs font-mono text-[var(--muted-foreground)]">Câu 1 / 20</span>
+            <button id="btn-next-q" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold cursor-pointer">Câu tiếp →</button>
+          </div>
+        </article>
+      </main>
+    </section>
+
+    <!-- ==================== TAB 2: 40 FOLLOW-UP FLASHCARDS (30s) ==================== -->
+    <section id="view-followups" class="hidden space-y-4">
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold">Phản xạ 40 Câu Hỏi Phụ Hội Đồng (Giới hạn 30 giây/câu)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Đọc câu hỏi → bấm đồng hồ 30 giây → tự trả lời thành tiếng theo công thức "Chốt thẳng + 2 luận cứ" → lật thẻ kiểm tra.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <select id="fu-filter" class="px-2.5 py-1.5 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-medium text-[var(--foreground)] cursor-pointer">
+              <option value="all">Tất cả 40 câu hỏi phụ</option>
+              <option value="nhomA">Chỉ 5 câu Nhóm A Mới (10 thẻ)</option>
+              <option value="nhomB">Chỉ 4 câu Nhóm B Sâu (8 thẻ)</option>
+              <option value="weak">Chỉ thẻ cần luyện lại</option>
+              <option value="current">Chỉ câu đang học ở Studio</option>
+            </select>
+            <button id="btn-fu-shuffle" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold cursor-pointer">🔀 Trộn thẻ</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-4 max-w-3xl mx-auto">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span id="fu-meta" class="font-bold text-[var(--primary)]">Thẻ 1 / 40</span>
+          <div class="flex items-center gap-2">
+            <span id="fu-countdown" class="font-mono text-base font-bold tabular-nums px-2.5 py-0.5 rounded-md bg-[var(--content)] border border-[var(--border)]">30s</span>
+            <button id="btn-fu-timer" class="px-2.5 py-1 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold cursor-pointer">▶ Bấm 30s</button>
+          </div>
+        </div>
+
+        <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-4 sm:p-5 space-y-2">
+          <div class="text-xs font-bold uppercase text-[var(--error)]">Giảng viên hỏi xoáy:</div>
+          <div id="fu-question" class="text-base sm:text-lg font-bold leading-relaxed"></div>
+        </div>
+
+        <div id="fu-answer-wrap" class="hidden rounded-xl border-l-4 border-[var(--success)] bg-[var(--content)] p-4 space-y-1.5">
+          <div class="text-xs font-bold uppercase text-[var(--success)]">Lời đáp mẫu chuẩn lễ phép (20–30 giây):</div>
+          <div id="fu-answer" class="text-sm leading-relaxed"></div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--card-border)]">
+          <button id="btn-fu-reveal" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">
+            👁️ Lật xem lời đáp mẫu
+          </button>
+          <div class="flex items-center gap-2">
+            <button id="btn-fu-weak" class="px-3 py-2 rounded-lg border border-[var(--warning)] text-[var(--warning)] text-xs font-semibold cursor-pointer">↻ Luyện lại</button>
+            <button id="btn-fu-ok" class="px-3 py-2 rounded-lg border border-[var(--success)] text-[var(--success)] text-xs font-semibold cursor-pointer">✓ Phản xạ mượt</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-[var(--card-border)]">
+          <button id="btn-fu-prev" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold cursor-pointer">← Thẻ trước</button>
+          <span id="fu-mastered-stat" class="text-xs text-[var(--muted-foreground)]"></span>
+          <button id="btn-fu-next" class="px-3 py-1.5 rounded-lg bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold cursor-pointer">Thẻ tiếp →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: SLEEP CONSOLIDATION QUIZ & 9 ERRATA ==================== -->
+    <section id="view-quiz" class="hidden space-y-4">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+        <!-- Quiz Box -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 sm:p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[var(--card-border)]">
+            <div>
+              <h2 class="text-base font-bold">🌙 Đấu trường 15 Phút Trước Ngủ — Niên biểu &amp; Bẫy Sử liệu</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">16 câu trắc nghiệm chống mất điểm oan (Củng cố trí nhớ dài hạn — Sleep Consolidation).</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="quiz-score" class="px-2.5 py-1 rounded-md bg-[var(--content)] border border-[var(--border)] text-xs font-mono font-bold text-[var(--success)]">Điểm: 0/0</span>
+              <button id="btn-quiz-restart" class="px-2.5 py-1 rounded-md bg-[var(--secondary)] text-[var(--secondary-foreground)] text-xs font-semibold cursor-pointer">↻ Chơi lại</button>
+            </div>
+          </div>
+
+          <div id="quiz-area" class="space-y-3"></div>
+        </div>
+
+        <!-- 9 Errata Quick Sheet -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+          <h3 class="text-sm font-bold text-[var(--warning)]">⚠ 9 Điểm Đính Chính Sống Còn (Quét mắt 2 phút trước khi ngủ)</h3>
+          <div id="errata-list-view" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: ROADMAP & ANALYTICS ==================== -->
+    <section id="view-roadmap" class="hidden space-y-4">
+
+      <!-- Today's Focus Banner -->
+      <div class="bg-[var(--card)] border-2 border-[var(--primary)] rounded-xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-bold uppercase text-[var(--primary)]">🎯 Mục tiêu Spaced Repetition Hôm Nay</div>
+            <h2 id="today-plan-title" class="text-base font-bold mt-0.5"></h2>
+          </div>
+          <span id="today-date-pill" class="px-2.5 py-1 rounded-lg bg-[var(--content)] border border-[var(--border)] text-xs font-mono font-semibold"></span>
+        </div>
+        <p id="today-plan-desc" class="text-xs sm:text-sm text-[var(--muted-foreground)]"></p>
+        <div id="today-quick-buttons" class="flex flex-wrap gap-2 pt-1"></div>
+      </div>
+
+      <!-- 5 Cluster Progress Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3" id="cluster-progress-grid"></div>
+
+      <!-- Full 28-day Schedule Table -->
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="text-sm font-bold">Lịch trình Tối ưu Não bộ (16/12/2026 → 13/01/2027)</h3>
+          <button id="btn-reset-progress" class="px-2.5 py-1 rounded-md border border-[var(--error)] text-[var(--error)] text-xs font-medium cursor-pointer">Xóa toàn bộ tiến độ</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse min-w-[600px]">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)]">
+                <th class="py-2 px-2">Ngày</th>
+                <th class="py-2 px-2">Học mới (D0)</th>
+                <th class="py-2 px-2">Ôn ngắt quãng</th>
+                <th class="py-2 px-2">Mục tiêu đầu ra</th>
+              </tr>
+            </thead>
+            <tbody id="roadmap-tbody" class="divide-y divide-[var(--card-border)]"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    // ==================== EMBEDDED DATA ====================
+    const SCRIPTS_DATA = [{"num":1,"tier":"nhomC","cluster":"Cụm I: Khởi nguyên \u0026 Tiếp biến Việt – Hán","title":"Tiền đề xuất hiện, những đặc trưng chủ yếu của nhà nước Văn Lang – Âu Lạc?","errata":"Bác bỏ quan niệm cũ cho rằng Thục Phán là người Ba Thục (Tứ Xuyên); thực chất là thủ lĩnh liên minh Tây Âu (\u0027Tục păn\u0027) phía Bắc Văn Lang.","segments":[{"time":"0:00 – 0:30","label":"Mở đầu \u0026 Báo lộ trình","text":"Thưa thầy/cô, em xin trình bày Câu 1: Tiền đề xuất hiện và những đặc trưng chủ yếu của nhà nước Văn Lang – Âu Lạc. Sự ra đời của **Văn Lang** (thế kỷ VII – III TCN) và bước phát triển kế tiếp lên **Âu Lạc** (208 – 179 TCN) trên nền đỉnh cao **Văn hóa Đông Sơn** là mốc mở đầu thời đại dựng nước ở miền Bắc Việt Nam. | Em xin trình bày theo 2 phần: thứ nhất là các tiền đề xuất hiện; thứ hai là những đặc trưng chủ yếu của nhà nước sơ khai này."},{"time":"0:30 – 2:15","label":"Phần 1: Tiền đề xuất hiện (Kinh tế – Xã hội – 2 chất xúc tác đặc thù)","text":"Thứ nhất, về tiền đề xuất hiện, nhà nước Văn Lang – Âu Lạc không ra đời theo con đường chiếm hữu nô lệ phương Tây mà hình thành từ sự hội tụ của điều kiện kinh tế – xã hội với **hai chất xúc tác đặc thù phương Đông**. | Về kinh tế: từ Phùng Nguyên đến đỉnh cao Đông Sơn, kỹ thuật luyện kim đồng thau đạt trình độ rực rỡ — hiện vật đồng chiếm tới **82 đến 88,5%**, bước đầu xuất hiện đồ sắt. Nông nghiệp lúa nước dùng lưỡi cày kim loại và sức kéo trâu bò tạo sản phẩm dư thừa ổn định, thúc đẩy chuyên môn hóa thủ công như đúc trống đồng, thạp đồng. | Về xã hội: phân hóa giàu – nghèo giữa quý tộc, nông dân công xã và một ít nô tì đã rõ nét qua mộ táng Đông Sơn; công xã thị tộc tan rã nhường chỗ cho công xã nông thôn (*kẻ, chiềng, chạ*) và gia đình phụ hệ. Tuy nhiên, điểm đặc thù là **phân hóa giai cấp lúc này chưa thật sâu sắc**. | Chính vì vậy, nhân tố trực tiếp thúc đẩy nhà nước ra đời sớm là hai chất xúc tác sống còn: một là nhu cầu liên kết nhiều công xã để **trị thủy, đắp đê, làm thủy lợi** ở lưu vực sông Hồng, sông Mã; hai là nhu cầu **tự vệ chống ngoại xâm** — khảo cổ học chứng minh vũ khí chiếm trên **50%** hiện vật ở nhiều di tích Đông Sơn như Làng Cả (64,1%), Vinh Quang (63,5%). Đặc biệt, cuộc kháng chiến chống **50 vạn quân Tần** thế kỷ III TCN đã trực tiếp thúc đẩy liên minh Âu Việt – Lạc Việt hợp nhất lập nên nhà nước Âu Lạc."},{"time":"2:15 – 4:25","label":"Phần 2: Những đặc trưng chủ yếu của Văn Lang – Âu Lạc","text":"Thứ hai, về những đặc trưng chủ yếu của nhà nước Văn Lang – Âu Lạc, nổi bật ở 4 phương diện. | Một là **tính sơ khai thuộc phương thức sản xuất châu Á**: đây không phải nhà nước chiếm hữu nô lệ, cũng chưa phải quân chủ chuyên chế hoàn chỉnh. Bộ máy rất tinh giản gồm 3 cấp: đứng đầu là Hùng Vương (sau là An Dương Vương) có **Lạc hầu** giúp việc; cả nước chia **15 bộ** do **Lạc tướng** cai quản; cơ sở là công xã do **Bồ chính** đứng đầu. Nhà nước chưa có luật thành văn mà quản lý bằng tập quán pháp, gọi là *Luật Việt*. | Hai là **gắn chặt với sở hữu công và tính tự trị bền chặt của công xã nông thôn**, tạo nên kết cấu làng xã Việt cổ vững chắc. | Ba là **chức năng công cộng và quân sự nổi trội**: nguyên thủ đồng thời là thủ lĩnh quân sự và chủ lễ tôn giáo cộng đồng. | Bốn là **bước phát triển cao hơn ở Âu Lạc (208 – 179 TCN)**: **Thục Phán** — theo sử học hiện đại từ âm cổ *Tục păn* là thủ lĩnh liên minh Tây Âu phía Bắc Văn Lang, chứ không phải người Ba Thục — đã hợp nhất cư dân Âu Việt và Lạc Việt, dời đô từ trung du Phong Châu xuống trung tâm đồng bằng **Cổ Loa**; xây dựng **thành Cổ Loa 3 vòng khép kín** nối hào sông Hoàng, đồng thời xây dựng quân đội mạnh với thủy quân và hàng vạn mũi tên đồng quy chuẩn."},{"time":"4:25 – 4:50","label":"Chốt học thuật \u0026 Kết thúc","text":"Tóm lại, dù còn ở trình độ sơ khai và thất bại trước Triệu Đà năm 179 TCN, nhà nước Văn Lang – Âu Lạc đã định hình bản sắc **văn minh Sông Hồng** cực kỳ bền vững — trở thành bệ đỡ sinh tồn giúp dân tộc ta vượt qua hơn 1.000 năm Bắc thuộc mà không bị đồng hóa. | Em xin hết phần trình bày, rất mong nhận được câu hỏi trao đổi của thầy/cô ạ."}],"followUps":[{"q":"Tại sao phân hóa giai cấp chưa sâu sắc mà nhà nước Văn Lang vẫn ra đời sớm?","a":"Thưa thầy/cô, theo em đó là nhờ tác động cộng hưởng của hai chất xúc tác đặc thù phương Đông: nhu cầu tổ chức liên công xã để trị thủy sông Hồng – sông Mã và nhu cầu liên minh tự vệ chống ngoại xâm, khiến quyền lực công cộng nhanh chóng tách thành thiết chế nhà nước sớm hơn tiến trình phân hóa giai cấp cổ điển."},{"q":"Điểm tiến bộ vượt bậc nhất của Âu Lạc so với Văn Lang là gì?","a":"Thưa thầy/cô, nổi bật ở 3 bước tiến: mở rộng quy mô lãnh thổ – dân cư nhờ hợp nhất Âu Việt và Lạc Việt; chuyển kinh đô từ vùng trung du Phong Châu xuống trung tâm đồng bằng Cổ Loa; và nâng tầm vượt trội năng lực quân sự – phòng thủ với thành Cổ Loa 3 vòng cùng vũ khí đồng sản xuất hàng loạt."}]},{"num":2,"tier":"nhomC","cluster":"Cụm I: Khởi nguyên \u0026 Tiếp biến Việt – Hán","title":"Trình bày đặc điểm của văn hoá Óc Eo, quá trình ra đời và đặc điểm của Vương quốc cổ Phù Nam?","errata":"Diễn đạt chuẩn: Phù Nam là quốc gia cổ đại độc lập trước Chân Lạp, di sản Óc Eo – Phù Nam là bộ phận hữu cơ cấu thành lịch sử Việt Nam (không nói \u0027người Việt sống ở Phù Nam từ cổ đại\u0027).","segments":[{"time":"0:00 – 0:30","label":"Mở đầu \u0026 Báo lộ trình","text":"Thưa thầy/cô, em xin trình bày Câu 2 về Văn hóa Óc Eo và Vương quốc cổ Phù Nam. Ở vùng đất Nam Bộ từ **thế kỷ I đến thế kỷ VII**, trên nền tảng Văn hóa Óc Eo đã tỏa sáng Vương quốc cổ Phù Nam — một trung tâm văn minh biển và Ấn Độ hóa sớm bậc nhất Đông Nam Á. | Em xin trình bày đúng 3 nội dung: đặc điểm Văn hóa Óc Eo, quá trình ra đời – biến thiên và đặc điểm nổi bật của Vương quốc Phù Nam."},{"time":"0:30 – 2:00","label":"Phần 1: Đặc điểm của Văn hóa Óc Eo (Thế kỷ I – VII)","text":"Thứ nhất, về **Văn hóa Óc Eo**, nền văn hóa này kế thừa trực tiếp từ **Văn hóa Đồng Nai** có bề dày 4.000–5.000 năm, phân bố rộng khắp đồng bằng sông Tiền, sông Hậu với trọng tâm là **Tứ giác Long Xuyên** — tiêu biểu là khu di tích **Óc Eo – Ba Thê** (An Giang), Nền Chùa, Gò Tháp. | Không gian cư trú và kiến trúc mang dấu ấn sông nước đặc sắc: cư dân đào hệ thống **kênh đào cổ** chằng chịt để thoát lũ và giao thông, dựng **nhà sàn** trên nền đất cao ven kênh rạch, xây dựng nhiều **đền tháp bằng gạch, đá** và thực hành tục **mộ hỏa táng** trong các mộ gạch có chôn **lá vàng khắc hình thần linh, chữ Phạn**. | Đặc biệt, di vật khảo cổ cho thấy trình độ thủ công đỉnh cao về chế tác vàng, đá quý, thiếc, thủy tinh, gốm bàn xoay; đồng thời phát hiện rất nhiều **đồng tiền La Mã** thời Antoninus Pius và Marcus Aurelius, huy chương Ba Tư, hiện vật Ấn Độ và gương đồng Hán — minh chứng sống động rằng Óc Eo là một **thương cảng quốc tế** vô cùng sầm uất."},{"time":"2:00 – 3:10","label":"Phần 2: Quá trình ra đời và biến thiên của Vương quốc Phù Nam","text":"Thứ hai, về quá trình ra đời, **Vương quốc Phù Nam** hình thành vào **thế kỷ I** là kết quả cộng hưởng giữa sự phát triển nội tại mạnh mẽ của cư dân bản địa Óc Eo với làn sóng hải thương và **tiếp biến văn hóa Ấn Độ** — được khúc xạ trong truyền thuyết *Liễu Diệp – Hỗn Điền*. Theo GS. Lương Ninh, tên gọi Phù Nam phiên âm từ *Bnam/Vnam* nghĩa là \u0027núi\u0027, gắn với tước hiệu *Vua của núi* (*Kurung Bnam*). | Từ **thế kỷ III đến VI**, Phù Nam vươn từ một vương quốc lên thành **đế quốc hàng hải** hùng mạnh kiểm soát vùng hạ lưu Mê Kông và vịnh Thái Lan, với hai trung tâm lớn là Angkor Borei và Óc Eo – Ba Thê. | Tuy nhiên, từ cuối **thế kỷ VI sang thế kỷ VII**, do tuyến đường biển quốc tế dịch chuyển xuống eo biển Malacca, hiện tượng **biển tiến** làm ngập vùng canh tác đồng bằng và mâu thuẫn nội bộ, Phù Nam suy yếu rồi bị thuộc quốc **Chân Lạp** thôn tính."},{"time":"3:10 – 4:25","label":"Phần 3: Đặc điểm nổi bật của Vương quốc cổ Phù Nam","text":"Thứ ba, Vương quốc cổ Phù Nam mang 3 đặc trưng lớn. | Về chính trị – quân sự: thiết lập thể chế **quân chủ tập quyền gắn với thần quyền** theo mô hình Ấn Độ, gồm vương quốc trung tâm và mạng lưới các tiểu quốc phụ thuộc; chưa có luật thành văn nhưng sở hữu **thủy binh rất mạnh**. | Về kinh tế: kết hợp nông nghiệp lúa nước ven kênh rạch và thủ công tinh xảo, nhưng điểm khác biệt nổi trội so với Văn Lang – Âu Lạc thuần nông là **ngoại thương đường biển giữ vai trò động lực hàng đầu**. | Về văn hóa – xã hội: cư dân đa tộc người (bản địa Nam Á, Nam Đảo cùng thương nhân Ấn, Hoa, Ba Tư); tôn giáo dung hợp tín ngưỡng thờ Mặt Trời bản địa với **Bà-la-môn giáo** (thờ thần Shiva, Vishnu) và **Phật giáo**, tạo nên nghệ thuật tạc **tượng tròn bằng gỗ và đá** đạt đến trình độ kiệt tác."},{"time":"4:25 – 4:50","label":"Chốt học thuật \u0026 Kết thúc","text":"Tóm lại, Văn hóa Óc Eo và Vương quốc Phù Nam không chỉ khẳng định tầm vóc rực rỡ của văn minh biển phương Nam, mà còn là cơ sở lịch sử – khảo cổ học vững chắc bác bỏ luận điệu Nam Bộ là \u0027đất gốc\u0027 của Chân Lạp, đồng thời chứng minh tính đa dạng – thống nhất của lịch sử Việt Nam. | Em xin hết phần trình bày, mong nhận được câu hỏi của thầy/cô ạ."}],"followUps":[{"q":"Văn hóa Óc Eo – Vương quốc Phù Nam có ý nghĩa gì đối với lịch sử chủ quyền vùng đất Nam Bộ?","a":"Thưa thầy/cô, trước hết nó bác bỏ quan niệm Nam Bộ là \u0027đất gốc\u0027 của Chân Lạp vì Phù Nam là quốc gia cổ độc lập tồn tại trước Chân Lạp. Sau khi Chân Lạp chiếm Phù Nam, do biển tiến vùng đồng bằng này hoang hóa nhiều thế kỷ không có bộ máy quản lý thực tế; đến thế kỷ XVII các chúa Nguyễn và cộng đồng cư dân mới trực tiếp khai phá hòa bình, lập phủ Gia Định năm 1698 xác lập chủ quyền liên tục."},{"q":"Điểm khác biệt kinh tế căn bản nhất giữa Phù Nam và Văn Lang – Âu Lạc là gì?","a":"Thưa thầy/cô, Văn Lang – Âu Lạc nằm trong lưu vực sông Hồng với kinh tế thuần nông nghiệp lúa nước mang tính nội địa cao; còn Phù Nam tọa lạc tại nút giao hàng hải quốc tế Ấn Độ Dương – Biển Đông nên kinh tế hướng biển, lấy ngoại thương quốc tế và cảng thị Óc Eo làm động lực nổi trội."}]},{"num":3,"tier":"nhomA","cluster":"Cụm I: Khởi nguyên \u0026 Tiếp biến Việt – Hán","title":"Trình bày và phân tích những dấu vết vật chất cho thấy sự chuyển biến của mô thức văn hoá Việt – Hán trong giai đoạn Bắc thuộc và chống Bắc thuộc?","errata":"Nhấn mạnh đây là câu hỏi khảo cổ – văn hóa học chuyên sâu: bắt buộc nêu đúng 2 bằng chứng vàng là khuôn đúc trống đồng trong thành Luy Lâu và đồ tùy táng lưỡng hợp trong Mộ gạch vòm cuốn.","segments":[{"time":"0:00 – 0:35","label":"Mở đầu \u0026 Định nghĩa mô thức Việt – Hán","text":"Thưa thầy/cô, em xin trình bày Câu 3 về những dấu vết vật chất thể hiện sự chuyển biến của mô thức văn hóa Việt – Hán thời Bắc thuộc. Trong hơn 10 thế kỷ từ 179 TCN đến năm 938, dưới áp lực cai trị và đồng hóa của các triều đại Hán – Lục Triều – Tùy – Đường, nền tảng văn hóa Đông Sơn không bị xóa sổ mà chuyển hóa sang **mô thức văn hóa Việt – Hán** — tức là quá trình **hỗn dung và tiếp biến văn hóa**: vỏ ngoài tiếp thu kỹ thuật vật chất phương Bắc, nhưng phần lõi vẫn khúc xạ sâu sắc qua bản sắc bản địa. | Khảo cổ học chứng minh bước chuyển này qua **5 nhóm dấu vết vật chất tiêu biểu**."},{"time":"0:35 – 1:40","label":"Nhóm 1: Thành lũy – Trị sở đô thị (Đỉnh cao giao thoa Luy Lâu)","text":"Nhóm thứ nhất là **hệ thống thành lũy – trị sở hành chính**. Từ sau năm 43 (Mã Viện), chính quyền đô hộ xây dựng các trị sở kiểu phương Bắc như Cổ Loa cải biến, **Luy Lâu**, Long Biên, Tống Bình – Đại La với thành nội – thành ngoại, cống gạch và mái ngói ống, ngói âm dương. | Bằng chứng đắt giá nhất nằm tại **Thành cổ Luy Lâu** (Thuận Thành, Bắc Ninh — trị sở quận Giao Chỉ): các đợt khai quật Việt – Nhật đã tìm thấy ngay trong lòng thành **hàng nghìn mảnh khuôn đúc trống đồng Đông Sơn** bên cạnh phế tích gạch Hán, bác bỏ quan niệm văn hóa Đông Sơn bị triệt tiêu và chứng tỏ người Việt vẫn làm chủ kỹ thuật đúc đồng ngay tại trung tâm đô hộ."},{"time":"1:40 – 2:55","label":"Nhóm 2: Mộ hầm gạch vòm cuốn — Biểu hiện đậm nét nhất","text":"Nhóm thứ hai — tiêu biểu nhất cho mô thức Việt – Hán — là **sự chuyển biến mộ táng sang Mộ hầm gạch vòm cuốn**. Từ thế kỷ I – II, kiểu mộ xây gạch chữ nhật, gạch múi bưởi khắc niên hiệu chữ Hán, chia tiền – trung – hậu thất ban đầu thuộc quan lại và di dân Hán rồi lan sang hào trưởng bản địa. | Điểm cốt lõi là **tính lưỡng hợp Việt – Hán trong đồ tùy táng**: ngay trong cùng một ngôi mộ gạch (Bắc Ninh, Hải Dương, Quảng Ninh, Thanh Hóa), bên cạnh gương đồng Hán, tiền Ngũ Thù, gốm men xanh chì lại đặt song hành **trống đồng minh khí, thạp đồng, mô hình nhà sàn đất nung, bếp lò và thuyền** — chứng minh quá trình hai chiều: di dân Hán bị \u0027Việt hóa\u0027 và hào trưởng Việt mượn vỏ mộ Hán nhưng giữ trọn tâm thức Lạc Việt."},{"time":"2:55 – 4:20","label":"Nhóm 3, 4, 5: Gốm men – Đồ sắt, Trống đồng muộn \u0026 Văn bia – Chùa Dâu","text":"Nhóm thứ ba là **vật liệu kiến trúc, đồ gốm tráng men và công cụ sản xuất**. Kỹ thuật nung gạch hoa văn hình học, ngói ống và **lò gốm nhiệt độ cao tráng men** du nhập rồi hòa quyện thẩm mỹ bản địa tạo thành dòng **gốm Luy Lâu men xanh ô-liu, men ngả bí** — đặt nền móng trực tiếp cho gốm men Lý – Trần sau này. Cùng lúc đó, công cụ sắt như lưỡi cày, cuốc sắt, kỹ thuật đắp đê và nghề làm **giấy mật hương Giao Chỉ** lan rộng, nâng tầm lực lượng sản xuất bản địa. | Nhóm thứ tư là **sự biến đổi của đồ đồng Đông Sơn**: bất chấp chiến dịch thu gom trống đồng đúc cột đồng của Mã Viện, đồ đồng không mất đi mà chuyển hóa sang dòng **trống đồng Đông Sơn muộn** (Heger II sơ kỳ), hoa văn giản lược hơn nhưng vẫn bền bỉ giữ vai trò biểu tượng quyền uy cộng đồng. | Nhóm thứ năm là **văn bia chữ Hán và kiến trúc tôn giáo dung hợp**: tiêu biểu là **bia Bảo An năm 618** ở Thanh Hóa, cùng trung tâm Phật giáo **Luy Lâu – Chùa Dâu** (Bắc Ninh), nơi Phật giáo Ấn Độ và Trung Hoa kết hợp tín ngưỡng nông nghiệp bản địa tạo nên hệ thống thờ **Tứ Pháp** (Pháp Vân, Pháp Vũ, Pháp Lôi, Pháp Điện)."},{"time":"4:20 – 4:50","label":"Chốt học thuật \u0026 Kết thúc","text":"Tóm lại, 5 nhóm dấu vết vật chất thời Bắc thuộc bác bỏ cả hai cực đoan: vừa không có sự \u0027Hán hóa hoàn toàn\u0027 làm mất gốc Việt, vừa không có sự \u0027đóng kín bất biến\u0027. Mô thức Việt – Hán thực chất là một cuộc **tiếp biến văn hóa bản lĩnh**, biến thành tựu kỹ thuật phương Bắc thành nội lực tạo đà cho kỷ nguyên phục hưng Đại Việt từ thế kỷ X. | Em xin hết phần trình bày ạ."}],"followUps":[{"q":"Vì sao tìm thấy khuôn đúc trống đồng ngay trong thành cổ Luy Lâu lại có ý nghĩa khảo cổ học đặc biệt?","a":"Thưa thầy/cô, vì Luy Lâu là trung tâm cai trị trực tiếp của quận Giao Chỉ thời Hán – Lục Triều. Sự hiện diện của hàng nghìn mảnh khuôn đúc trống đồng Đông Sơn ngay trong lòng trị sở đô hộ chứng minh sức sống kiên cường của kỹ nghệ và bản sắc Việt, đồng thời cho thấy sự cộng cư và giao thoa văn hóa sâu rộng chứ không phải sự hủy diệt một chiều."},{"q":"Cơ sở nào giúp người Việt tiếp nhận nhiều yếu tố vật chất Hán – Đường mà không bị đồng hóa sau 1.000 năm?","a":"Thưa thầy/cô, có 3 bức tường thành bảo vệ bản sắc: nền tảng văn minh Đông Sơn đã định hình quá sâu sắc trước Bắc thuộc; kết cấu làng xã cổ truyền tự trị mà chính quyền đô hộ không với tay xuống đặt quan cai trị được; và việc bảo tồn bền bỉ tiếng Việt cùng cơ chế \u0027Việt hóa\u0027 chủ động mọi yếu tố ngoại nhập."}]},{"num":4,"tier":"nhomC","cluster":"Cụm I: Khởi nguyên \u0026 Tiếp biến Việt – Hán","title":"Khái quát và phân tích những biến động lịch sử đầu thế kỷ X từ đó lựa chọn và lý giải mốc lịch sử chấm dứt một nghìn năm Bắc thuộc?","errata":"Đính chính tuyệt đối: Năm 931 là Dương Đình Nghệ đánh đuổi quân Nam Hán lần 1 khôi phục tự chủ (KHÔNG phải năm ông mất — ông bị Kiều Công Tiễn sát hại năm 937).","segments":[{"time":"0:00 – 0:30","label":"Mở đầu \u0026 Chốt thẳng quan điểm lựa chọn mốc","text":"Thưa thầy/cô, em xin trình bày Câu 4 về biến động lịch sử đầu thế kỷ X và mốc chấm dứt 1.000 năm Bắc thuộc. Đầu thế kỷ X là chặng cuối biến động dồn dập nhất thời Bắc thuộc, mở ra cơ hội ngàn năm có một để dân tộc ta vươn lên giành độc lập. | Em xin trình bày 2 phần: khái quát chuỗi biến động 905 – 938, và lý giải vì sao em lựa chọn **năm 938 — Chiến thắng Bạch Đằng của Ngô Quyền** là mốc chấm dứt vĩnh viễn thời kỳ Bắc thuộc."},{"time":"0:30 – 2:25","label":"Phần 1: Khái quát và phân tích biến động đầu thế kỷ X (905 – 938)","text":"Thứ nhất, về bối cảnh và diễn biến đầu thế kỷ X: cuối thế kỷ IX – đầu thế kỷ X, nhà Đường suy yếu rồi sụp đổ hẳn năm **907**, Trung Quốc bước vào hơn nửa thế kỷ phân liệt **Ngũ Đại Thập Quốc** (907 – 960). Khoảng trống quyền lực ở phương Bắc tạo điều kiện thuận lợi để tầng lớp hào trưởng bản địa Việt đứng lên qua 4 bước ngoặt liên hoàn. | Bước ngoặt 1 — **Họ Khúc mở nền tự chủ (905 – 930)**: Năm **905**, hào trưởng Hồng Châu là **Khúc Thừa Dụ** tiến vào thành Đại La tự xưng Tiết độ sứ, buộc nhà Đường phải công nhận. Năm **907**, **Khúc Hạo** thực thi đường lối cải cách *\u0027chính sự cốt chuộng khoan dung giản dị\u0027*, lập 314 giáp, bình quân thuế ruộng, đặt nền móng tự trị sâu rộng. Tuy nhiên năm **930**, chính quyền cát cứ **Nam Hán** ở phía Nam Trung Quốc đem quân xâm lược, bắt Khúc Thừa Mỹ và tái lập ách đô hộ. | Bước ngoặt 2 — **Họ Dương khôi phục tự chủ (931 – 937)**: Năm **931**, tướng cũ họ Khúc là **Dương Đình Nghệ** từ Ái Châu tiến quân ra Bắc đánh đuổi quân Nam Hán, khôi phục quyền tự chủ và tự xưng Tiết độ sứ. Đến năm **937**, ông bị nha tướng **Kiều Công Tiễn** sát hại để cướp quyền. | Bước ngoặt 3 — **Ngô Quyền đại thắng Bạch Đằng (938 – 939)**: Trước hành động phản bội cầu cứu Nam Hán của Kiều Công Tiễn, **Ngô Quyền** kéo quân ra Bắc trừng trị phản tặc, đồng thời bố trí trận địa cọc ngầm lợi dụng con nước thủy triều trên **sông Bạch Đằng cuối năm 938**, tiêu diệt gọn thủy quân và giết chết thái tử Lưu Hoằng Tháo. Mùa xuân năm **939**, Ngô Quyền bỏ hẳn chức Tiết độ sứ, xưng Vương và đóng đô ở Cổ Loa."},{"time":"2:25 – 4:25","label":"Phần 2: Lý giải lựa chọn mốc 938 (Đối chiếu 905, 931, 938 và 968)","text":"Thứ hai, đặt 4 mốc lớn **905, 931, 938 và 968** lên bàn cân sử học, em khẳng định **năm 938** là mốc chấm dứt vĩnh viễn 1.000 năm Bắc thuộc vì những lý do sau. | Với **mốc 905 (Khúc Thừa Dụ)**: có giá trị mở đầu giai đoạn quá độ tự chủ thực chất, nhưng chưa chấm dứt Bắc thuộc vì vẫn mang danh nghĩa chức quan phương Bắc là Tiết độ sứ và bị đứt gãy bởi cuộc xâm lược Nam Hán năm 930. | Với **mốc 931 (Dương Đình Nghệ)**: có công khôi phục nền tự chủ, song vẫn xưng Tiết độ sứ và chưa đập tan được ý chí xâm lược của Nam Hán nên 7 năm sau giặc quay lại. | Với **mốc 938 (Bạch Đằng — Mốc chính xác tuyệt đối)**, nó hội tụ đủ 3 căn cứ dứt điểm: một là **đập tan hoàn toàn ý chí đô hộ trực tiếp** của phương Bắc — vua Nam Hán phải bãi bỏ mộng xâm lược; hai là **cắt đứt triệt để mọi danh nghĩa lệ thuộc** khi mùa xuân 939 Ngô Quyền xóa chức Tiết độ sứ, xưng Vương, lập triều nghi riêng; ba là **mở ra kỷ nguyên độc lập lâu dài** đúng như sử gia Lê Văn Hưu ca ngợi: *\u0027Chính thống của nước Việt ta ngõ hầu đã nối lại được\u0027*. | Còn **mốc 968 (Đinh Bộ Lĩnh)**: việc dẹp loạn 12 sứ quân, xưng Hoàng đế, lập Đại Cồ Việt mang ý nghĩa **thống nhất nội bộ và nâng tầm quốc gia** trên nền tảng độc lập đã được xác lập trước đó 30 năm từ năm 938."},{"time":"4:25 – 4:50","label":"Chốt học thuật \u0026 Kết thúc","text":"Tóm lại, 4 mốc 905 – 931 – 938 – 968 tạo thành tiến trình kế thừa từ tự chủ đến độc lập hoàn chỉnh, trong đó chiến thắng Bạch Đằng năm 938 chính là đường phân thủy vĩnh viễn khép lại thiên niên kỷ Bắc thuộc. | Em xin kết thúc phần trình bày, mong nhận được câu hỏi của thầy/cô ạ."}],"followUps":[{"q":"Tại sao một số nhà nghiên cứu vẫn coi năm 905 là mốc mở đầu thời kỳ trung đại hoặc thời kỳ tự chủ?","a":"Thưa thầy/cô, vì xét trên thực chất điều hành bộ máy quản lý đất nước do người Việt trực tiếp nắm giữ thì bắt đầu từ năm 905 với họ Khúc; do đó 905 là mốc mở đầu giai đoạn quá độ tự chủ (905–938), còn mốc chấm dứt hoàn toàn Bắc thuộc cả về quân sự lẫn pháp lý phải là năm 938."},{"q":"Nếu năm 938 chấm dứt vĩnh viễn Bắc thuộc, vậy giải thích thế nào về 20 năm Minh thuộc (1407–1427)?","a":"Thưa thầy/cô, 938 chấm dứt vĩnh viễn thời kỳ Bắc thuộc kéo dài liên tục hơn 1.000 năm (từ 179 TCN đến 938); còn 20 năm Minh thuộc là một giai đoạn bị ngoại xâm đô hộ ngắn hạn xen kẽ bên trong kỷ nguyên độc lập tự chủ lâu dài của quốc gia Đại Việt."}]},{"num":5,"tier":"nhomC","cluster":"Cụm II: Thể chế \u0026 Văn hóa TK X – XIV","title":"Đặc điểm của mô hình tổ chức nhà nước thời kỳ đầu độc lập (Ngô, Đinh, Tiền Lê)?","errata":null,"segments":[{"time":"0:00 – 0:30","label":"Mở đầu \u0026 Báo lộ trình","text":"Thưa thầy/cô, em xin trình bày Câu 5: Đặc điểm của mô hình tổ chức nhà nước thời kỳ đầu độc lập qua 3 triều đại **Ngô (939 – 965), Đinh (968 – 980) và Tiền Lê (980 – 1009)**. Đây là giai đoạn **nhà nước quân chủ sơ khai mang tính quá độ – bản lề**, trực tiếp chuyển hóa đất nước từ hậu Bắc thuộc sang kỷ nguyên quân chủ tập quyền Lý – Trần. | Em xin phân tích qua **5 đặc điểm cốt lõi**."},{"time":"0:30 – 1:20","label":"Đặc điểm 1: Quá trình nâng tầm vị thế nguyên thủ \u0026 khẳng định quốc thống","text":"Đặc điểm thứ nhất là **quá trình từng bước nâng tầm vị thế nguyên thủ và khẳng định quốc thống độc lập ngày càng rõ nét**. Nếu thời họ Khúc, họ Dương còn xưng *Tiết độ sứ* của phương Bắc, thì năm **939 Ngô Quyền** bỏ hẳn chức quan đô hộ để xưng **Vương** và đóng đô tại Cổ Loa. Đến năm **968**, sau khi dẹp loạn 12 sứ quân, **Đinh Bộ Lĩnh** tạo bước nhảy vọt khi xưng **Đại Thắng Minh Hoàng đế** ngang hàng thiên tử phương Bắc, đặt quốc hiệu **Đại Cồ Việt** và niên hiệu riêng là *Thái Bình*. Năm **980**, **Lê Hoàn** lập nhà Tiền Lê tiếp nối ngôi Hoàng đế với niên hiệu *Thiên Phúc*, bảo vệ vững chắc quốc thống ấy."},{"time":"1:20 – 2:25","label":"Đặc điểm 2: Cơ cấu bộ máy còn sơ khai nhưng quy củ dần theo hướng tập quyền","text":"Đặc điểm thứ hai là **cơ cấu tổ chức bộ máy còn sơ khai, đơn giản nhưng được hoàn thiện dần qua từng triều đại theo hướng tập quyền**. | Dưới **nhà Ngô**, triều đình bước đầu đặt trăm quan văn võ, định triều nghi, lễ phục, nhưng quản lý địa phương còn rất lỏng lẻo — các hào trưởng vẫn giữ thế lực lớn nên khi triều đình suy yếu đã bùng nổ cục diện **12 sứ quân** (965 – 968). | Sang **nhà Đinh**, bộ máy trung ương quy củ hơn, phân làm **Ban Văn, Ban Võ và Tăng ban** (lần đầu đưa nhà sư trí thức vào hệ thống quan chức như Ngô Chân Lưu giữ chức Tăng thống); địa phương chia cả nước thành **10 đạo**. | Sang **nhà Tiền Lê**, triều đình bổ sung Thái sư, Đại sư, Tổng quản; đặc biệt năm **1002** Lê Hoàn tiến hành bước cải tổ rất đáng chú ý: đổi 10 đạo mang nặng tính quân sự thành **lộ, phủ, châu, giáp, xã** và định luật lệnh; đến năm **1006** chỉnh đốn quan chế và triều phục theo khuôn mẫu nhà Tống."},{"time":"2:25 – 3:30","label":"Đặc điểm 3 \u0026 4: Đậm màu sắc \u0027Võ trị\u0027 – thủ hiểm và Pháp trị sơ khai hà khắc","text":"Đặc điểm thứ ba là **đậm tính chất \u0027võ trị\u0027 và tư duy phòng ngự \u0027thủ hiểm\u0027**. Các vị vua đầu triều đều xuất thân từ những tướng lĩnh kiệt xuất đi lên từ binh nghiệp; quân đội giữ vai trò trụ cột sống còn — nhà Đinh tổ chức 10 đạo quân, nhà Tiền Lê xây dựng cấm quân và quân địa phương. Đáng chú ý, cả nhà Đinh và nhà Tiền Lê đều chọn **Hoa Lư** (vùng núi đá vôi hiểm trở) làm kinh đô nhằm dựa vào địa hình tự nhiên để phòng ngự trước nguy cơ nội loạn và họa xâm lược của nhà Tống. | Đặc điểm thứ tư là **pháp trị còn sơ khai, chưa có bộ luật thành văn hoàn chỉnh, hình phạt mang tính răn đe hà khắc**. Mọi quy định chủ yếu dựa trên ý chí nhà vua và tập quán pháp; nhà Đinh từng đặt **vạc dầu sôi, cũi hổ** ngay sân triều để trừng trị kẻ chống đối — tuy tàn khốc và tùy tiện nhưng phản ánh nhu cầu lập lại kỷ cương nhanh chóng sau cơn loạn cát cứ."},{"time":"3:30 – 4:25","label":"Đặc điểm 5: Vai trò trọng yếu của Tăng lữ \u0026 thế lực Hào trưởng địa phương","text":"Đặc điểm thứ năm là **sự đan xen chặt chẽ giữa vương quyền với tầng lớp tăng lữ Phật – Đạo và thế lực hào trưởng cơ sở**. Do Nho học thời thế kỷ X chưa phát triển, các nhà sư uyên bác như **Khuông Việt Đại sư, Đỗ Pháp Thuận, sư Vạn Hạnh** chính là đội ngũ trí thức tinh hoa giữ vai trò cố vấn chính trị và ngoại giao tiếp sứ nhà Tống. Trong khi đó ở cơ sở làng xã, nhà nước trung ương chưa đặt được quan lại trực tiếp nên tầng lớp hào trưởng địa phương vẫn chi phối mạnh mẽ đời sống nông thôn."},{"time":"4:25 – 4:50","label":"Chốt học thuật \u0026 Kết thúc","text":"Tóm lại, dù còn sơ khai, ngắn ngủi và nặng dấu ấn võ trị – thủ hiểm, mô hình nhà nước Ngô – Đinh – Tiền Lê đã hoàn thành xuất sắc hai sứ mệnh sinh tử: đánh bại ngoại xâm bảo vệ nền độc lập non trẻ năm 938 và 981, đồng thời xóa bỏ cát cứ sứ quân để đặt bệ phóng vững chắc cho nhà Lý dời đô ra Thăng Long. | Em xin hết phần trình bày ạ."}],"followUps":[{"q":"Vì sao các nhà sư lại giữ vai trò trọng yếu trong bộ máy nhà nước thế kỷ X?","a":"Thưa thầy/cô, vì sau 1.000 năm Bắc thuộc, giáo dục khoa cử Nho học chưa định hình ở nước ta; giới tăng lữ Phật giáo chính là tầng lớp trí thức tinh hoa nhất am hiểu chữ Hán, điển tích, ngoại giao và có uy tín tinh thần rộng lớn trong nhân dân."},{"q":"Cải cách hành chính năm 1002 của Lê Hoàn có ý nghĩa gì đối với tiến trình thể chế?","a":"Thưa thầy/cô, việc đổi 10 đạo mang tính quân quản thời Đinh thành hệ thống lộ, phủ, châu, giáp, xã và định luật lệnh là nỗ lực đầu tiên dân sự hóa, quy củ hóa bộ máy quản lý địa phương, mở đường trực tiếp cho mô hình 24 lộ/phủ thời Lý."}]},{"num":6,"tier":"nhomB","cluster":"Cụm II: Thể chế \u0026 Văn hóa TK X – XIV","title":"Trình bày và phân tích đặc điểm mô hình quân chủ tập quyền thân dân thời Lý?","errata":"Năm thành lập triều Lý là 1009 (không phải 1010). Nếu nhắc 3 vòng thành Thăng Long thời Lý: chuẩn là Đại La – Hoàng thành (Long Thành) – Cấm thành (KHÔNG dùng \u0027Long Phượng thành\u0027 của thời Trần).","segments":[{"time":"0:00 – 0:30","label":"Mở đầu \u0026 Định vị mô hình","text":"Thưa thầy/cô, em xin trình bày Câu 6: Đặc điểm mô hình quân chủ tập quyền thân dân thời Lý. Vương triều Lý (**1009 – 1225**, kéo dài 216 năm qua 9 đời vua) đã tạo bước nhảy vọt thể chế khi dời đô ra **Thăng Long năm 1010**, đặt quốc hiệu **Đại Việt năm 1054** và xây dựng thành công hình mẫu **nhà nước quân chủ tập quyền mang tính quý tộc, sùng Phật và đặc biệt thân dân**. | Em xin phân tích mô hình này qua **4 đặc điểm cốt lõi**."},{"time":"0:30 – 1:45","label":"Đặc điểm 1: Trung ương tập quyền quy củ nhưng mềm dẻo, chưa chuyên chế cực đoan","text":"Thứ nhất là **tính trung ương tập quyền bước đầu được xác lập quy củ nhưng mềm dẻo, chưa mang tính chuyên chế hà khắc**. | Ở trung ương, vua nắm quyền tối cao nhưng kết hợp nhuần nhuyễn giữa pháp luật với lễ giáo và tâm linh — tiêu biểu là việc thiết lập **Hội thề Đồng Cổ** hằng năm từ năm **1028**, buộc quần thần thề trung hiếu. Quan chế chia 9 phẩm với hệ thống Tam thái – Tam thiếu, chức **Thái úy** nắm quyền điều hành như Tể tướng (tiêu biểu như Lý Thường Kiệt, Tô Hiến Thành), bên dưới có Hành khiển và các Sảnh, Viện, Lục bộ nhưng chức năng chưa phân tách thật rạch ròi. | Ở địa phương, cả nước chia thành **24 lộ/phủ** ở đồng bằng và châu/trại ở miền núi; đặc biệt với vùng biên viễn miền núi, nhà Lý áp dụng chính sách ***\u0027nhu viễn\u0027*** cực kỳ khéo léo: gả công chúa, phong tước cho tù trưởng bản địa để lôi kéo, kết hợp trấn áp dứt khoát khi có mưu đồ ly khai. | Đồng thời, nhà Lý ban hành bộ luật thành văn đầu tiên của lịch sử Việt Nam là ***Hình thư* năm 1042** và xây dựng quân đội chặt chẽ theo chính sách ***\u0027ngụ binh ư nông\u0027***."},{"time":"1:45 – 2:30","label":"Đặc điểm 2: Tính chất Quý tộc và Sùng Phật chi phối sâu sắc bộ máy","text":"Thứ hai là **tính chất quý tộc và tinh thần sùng Phật thấm đẫm trong bộ máy cai trị**. Đội ngũ quan lại chủ yếu xuất thân từ quý tộc tôn thất và công thần, tuyển dụng bằng phương thức **thế tập, nhiệm tử và tiến cử** là chính; dù khoa cử Nho học được khai mở từ năm **1075** nhưng số lượng quan lại qua thi cử vẫn còn khiêm tốn. | Song song đó, **Phật giáo giữ vị thế gần như quốc giáo**: nhà Lý khởi nghiệp gắn liền với nhà chùa và thiền sư Vạn Hạnh, triều đình đặt hẳn hệ thống **Tăng quan, Quốc sư** tham dự quốc sự; nhiều vị vua uyên thâm Thiền học như Lý Thánh Tông lập Thiền phái Thảo Đường — từ đó truyền tinh thần từ bi, khoan dung vào đường lối trị nước."},{"time":"2:30 – 3:55","label":"Đặc điểm 3: Tính chất \u0027Thân dân\u0027 — Dấu ấn nhân văn đặc sắc nhất thời Lý","text":"Thứ ba — và là nét đặc sắc rực rỡ nhất của nhà nước thời Lý — chính là **tính chất \u0027thân dân\u0027 sâu sắc**, thể hiện trên 3 phương diện rất cụ thể. | Trước hết ở **tư tưởng cai trị nhân ái**: vua Lý Thánh Tông nổi tiếng với tuyên ngôn ***\u0027Trẫm yêu dân như yêu con\u0027*** — trời giá rét sai phát chăn chiếu, tăng khẩu phần cho tù nhân, nhiều lần đại xá giảm án và miễn thuế khi mất mùa. | Tiếp đến, tính thân dân được **thể chế hóa ngay trong không gian cung đình và quản trị**: triều đình cho đặt **lầu chuông ngay thềm điện Long Trì** để bất kỳ người dân nào có oan ức đều được trực tiếp đánh chuông kêu oan lên nhà vua. | Đồng thời, nhà vua trực tiếp chăm lo sinh kế nông dân: đích thân **cày tịch điền** khuyến nông, đắp **đê Cơ Xá (1108)**, ban lệnh cấm giết trâu bò bừa bãi, cùng nhân dân chung vui trong lễ hội đua thuyền, múa rối nước. Ngay cả tầm nhìn dời đô ra Thăng Long năm 1010 hay chiến lược ***\u0027Tiên phát chế nhân\u0027* (1075 – 1077)** đánh chặn từ xa cũng thể hiện tư duy bảo vệ bình yên cho đồng bằng dân cư."},{"time":"3:55 – 4:50","label":"Đặc điểm 4: Giới hạn lịch sử \u0026 Chốt học thuật","text":"Tuy nhiên, nhìn nhận biện chứng, mô hình này cũng mang **giới hạn lịch sử**: tính tập quyền chưa tuyệt đối khi nhà nước chưa đặt quan trực tiếp xuống tận cấp xã và vẫn tồn tại quân đội riêng của vương hầu; nên đến cuối thế kỷ XII, khi các vua Cao Tông, Huệ Tông yếu kém, thế lực địa phương trỗi dậy làm triều Lý suy vong. | Tóm lại, mô hình quân chủ tập quyền thân dân thời Lý là sự cân bằng tuyệt đẹp giữa **đức trị Phật giáo** với **pháp trị bước đầu**, tạo nên khối đồng thuận xã hội bền chặt giúp Đại Việt hưng thịnh hơn hai thế kỷ. | Em xin hết phần trình bày ạ."}],"followUps":[{"q":"So sánh tính \u0027tập quyền\u0027 thời Lý với thời Lê Thánh Tông có gì khác nhau?","a":"Thưa thầy/cô, tập quyền thời Lý mang tính quý tộc, mềm dẻo và thân dân: vẫn giữ chức Thái úy/Tể tướng, tuyển quan chủ yếu qua nhiệm tử, không can thiệp sâu vào tự trị làng xã; còn tập quyền thời Lê Thánh Tông là chuyên chế quan liêu cao độ: bỏ Tể tướng, vua trực tiếp nắm Lục bộ và quản chặt tới tận Xã trưởng bằng khoa cử và pháp luật."},{"q":"Vì sao chính sách \u0027nhu viễn\u0027 của nhà Lý với miền núi lại đạt hiệu quả cao?","a":"Thưa thầy/cô, vì nó kết hợp linh hoạt \u0027cương\u0027 và \u0027nhu\u0027: vừa tôn trọng tập quán tự trị, gả công chúa, phong tước cho các tù trưởng lớn như họ Nùng, họ Thân để gắn kết quyền lợi với triều đình, vừa kiên quyết trấn áp khi nổi loạn — nhờ vậy giữ yên biên cương và tạo hậu phương vững khi kháng chiến chống Tống."}]},{"num":7,"tier":"nhomB","cluster":"Cụm II: Thể chế \u0026 Văn hóa TK X – XIV","title":"Trình bày và phân tích đặc điểm của nền quân chủ quý tộc – hoàng tộc thời Trần?","errata":"Đính chính quan trọng: Triều Trần (1226–1400) có 12 đời vua chính thống (Trần Thái Tông đến Trần Thiếu Đế), KHÔNG nói 14 (14 là cộng thêm 2 vua Hậu Trần chống Minh).","segments":[{"time":"0:00 – 0:30","label":"Mở đầu \u0026 Định vị mô hình","text":"Thưa thầy/cô, em xin trình bày Câu 7: Đặc điểm của nền quân chủ quý tộc – hoàng tộc thời Trần. Rút bài học xương máu từ sự sụp đổ của nhà Lý do nạn ấu chúa và ngoại thích, vương triều Trần (**1226 – 1400**, 175 năm với **12 đời vua chính thống**) đã kiến tạo mô hình **quân chủ quý tộc – hoàng tộc mang tính đơn tộc** cực kỳ độc đáo. | Em xin phân tích qua **5 đặc điểm cốt lõi**."},{"time":"0:30 – 1:35","label":"Đặc điểm 1 \u0026 2: Chế độ \u0027Tông tử duy thành\u0027 \u0026 \u0027Lưỡng đầu chế\u0027","text":"Đặc điểm thứ nhất là **chính quyền đơn tộc — độc quyền quyền lực trong hoàng tộc theo phương châm *\u0027Tông tử duy thành\u0027***. Trong khoảng 50 năm đầu, mọi chức vụ trọng yếu như Thái sư, Tể tướng, Tướng quốc hay tổng chỉ huy quân đội đều do vương hầu họ Trần nắm giữ — tiêu biểu như Trần Thủ Độ, Trần Quốc Tuấn, Trần Quang Khải, Trần Nhật Duật. Đặc biệt, nhà Trần thực thi **chế độ hôn nhân nội tộc** với khoảng **20 cuộc hôn nhân** ngay trong hoàng tộc nhằm bịt kín nguy cơ ngoại thích tiếm ngôi — chính con đường mà họ Trần từng dùng để thay thế nhà Lý. | Đặc điểm thứ hai là thiết chế **\u0027Lưỡng đầu chế\u0027** độc nhất vô nhị: các vua Trần thường nhường ngôi sớm cho Thái tử khi còn tráng niên để lui về hành cung **Thiên Trường** (Nam Định) làm **Thái Thượng hoàng**, nhưng vẫn giữ quyền quyết định tối cao và trực tiếp dìu dắt vua trẻ. Cơ chế này triệt tiêu hoàn toàn nạn ấu chúa bị quyền thần lũng đoạn, bảo đảm sự kế thừa ổn định lâu dài."},{"time":"1:35 – 2:35","label":"Đặc điểm 3: Cơ sở kinh tế – quân sự Thái ấp, Điền trang \u0026 Quân vương hầu","text":"Đặc điểm thứ ba là **nền tảng kinh tế – quân sự đặc thù gắn với chế độ Thái ấp, Điền trang và quân đội riêng của vương hầu**. Triều đình ban cấp **thái ấp** cho vương hầu đóng rải rác khắp đồng bằng sông Hồng — vừa là đặc quyền thu tô thuế của quý tộc, vừa hợp thành mạng lưới pháo đài phòng thủ bảo vệ kinh thành Thăng Long từ xa. | Từ năm **1266**, triều đình còn cho phép vương hầu, công chúa chiêu mộ dân lưu tán khai hoang lập **điền trang tư hữu** sử dụng nông nô, nô tì. | Về quân sự, bên cạnh cấm quân (*thiên tử quân*) và lộ quân trên nền tảng *\u0027ngụ binh ư nông\u0027*, các vương hầu được phép nuôi **quân riêng** (*vương hầu gia đồng*) — tạo thành lực lượng phản ứng cực nhanh khi có ngoại xâm."},{"time":"2:35 – 3:40","label":"Đặc điểm 4: Quan liêu hóa bộ máy \u0026 mở cửa cho trí thức ngoài hoàng tộc","text":"Đặc điểm thứ tư là **quá trình từng bước quan liêu hóa bộ máy hành chính và mở rộng cửa cho trí thức Nho học ngoài họ Trần**. So với thời Lý, bộ máy trung ương thời Trần quy củ hơn với Tam thái – Tam thiếu – Tam tư, Lục bộ, Ngự sử đài, Hàn lâm viện, Tông nhân phủ; pháp luật có bộ ***Quốc triều Hình luật* (1230)**. | Địa phương tổ chức chặt 3 cấp gồm **12 lộ/phủ → huyện/châu → hương/xã**, và đáng chú ý là lần đầu tiên nhà nước đặt chức **Xã quan** quản lý hộ tịch, đưa cánh tay chính quyền xuống sát làng xã. | Đặc biệt từ cuối thế kỷ XIII sang thế kỷ XIV, nhà Trần mở rộng khoa cử Nho học (đặt lệ **Tam khôi** từ năm **1247**), mạnh dạn trọng dụng nhiều trí thức tài năng ngoài hoàng tộc như Trương Hán Siêu, Mạc Đĩnh Chi, Đoàn Nhữ Hài, Chu Văn An để tăng tính chuyên nghiệp cho triều đình."},{"time":"3:40 – 4:50","label":"Đặc điểm 5: Đánh giá hai mặt \u0026 Chốt học thuật","text":"Đặc điểm thứ năm là **tính hai mặt rõ rệt giữa hai giai đoạn của mô hình quý tộc**. Trong thế kỷ XIII, tinh thần ***\u0027vương độ khoan mạnh\u0027*** đã hòa quyện xuất sắc lợi ích dòng họ với lợi ích tối cao của dân tộc — tiêu biểu qua Hội nghị Bình Than (1282), Hội nghị Diên Hồng (1285) và tư tưởng *\u0027khoan thư sức dân\u0027*, làm nên **Hào khí Đông A** 3 lần đánh thắng đế quốc Mông – Nguyên. | Ngược lại, sang nửa sau thế kỷ XIV, mặt trái của đặc quyền dòng tộc, hôn nhân cận huyết và kinh tế điền trang – nông nô bộc lộ gay gắt: quý tộc tha hóa, chiếm đoạt công điền làm bùng nổ khởi nghĩa nông dân, buộc triều Trần phải nhường chỗ cho cải cách Hồ Quý Ly năm 1400. | Tóm lại, quân chủ quý tộc – hoàng tộc thời Trần là mô hình cực kỳ thích ứng với yêu cầu tập trung sức mạnh vệ quốc thế kỷ XIII, nhưng về dài hạn vẫn vấp phải giới hạn nội tại trước xu thế quan liêu hóa và kinh tế tiểu nông. | Em xin hết phần trình bày ạ."}],"followUps":[{"q":"Phân biệt sự khác nhau giữa \u0027Thái ấp\u0027 và \u0027Điền trang\u0027 thời Trần?","a":"Thưa thầy/cô, Thái ấp là vùng đất nhà nước ban cấp cho vương hầu đóng dinh thự và hưởng tô thuế thay bổng lộc, về nguyên tắc không thuộc sở hữu mua bán tư nhân; còn Điền trang (từ năm 1266) là đất hoang do vương hầu tự bỏ vốn chiêu mộ dân lưu tán khai khẩn nên thuộc quyền sở hữu tư hữu trọn vẹn của quý tộc."},{"q":"Tại sao chế độ Thái ấp và quân riêng vương hầu thời Trần không gây cát cứ trong thế kỷ XIII mà lại giúp củng cố trung ương?","a":"Thưa thầy/cô, vì các vương hầu Trần đều gắn bó máu thịt trong cùng một dòng tộc (\u0027tông tử duy thành\u0027) đặt dưới uy quyền tối cao của Thái Thượng hoàng; đồng thời áp lực sống còn trước giặc Mông – Nguyên buộc họ gắn chặt với triều đình, biến hệ thống thái ấp quanh đồng bằng thành mạng lưới phòng thủ và hậu cần cực hiệu quả."}]},{"num":8,"tier":"nhomA","cluster":"Cụm III: Đỉnh cao Lê Sơ \u0026 Ly tâm – Thống nhất","title":"Lựa chọn 01 sự kiện/giai đoạn làm minh chứng để mô tả, phân tích hai xu hướng ly tâm – cát cứ và thống nhất tồn tại trong lịch sử Việt Nam trung đại?","errata":"Đề yêu cầu \u0027Lựa chọn 01 sự kiện/giai đoạn\u0027 — phải chốt dứt khoát ngay câu mở đầu chọn giai đoạn Thế kỷ XVI – đầu thế kỷ XIX (có thể giữ Loạn 12 sứ quân TK X làm ví dụ so sánh phụ nếu hội đồng hỏi thêm).","segments":[{"time":"0:00 – 0:35","label":"Mở đầu \u0026 Chốt thẳng 01 minh chứng chủ lực","text":"Thưa thầy/cô, em xin trình bày Câu 8 về hai xu hướng ly tâm – cát cứ và thống nhất trong lịch sử Việt Nam trung đại. Trong suốt tiến trình quân chủ, **xu hướng ly tâm – cát cứ** và **xu hướng thống nhất – tập quyền** luôn vận động đan xen biện chứng, nhưng thống nhất cuối cùng luôn là dòng chủ lưu tất yếu. | Để mô tả và phân tích trọn vẹn nhất quy luật này, em xin chọn minh chứng là **giai đoạn Thế kỷ XVI đến đầu thế kỷ XIX** — từ cục diện phân liệt Nam – Bắc triều, Trịnh – Nguyễn cho đến công cuộc thống nhất của Tây Sơn và Triều Nguyễn."},{"time":"0:35 – 2:25","label":"Phần 1: Mô tả \u0026 Phân tích xu hướng Ly tâm – Cát cứ (1527 – 1786)","text":"Thứ nhất, về **xu hướng ly tâm – cát cứ**, giai đoạn thế kỷ XVI – XVIII thể hiện sự phân liệt sâu sắc và kéo dài chưa từng có qua nhiều tầng nấc. | Tầng thứ nhất là **chiến tranh Nam – Bắc triều (1533 – 1592)** giữa Bắc triều nhà Mạc ở Thăng Long và Nam triều Lê Trung hưng ở Thanh Hóa kéo dài gần 60 năm với **38 trận đánh**. Ngay cả khi mất Thăng Long năm 1592, tàn dư nhà Mạc vẫn cát cứ tại **Cao Bằng gần 85 năm (1592 – 1677)** song song với chính quyền chúa Bầu họ Vũ ở Tuyên Quang. | Tầng thứ hai sâu rộng hơn là **cục diện Đàng Ngoài – Đàng Trong**: sau 7 lần nội chiến **Trịnh – Nguyễn (1627 – 1672)** bất phân thắng bại, đất nước bị chia cắt suốt hơn một thế kỷ dọc giới tuyến **sông Gianh – Lũy Thầy** thành hai thiết chế chính trị, quân sự, kinh tế riêng biệt. | Phân tích sâu, lực ly tâm mạnh mẽ ấy bắt nguồn từ **4 nguyên nhân cốt lõi**: (1) Chính quyền trung ương suy thoái nghiêm trọng cuối Lê Sơ và thể chế Vua Lê – Chúa Trịnh biến dạng; (2) Chính sách ưu đãi công thần tạo ra những dòng họ đại quý tộc đối trọng; (3) **Đặc thù địa – chính trị**: lãnh thổ mở rộng dài hẹp về phương Nam bị chia cắt bởi đèo Ngang, sông Gianh, đèo Hải Vân vượt quá khả năng kiểm soát hành chính – giao thông thời tiền cận đại; và (4) Trong suốt thế kỷ XVII – XVIII ít áp lực ngoại xâm trực tiếp từ phương Bắc nên lực cố kết phòng vệ truyền thống tạm suy giảm."},{"time":"2:25 – 4:15","label":"Phần 2: Mô tả \u0026 Phân tích xu hướng Thống nhất tất yếu (1771 – 1832)","text":"Thứ hai, dù chia cắt hơn hai thế kỷ, **xu hướng thống nhất đã vươn lên chiến thắng tất yếu qua 3 nấc thang kế tiếp nhau**. | Nấc 1 là **Phong trào Tây Sơn và vua Quang Trung (1771 – 1789)**: đáp ứng khát vọng hòa bình của quần chúng nhân dân, Tây Sơn lần lượt đập tan cả 3 tập đoàn Nguyễn – Trịnh – Lê, **xóa bỏ ranh giới sông Gianh** và đánh tan ngoại xâm Xiêm (1785), Thanh (1789) → **đặt nền tảng phá vỡ chia cắt lãnh thổ**. | Nấc 2 là **vua Gia Long (1802)**: lập vương triều Nguyễn kiểm soát trọn vẹn từ Ải Nam Quan đến Mũi Cà Mau → **hoàn thành thống nhất về lãnh thổ và vương quyền**. | Nấc 3 là **cải cách hành chính Minh Mệnh (1831 – 1832)**: xóa bỏ Bắc Thành, Gia Định Thành, lập **30 tỉnh và phủ Thừa Thiên** trực thuộc trung ương → **hoàn tất thống nhất triệt để về thiết chế hành chính**. | Sở dĩ xu hướng thống nhất luôn thắng thế là nhờ **3 cơ sở nội tại bền chặt**: cộng đồng cư dân cả hai Đàng chung cội nguồn văn hóa và ngôn ngữ tiếng Việt; nhu cầu giao lưu kinh tế liên vùng ngày càng gắn bó (lúa gạo Nam Bộ trao đổi hàng thủ công Bắc Hà); và đặc biệt là ý thức quốc gia thống nhất ăn sâu trong tâm thức — bằng chứng là suốt hơn 100 năm chia cắt, cả chúa Trịnh lẫn chúa Nguyễn vẫn cùng dùng niên hiệu vua Lê, cùng thừa nhận một nước Đại Việt chung!"},{"time":"4:15 – 4:50","label":"Chốt biện chứng \u0026 Kết thúc","text":"Nhìn nhận biện chứng, lịch sử thế kỷ XVI – đầu XIX cho thấy thống nhất không phải trạng thái tự nhiên bất biến mà là thành quả đấu tranh nâng tầm năng lực quản trị quốc gia. Thậm chí còn có một nghịch lý lịch sử thú vị: chính thế cạnh tranh phân quyền lại thúc đẩy chúa Nguyễn mở cõi phương Nam và mở cửa giao thương, để khi thống nhất năm 1802, đất nước Việt Nam rộng lớn gần gấp đôi trước đó! | Em xin hết phần trình bày ạ."}],"followUps":[{"q":"So sánh sự cát cứ thế kỷ X (Loạn 12 sứ quân) với thế kỷ XVI–XVIII (Trịnh – Nguyễn), đâu là điểm khác biệt lớn nhất?","a":"Thưa thầy/cô, cát cứ thế kỷ X là sự phân tán tự phát, quy mô nhỏ của các thủ lĩnh hào trưởng khi nhà nước độc lập còn non trẻ và nhanh chóng chấm dứt sau 3 năm (965–968); còn phân liệt thế kỷ XVI–XVIII là sự đối đầu quy mô lớn kéo dài hơn 2 thế kỷ giữa các chính quyền có bộ máy, quân đội, lãnh thổ hoàn chỉnh gắn liền với tiến trình mở cõi phương Nam."},{"q":"Vì sao suốt hơn 100 năm chia cắt sông Gianh (1672–1774), Đàng Trong và Đàng Ngoài không tách thành hai dân tộc riêng?","a":"Thưa thầy/cô, vì cư dân hai Đàng chung một ngôn ngữ tiếng Việt, chung nền văn hóa Đại Việt và tín ngưỡng tổ tiên, duy trì giao thương liên vùng mật thiết và trên phương diện chính thống cả hai chúa vẫn đều tôn phù chung niên hiệu vua Lê ở Thăng Long."}]},{"num":9,"tier":"nhomC","cluster":"Cụm II: Thể chế \u0026 Văn hóa TK X – XIV","title":"Mô tả và phân tích những nét nổi bật của văn hóa Đại Việt thời Lý - Trần - Hồ?","errata":null,"segments":[{"time":"0:00 – 0:30","label":"Mở đầu \u0026 Nền tảng hình thành","text":"Thưa thầy/cô, em xin trình bày Câu 9 về những nét nổi bật của văn hóa Đại Việt thời Lý – Trần – Hồ (thế kỷ XI đến đầu thế kỷ XV). Đây là **thời kỳ phục hưng rực rỡ và khai phóng nhất** của văn minh Đại Việt, được xây dựng trên **3 nền tảng**: độc lập lâu dài gắn với kinh đô Thăng Long (1010); khơi dậy mạch nguồn văn minh Sông Hồng; và tiếp thu chọn lọc tinh hoa Trung Hoa, Ấn Độ qua Champa. | Em xin mô tả nhanh 5 mảng thành tựu rồi tập trung phân tích 3 nét nổi bật cốt lõi."},{"time":"0:30 – 2:35","label":"Phần 1: Mô tả 5 mảng thành tựu văn hóa tiêu biểu (Chọn lọc dẫn chứng đinh)","text":"Thứ nhất, về **tư tưởng, tôn giáo và tín ngưỡng**: nổi bật nhất là tinh thần ***\u0027Tam giáo đồng nguyên\u0027*** — Phật, Đạo, Nho chung sống hòa hợp. Phật giáo đạt cực thịnh dưới thời Lý – Trần, kết tinh đỉnh cao khi vua Trần Nhân Tông sáng lập **Thiền phái Trúc Lâm Yên Tử** đậm bản sắc Việt; song song đó Nho giáo từng bước đi lên và chiếm vai trò chủ đạo vào cuối Trần – Hồ; còn tín ngưỡng dân gian thờ tổ tiên, anh hùng dân tộc hòa quyện mật thiết với văn hóa cung đình. | Thứ hai, về **giáo dục và khoa cử**: nhà Lý dựng **Văn Miếu năm 1070**, mở khoa thi đầu tiên năm **1075**, lập Quốc Tử Giám năm **1076**; nhà Trần quy củ hóa thi cử, đặt lệ **Tam khôi năm 1247**; nhà Hồ mở rộng trường học, cấp học điền và thêm môn thi viết, toán — đào tạo hàng loạt danh nhân kiệt xuất như Lê Văn Hưu, Mạc Đĩnh Chi, Chu Văn An. | Thứ ba, về **văn học**: văn học chữ Hán tỏa sáng hào khí yêu nước qua *Nam quốc sơn hà*, *Hịch tướng sĩ*, *Bạch Đằng giang phú*, *Việt điện u linh*; đặc biệt từ thế kỷ XI – XII, **chữ Nôm ra đời** và phát triển qua Nguyễn Thuyên, Nguyễn Sĩ Cố, Hồ Quý Ly, khẳng định ý thức tự chủ ngôn ngữ dân tộc. | Thứ tư, về **kiến trúc, điêu khắc và nghệ thuật**: để lại những công trình kiệt tác như chùa Diên Hựu (Một Cột), tháp Báo Thiên, **Thành nhà Hồ** bằng đá khối đồ sộ; hình tượng rồng thời Lý mềm mại cuộn lá đề; đúc nên ***\u0027An Nam tứ đại khí\u0027*** (Tháp Báo Thiên, Chuông Quy Điền, Vạc Phổ Minh, Tượng Phật chùa Quỳnh Lâm) cùng nghệ thuật chèo, tuồng, múa rối nước. | Thứ năm, về **khoa học – kỹ thuật**: đạt thành tựu tiên phong với bộ quốc sử *Đại Việt sử ký* của Lê Văn Hưu, *Binh thư yếu lược*, thiên văn với *Linh lung nghi* của Đặng Lộ, y dược Nam y của Tuệ Tĩnh và vũ khí ***Thần cơ sang pháo*** của Hồ Nguyên Trừng."},{"time":"2:35 – 4:25","label":"Phần 2: Phân tích sâu 3 nét nổi bật bản chất của văn hóa Lý – Trần – Hồ","text":"Từ 5 mảng thành tựu trên, có thể rút ra **3 nét nổi bật mang tầm vóc học thuật** của văn hóa Lý – Trần – Hồ. | Một là **tính phục hưng mạnh mẽ và ý thức dân tộc sâu sắc**: sau 1.000 năm bị kìm hãm, người Việt nhanh chóng sáng tạo chữ Nôm, biên soạn quốc sử, lập Thiền phái riêng — khiến sử gia Lê Quý Đôn phải ca ngợi: *\u0027Nước Nam ở hai triều Lý, Trần nổi tiếng là văn minh\u0027*. | Hai là **tính dung hợp, khai phóng và nhân văn cao độ**: Tam giáo không bài xích nhau, văn hóa cung đình gắn bó gần gũi với văn hóa dân gian, không khí tư tưởng cởi mở — rất khác với sự độc tôn Nho giáo giáo điều và khoảng cách cung đình – dân gian thời Lê Sơ sau này. | Ba là **sự chuyển dịch quỹ đạo không gian văn hóa**: nếu giai đoạn Lý và đầu Trần mang đậm sắc thái Đông Nam Á – Nam Á (dấu ấn Phật giáo và giao lưu nghệ thuật Champa), thì từ cuối Trần sang Hồ đã chuyển dịch mạnh sang **quỹ đạo Đông Á quan liêu Nho giáo**, chuẩn bị tiền đề tư tưởng cho thế kỷ XV."},{"time":"4:25 – 4:50","label":"Chốt học thuật \u0026 Kết thúc","text":"Tóm lại, văn hóa Đại Việt thời Lý – Trần – Hồ là **đỉnh cao phục hưng thứ nhất** của văn minh dân tộc — không chỉ lưu giữ bản sắc Việt mà còn kết tinh thành sức mạnh tinh thần vô địch giúp Đại Việt đánh bại mọi thế lực xâm lược hùng mạnh nhất thời đại. | Em xin hết phần trình bày ạ."}],"followUps":[{"q":"Điểm khác biệt căn bản nhất giữa văn hóa Lý – Trần và văn hóa thời Lê Sơ?","a":"Thưa thầy/cô, văn hóa Lý – Trần dựa trên tinh thần \u0027Tam giáo đồng nguyên\u0027 (Phật giáo giữ vị trí hàng đầu), cởi mở, khai phóng, văn hóa cung đình và dân gian hòa quyện; còn văn hóa Lê Sơ chuyển sang độc tôn Nho giáo làm hệ tư tưởng chính thống, lễ nghi quy củ nhưng văn hóa cung đình tách biệt hẳn với văn hóa dân gian."},{"q":"Kể tên chính xác 4 công trình trong \u0027An Nam tứ đại khí\u0027?","a":"Thưa thầy/cô, \u0027An Nam tứ đại khí\u0027 gồm 4 kiệt tác thời Lý – Trần là: Tháp Báo Thiên (Hà Nội), Chuông Quy Điền (ở chùa Một Cột, Hà Nội), Vạc Phổ Minh (Nam Định) và Tượng Phật chùa Quỳnh Lâm (Quảng Ninh)."}]},{"num":10,"tier":"nhomC","cluster":"Cụm III: Đỉnh cao Lê Sơ \u0026 Ly tâm – Thống nhất","title":"Khái quát cuộc khởi nghĩa Lam Sơn và phân tích nguyên nhân, ý nghĩa lịch sử của sự thành lập vương triều Lê?","errata":"Cân đối thời lượng: chỉ dành ~1 phút 30 giây khái quát Lam Sơn để dành hơn nửa thời gian phân tích sâu Nguyên nhân và Ý nghĩa lập triều Lê (15/4/1428).","segments":[{"time":"0:00 – 0:30","label":"Mở đầu \u0026 Bối cảnh","text":"Thưa thầy/cô, em xin trình bày Câu 10: Khởi nghĩa Lam Sơn và nguyên nhân, ý nghĩa lịch sử sự thành lập vương triều Lê. Sau **20 năm đô hộ và hủy diệt văn hóa tàn bạo của nhà Minh (1407 – 1427)**, thắng lợi của khởi nghĩa Lam Sơn đã khai sinh **vương triều Lê Sơ ngày 15 tháng 4 năm 1428**. | Em xin trình bày 3 nội dung: khái quát khởi nghĩa Lam Sơn, nguyên nhân thành lập và ý nghĩa lịch sử của vương triều Lê."},{"time":"0:30 – 2:00","label":"Phần 1: Khái quát 4 chặng Khởi nghĩa Lam Sơn (1418 – 1427)","text":"Thứ nhất, khái quát cuộc **khởi nghĩa Lam Sơn**. Trước ách vơ vét, đốt sách, đục bia và bắt nhân tài của nhà Minh, các cuộc khởi nghĩa Hậu Trần đều thất bại. Sau **Hội thề Lũng Nhai năm 1416**, đầu năm **1418**, **Lê Lợi** dựng cờ khởi nghĩa ở Lam Sơn (Thanh Hóa), tự xưng Bình Định Vương, trải qua 4 chặng chiến lược. | Chặng 1 (**1418 – 1423**): hoạt động cực kỳ gian khổ ở miền núi Thanh Hóa, ba lần phải rút lên núi **Chí Linh** bảo toàn lực lượng. | Chặng 2 (**1423 – 1424**): chủ động tạm hòa với quân Minh để củng cố lực lượng và tích trữ lương thảo. | Chặng 3 (**1424 – 1425 — Bước ngoặt chiến lược**): thực hiện kế hoạch của **Nguyễn Chích**, nghĩa quân tiến vào giải phóng **Nghệ An**, rồi quét sạch giặc từ Thanh Hóa đến đèo Hải Vân, xây dựng hậu phương rộng lớn vững chắc. | Chặng 4 (**1426 – 1428 — Tiến ra Bắc toàn thắng**): tháng **11/1426** đại thắng **Tốt Động – Chúc Động**; tháng **10/1427** đập tan 15 vạn viện binh Liễu Thăng, Mộc Thạnh tại **Chi Lăng – Cần Trạm – Phố Cát – Xương Giang**; ngày **10/12/1427** mở **Hội thề Đông Quan** kết thúc chiến tranh đầy nhân đạo và tháng 1/1428 quân Minh rút hết về nước."},{"time":"2:00 – 3:15","label":"Phần 2: Phân tích nguyên nhân thành lập vương triều Lê (15/4/1428)","text":"Thứ hai, sự thành lập **vương triều Lê ngày 15/4/1428** xuất phát từ hai nhóm nguyên nhân tất yếu. | Về **nguyên nhân khách quan**: sau 20 năm Minh thuộc, cả nhà Trần và nhà Hồ đều đã suy tàn, hoàn toàn mất vai trò lịch sử — nhân vật Trần Cảo được dựng lên trước đó chỉ mang danh nghĩa sách lược tạm thời, không đủ uy tín lẫn năng lực gánh vác; trong khi đất nước hoang tàn sau chiến tranh đòi hỏi cấp bách một chính quyền trung ương đủ uy quyền để tái thiết quốc gia. | Về **nguyên nhân chủ quan — giữ vai trò quyết định**: thắng lợi vĩ đại của 10 năm khởi nghĩa Lam Sơn đã hội tụ uy tín chính trị tuyệt đối vào **Lê Lợi** cùng bộ tham mưu kiệt xuất như **Nguyễn Trãi** và các công thần Lam Sơn. Khác hẳn các cuộc chuyển giao hay đảo chính cung đình trước đó, vương triều Lê ra đời **trực tiếp từ cuộc chiến tranh giải phóng dân tộc** nên nhận được sự ủng hộ rộng khắp của toàn dân, tạo tính chính danh lịch sử cực kỳ vững chắc."},{"time":"3:15 – 4:25","label":"Phần 3: Phân tích 3 ý nghĩa lịch sử lớn của sự thành lập vương triều Lê","text":"Thứ ba, sự ra đời của vương triều Lê mang **3 ý nghĩa lịch sử trọng đại**. | Một là **khôi phục vĩnh viễn quốc thống và cứu sống nền văn hiến Đại Việt**: ngày 15/4/1428 Lê Thái Tổ lên ngôi ở điện Kính Thiên, niên hiệu Thuận Thiên, khôi phục quốc hiệu **Đại Việt**, định đô Đông Đô/Đông Kinh (1430) và công bố tuyên ngôn độc lập bất hủ *Bình Ngô đại cáo*. | Hai là **tái thiết sâu rộng kinh tế – xã hội hậu chiến**: triều đình lập tức giải ngũ **25 vạn quân về làm ruộng**, kêu gọi dân phiêu tán trở về quê cũ, lập sổ điền và ban hành phép **Quân điền năm 1429**, củng cố mạnh mẽ nền tảng kinh tế tiểu nông. | Ba là **mở ra bước ngoặt chuyển đổi mô hình thể chế**: đặt nền móng chuyển từ mô hình quân chủ quý tộc đơn tộc (Lý – Trần) sang **quân chủ chuyên chế quan liêu đa tộc** (chia 5 đạo, mở cửa khoa cử và tập hợp công thần nhiều dòng họ), tạo tiền đề trực tiếp cho thời đại cực thịnh Hồng Đức dưới triều Lê Thánh Tông."},{"time":"4:25 – 4:50","label":"Chốt học thuật \u0026 Kết thúc","text":"Tóm lại, sự thành lập vương triều Lê năm 1428 thực sự là **\u0027cuộc tái sinh\u0027 của quốc gia Đại Việt** sau cơn bĩ cực Minh thuộc, khởi đầu một thế kỷ cường thịnh bậc nhất khu vực Đông Nam Á. | Em xin hết phần trình bày, mong nhận được câu hỏi của thầy/cô ạ."}],"followUps":[{"q":"Tính chất thành lập của vương triều Lê Sơ có gì khác biệt so với nhà Lý và nhà Trần?","a":"Thưa thầy/cô, nhà Lý và nhà Trần ra đời từ quá trình chuyển giao trong thời bình dựa vào cận thần hoặc ngoại thích nên mang tính \u0027đơn tộc\u0027 chặt chẽ; còn nhà Lê Sơ ra đời trực tiếp từ 10 năm chiến tranh giải phóng dân tộc nên ngay từ đầu mang tính \u0027đa tộc\u0027 (hội tụ công thần nhiều dòng họ), và cũng chính điều đó dẫn tới cuộc cải cách tập quyền của Lê Thánh Tông sau này."},{"q":"Vì sao Hội thề Đông Quan (10/12/1427) được đánh giá là đỉnh cao nghệ thuật kết thúc chiến tranh?","a":"Thưa thầy/cô, vì nó kết hợp hoàn hảo tư tưởng nhân nghĩa (\u0027lấy đại nghĩa thắng hung tàn\u0027) với tầm nhìn ngoại giao thực tế: tránh đổ máu vô ích khi quân Minh đã cùng đường, giữ thể diện cho thiên triều để nhanh chóng lập lại hòa bình và quan hệ bang giao ổn định lâu dài."}]},{"num":11,"tier":"nhomB","cluster":"Cụm III: Đỉnh cao Lê Sơ \u0026 Ly tâm – Thống nhất","title":"Trình bày nguyên nhân, đặc điểm, ý nghĩa của cuộc cải cách hành chính dưới thời Lê Thánh Tông (1442-1497)?","errata":"Lưu ý phân biệt niên đại: 1442–1497 là năm sinh – năm mất; thời gian trị vì là 1460–1497; đỉnh cao cải cách là 1466–1471 (lập đạo Quảng Nam năm 1471, không phải 1487).","segments":[{"time":"0:00 – 0:30","label":"Mở đầu \u0026 Định vị cải cách","text":"Thưa thầy/cô, em xin trình bày Câu 11 về cuộc cải cách hành chính dưới thời vua **Lê Thánh Tông** (sinh 1442, mất 1497; trị vì **1460 – 1497**). Với đỉnh cao là **Dụ Hiệu định quan chế năm 1471**, đây là cuộc cải cách hành chính toàn diện, quy củ và thành công bậc nhất trong lịch sử quân chủ Việt Nam. | Em xin phân tích rõ 3 phương diện: nguyên nhân, đặc điểm cốt lõi và ý nghĩa lịch sử cùng giá trị kế thừa."},{"time":"0:30 – 1:25","label":"Phần 1: Nguyên nhân tiến hành cải cách","text":"Thứ nhất, cuộc cải cách xuất phát từ **3 nguyên nhân cấp bách**. | Một là yêu cầu **khắc phục khủng hoảng cung đình và nạn lộng quyền công thần đầu triều Lê Sơ**: sau khi Lê Thái Tổ mất năm 1433, liên tiếp xảy ra cảnh ấu chúa — Thái Tông mới 2 tuổi, Nhân Tông 9 tuổi — khiến các đại thần như Lê Sát, Lê Ngân chia bè phái tranh đoạt, dẫn tới vụ án oan **Lệ Chi Viên (1442)** và chính biến **Lê Nghi Dân giết vua đoạt ngôi (1459)**. | Hai là **bất cập trong cơ cấu bộ máy cũ**: trung ương còn nhiều cấp trung gian như Tể tướng, Đại hành khiển dễ lấn át quyền vua; địa phương chỉ chia 5 đạo quá rộng để Hành khiển thâu tóm cả hành chính, quân sự lẫn tư pháp, tiềm ẩn nguy cơ cát cứ. | Ba là **yêu cầu quản trị quốc gia đang mở rộng cường thịnh**, đặc biệt khi lãnh thổ mở tới đèo Cù Mông và lập thêm đạo Quảng Nam năm **1471**."},{"time":"1:25 – 3:45","label":"Phần 2: Đặc điểm nổi bật của cuộc cải cách (Trung ương – Địa phương – Công vụ)","text":"Thứ hai, cuộc cải cách mang **4 đặc điểm cốt lõi** cực kỳ hiện đại. | Một là nguyên tắc xuyên suốt **tập quyền tuyệt đối vào Hoàng đế đi đôi với \u0027tản quyền – kiểm soát chéo\u0027**. Chính *Đại Việt sử ký toàn thư* ghi rõ tư tưởng Dụ năm **1471**: *\u0027Khiến cho quan to, quan nhỏ cùng ràng buộc với nhau; chức trọng chức khinh cùng kiềm chế lẫn nhau. Uy quyền không bị lợi dụng, thế nước vậy là khó lay\u0027*. | Hai là **tinh gọn Trung ương, xóa bỏ hoàn toàn cấp trung gian**: bãi bỏ chức Tướng quốc, Tể tướng, Đại hành khiển và Tam sảnh; nhà vua trực tiếp điều hành **Lục bộ** (Lại, Hộ, Lễ, Binh, Hình, Công), đặt **Lục khoa** giám sát từng bộ tương ứng, **Lục tự** thừa hành chuyên môn, **Ngự sử đài** thanh tra tối cao, cùng Hàn lâm viện và 4 văn thư phòng chỉ làm nhiệm vụ giúp việc văn phòng. | Ba là **tổ chức lại Địa phương khoa học với thiết chế Tam ty**: chia nhỏ từ 5 đạo thành 12 đạo (1466) rồi **13 đạo thừa tuyên (1471)** và phủ Trung Đô. Tại mỗi đạo đặt **Tam ty độc lập kiềm chế nhau** gồm **Đô ty** (quân sự), **Thừa ty** (hành chính – tài chính) và **Hiến ty** (thanh tra – tư pháp); đồng thời đưa pháp luật xuống tận làng xã bằng quy định chặt tiêu chuẩn **Xã trưởng**. | Bốn là **xây dựng nền công vụ chuyên nghiệp, pháp trị thanh liêm** theo phương châm *\u0027trước hết phải trị quan rồi mới đến trị dân\u0027*: tuyển quan chủ yếu qua **khoa cử Nho học** 3 năm một khoa từ 1463 (xây dựng đội ngũ **5.370 quan lại** theo *Thiên Nam dư hạ tập*); lần đầu áp dụng chế độ **Thí chức** (thử việc), **luật Hồi tỵ** chống bè phái (Điều 98 Luật Hồng Đức), chế độ **Khảo khóa** *\u00273 năm sơ khảo, 6 năm tái khảo, 9 năm thông khảo\u0027* (1471), **Lệ thải quan viên (1478)**, tiền Dưỡng liêm và đặc biệt dành tới **78 trên 722 điều chống tham nhũng** trong *Quốc triều hình luật*."},{"time":"3:45 – 4:50","label":"Phần 3: Ý nghĩa lịch sử, hạn chế \u0026 Giá trị kế thừa","text":"Thứ ba, về ý nghĩa lịch sử: cuộc cải cách đã chuyển hóa triệt để Đại Việt từ quân chủ quý tộc sang **quân chủ chuyên chế quan liêu Nho giáo đỉnh cao** — đưa Đại Việt trở thành cường quốc số 1 Đông Nam Á thế kỷ XV (theo đánh giá của học giả Deopik) và định hình khuôn mẫu bộ máy nhà nước suốt hơn 3 thế kỷ sau. | Dù có **giới hạn biện chứng** là quá phụ thuộc vào năng lực cá nhân nhà vua (nên sang Uy Mục, Tương Dực lập tức suy thoái), song những tư tưởng về tuyển dụng công chức công khai, kiểm soát quyền lực chéo, luật hồi tỵ và định kỳ sát hạch cán bộ theo triết lý *\u0027pháp luật là phép công của nhà nước\u0027* vẫn còn nguyên giá trị tham khảo sâu sắc cho cải cách hành chính hiện nay. | Em xin hết phần trình bày ạ."}],"followUps":[{"q":"Chế độ \u0027Hồi tỵ\u0027 thời Lê Thánh Tông là gì và có ý nghĩa ra sao?","a":"Thưa thầy/cô, Hồi tỵ (\u0027lánh đi\u0027) là quy định cấm bố trí quan lại làm việc tại quê quán hoặc nơi có người thân để ngăn chặn bè phái, bao che và tham nhũng; đồng thời Điều 98 Luật Hồng Đức còn xử phạt nghiêm cả hành vi cố tình viện cớ hồi tỵ để trốn tránh việc khó."},{"q":"Điểm giống và khác cơ bản giữa cải cách Lê Thánh Tông (TK XV) và Minh Mệnh (TK XIX)?","a":"Thưa thầy/cô, giống nhau ở mục tiêu tập quyền tuyệt đối, xóa trung gian, kiểm soát chéo và chống cát cứ; khác nhau ở quy mô quản trị (Minh Mệnh quản lý lãnh thổ dài rộng gấp đôi), cấp hành chính (30 tỉnh hiện đại hơn 13 đạo) và bộ ba trung ương Nội các – Đô sát viện – Cơ mật viện tinh vi hơn."}]},{"num":12,"tier":"nhomC","cluster":"Cụm III: Đỉnh cao Lê Sơ \u0026 Ly tâm – Thống nhất","title":"Trình bày và phân tích những đặc điểm của chính trị Việt Nam thế kỷ XVI-XVIII?","errata":"Đính chính: Trịnh Tùng là CON của Trịnh Kiểm; vua mất năm 1548 là Lê Trang Tông (Lê Thế Tông mất năm 1599); nhà Mạc giai đoạn Thăng Long đối đầu nhà MINH (1540–1541), không phải nhà Thanh.","segments":[{"time":"0:00 – 0:30","label":"Mở đầu \u0026 Định vị mạch nhân quả","text":"Thưa thầy/cô, em xin trình bày Câu 12 về những đặc điểm của chính trị Việt Nam thế kỷ XVI – XVIII. Đây là **ba thế kỷ chính trị biến động phức tạp, kéo dài và phân liệt nhất** trong lịch sử quân chủ Việt Nam, vận động theo một mạch nhân quả rất chặt chẽ. | Em xin phân tích qua **5 đặc điểm cốt lõi** gắn liền nhau."},{"time":"0:30 – 1:20","label":"Đặc điểm 1: Suy thoái của quân chủ tập quyền Lê Sơ \u0026 Vương triều Mạc (1527–1592)","text":"Đặc điểm thứ nhất là **sự suy thoái nhanh chóng của mô hình quân chủ chuyên chế tập quyền đầu thế kỷ XVI và sự ra đời của vương triều Mạc**. Sau khi Lê Hiến Tông mất năm 1505, các vua Lê Uy Mục, Lê Tương Dực ăn chơi sa đọa, phe phái tranh quyền đẩy triều Lê Sơ vào khủng hoảng. Năm **1527**, **Mạc Đăng Dung** phế vua Lê lập nên nhà Mạc. Trong 65 năm ở Thăng Long, nhà Mạc vẫn giữ khung 13 đạo, mở **22 khoa thi lấy 385 Tiến sĩ** và có nhiều chính sách cởi mở với công thương – văn hóa, nhưng không thoát khỏi áp lực nhà Minh (1540 – 1541) và vòng xoáy nội chiến."},{"time":"1:20 – 2:20","label":"Đặc điểm 2: Cục diện nội chiến kéo dài \u0026 chia cắt đất nước đa tầng nấc","text":"Đặc điểm thứ hai là **cục diện nội chiến phong kiến liên miên dẫn tới chia cắt lãnh thổ nhiều tầng nấc**. Trước hết là gần 60 năm **chiến tranh Nam – Bắc triều (1533 – 1592)** với **38 trận đánh** khốc liệt giữa Bắc triều nhà Mạc ở Thăng Long và Nam triều Lê Trung hưng do Nguyễn Kim lập Lê Trang Tông ở Thanh Hóa. Sau năm 1592, tàn dư nhà Mạc vẫn tiếp tục cát cứ ở **Cao Bằng gần 85 năm (1592 – 1677)** song song với họ Vũ (chúa Bầu) ở Tuyên Quang. | Nghiêm trọng hơn là **7 lần nội chiến Trịnh – Nguyễn (1627 – 1672)** bất phân thắng bại, lấy giới tuyến **sông Gianh – Lũy Thầy** chia đôi đất nước thành Đàng Ngoài và Đàng Trong suốt hơn một thế kỷ."},{"time":"2:20 – 3:15","label":"Đặc điểm 3: Biến dạng thể chế độc đáo \u0027Vua Lê – Chúa Trịnh\u0027 ở Đàng Ngoài","text":"Đặc điểm thứ ba là **sự biến dạng cực kỳ độc đáo của thiết chế nhà nước với mô hình lưỡng đầu \u0027Vua Lê – Chúa Trịnh\u0027** ở Đàng Ngoài từ năm **1599** (khi Trịnh Tùng — con Trịnh Kiểm — lập Phủ chúa). Suốt gần 250 năm tồn tại song song hai bộ máy: triều đình **vua Lê** (Lục bộ, Lục khoa, Lục tự) chỉ còn danh nghĩa chính thống, giữ việc ngoại giao, lễ nghi, khoa cử; còn **Phủ chúa Trịnh** (Ngũ phủ Phủ liêu, Tham tụng, Bồi tụng và hệ thống **Lục phiên** hoàn chỉnh năm **1718**) nắm trọn thực quyền quân sự, tài chính, nhân sự, còn địa phương đổi 13 đạo thành các trấn do võ quan Trấn thủ đứng đầu. Thể chế kỳ lạ ấy tồn tại dai dẳng nhờ sự ràng buộc sống còn đúng như lời Nguyễn Bỉnh Khiêm: *\u0027Lê tồn Trịnh tại, Lê bại Trịnh vong\u0027*."},{"time":"3:15 – 4:20","label":"Đặc điểm 4 \u0026 5: Chính quyền chúa Nguyễn Đàng Trong \u0026 Khủng hoảng TK XVIII – Bão táp nông dân","text":"Đặc điểm thứ tư là **sự hình thành chính quyền độc lập, năng động của các chúa Nguyễn ở Đàng Trong**. Bắt đầu từ năm **1558** khi Nguyễn Hoàng vào trấn thủ Thuận Hóa, các chúa Nguyễn từng bước xây dựng bộ máy hành chính – quân sự riêng gồm **12 dinh và 1 trấn** (đến năm **1744**, Nguyễn Phúc Khoát chính thức xưng Vương, lập Lục bộ), đồng thời đẩy mạnh công cuộc mở cõi phương Nam và xác lập chủ quyền Biển Đông. | Đặc điểm thứ năm là **cuộc khủng hoảng toàn diện thế kỷ XVIII làm bùng nổ bão táp phong trào nông dân**. Ở Đàng Ngoài, chính quyền Lê – Trịnh suy đồi (bán quan, nộp tiền thông kinh, phép bình lệ 1664, vỡ đê đói kém) khiến hàng loạt cuộc khởi nghĩa lớn nổ ra như Lê Duy Mật, Hoàng Công Chất, Nguyễn Danh Phương, Nguyễn Hữu Cầu. Ở Đàng Trong, quyền thần Trương Phúc Loan lũng đoạn triều chính — tạo ngòi nổ cho **phong trào Tây Sơn (1771)** vươn lên lật đổ cả ba tập đoàn Nguyễn – Trịnh – Lê."},{"time":"4:20 – 4:50","label":"Chốt đánh giá 2 mặt \u0026 Kết thúc","text":"Đánh giá khách quan, bức tranh chính trị thế kỷ XVI – XVIII có hai mặt rõ rệt: bên cạnh bi kịch nội chiến tàn phá và khủng hoảng thể chế quân chủ, chính sự cạnh tranh giữa hai Đàng lại tạo động lực mở mang lãnh thổ rộng gấp đôi về phương Nam và thúc đẩy mở cửa ngoại thương – đô thị. | Em xin hết phần trình bày ạ."}],"followUps":[{"q":"Vì sao chúa Trịnh nắm trọn thực quyền suốt gần 250 năm nhưng không phế bỏ hẳn vua Lê để tự xưng Hoàng đế?","a":"Thưa thầy/cô, vì trong tâm thức Nho giáo của sĩ phu, nhân dân và cả trong quan hệ sách phong với triều đình Trung Hoa, vua Lê vẫn là biểu tượng chính thống tối cao. Nếu phế vua Lê, họ Trịnh sẽ mất tính chính danh và lập tức bị họ Nguyễn, họ Mạc lấy danh nghĩa \u0027phù Lê\u0027 tiến đánh."},{"q":"Cục diện chia cắt Đàng Ngoài – Đàng Trong có phải hoàn toàn chỉ đem lại hệ quả tiêu cực không?","a":"Thưa thầy/cô, không hoàn toàn tiêu cực. Bên cạnh tổn thất nhân mạng và đứt gãy thống nhất, cuộc chạy đua tiềm lực giữa hai Đàng đã thúc đẩy chúa Nguyễn khai phá toàn bộ Nam Bộ và Biển Đông, buộc cả hai bên phá bỏ \u0027bế quan tỏa cảng\u0027 mở cửa giao thương quốc tế và làm phong phú thêm sắc thái văn hóa vùng miền."}]},{"num":13,"tier":"nhomC","cluster":"Cụm IV: Đàng Trong, Mạc Cao Bằng \u0026 Tây Sơn","title":"Nguyên nhân và diễn tiến của công cuộc mở mang lãnh thổ thời chúa Nguyễn ở Đàng Trong (thế kỷ XVI-XVIII)?","errata":"Bắt buộc nhớ đủ 6 mốc đất liền (1611 – 1653 – 1693 – 1698 – 1708 – 1757) VÀ 3 sử liệu vàng chủ quyền Hoàng Sa – Trường Sa (1634, 1686, 1776).","segments":[{"time":"0:00 – 0:30","label":"Mở đầu \u0026 Định vị tầm vóc","text":"Thưa thầy/cô, em xin trình bày Câu 13 về nguyên nhân và diễn tiến công cuộc mở mang lãnh thổ thời chúa Nguyễn ở Đàng Trong thế kỷ XVI – XVIII. Đây là quá trình chiến lược bền bỉ kéo dài suốt hai thế kỷ, đã **kiến tạo nên dáng hình lãnh thổ hình chữ S** của Việt Nam hiện đại. | Em xin trình bày theo 3 nội dung: nguyên nhân động lực, diễn tiến mở cõi trên đất liền và quá trình xác lập chủ quyền trên Biển Đông."},{"time":"0:30 – 1:25","label":"Phần 1: Ba nhóm nguyên nhân động lực của công cuộc mở cõi","text":"Thứ nhất, công cuộc mở cõi bắt nguồn từ **3 nhóm động lực lớn**. | Về **chính trị – quân sự**: từ khi Nguyễn Hoàng vào trấn thủ Thuận Hóa năm **1558** và kiêm Quảng Nam năm **1570**, các chúa Nguyễn đứng trước yêu cầu sống còn là phải xây dựng một hậu phương kinh tế, đất đai và nhân lực đủ mạnh để đối trọng với thế lực Lê – Trịnh ở Đàng Ngoài. | Về **kinh tế – xã hội**: giải quyết nhu cầu ruộng đất cấp bách cho làn sóng lưu dân đông đảo từ Bắc và Trung Bộ di cư vào Nam lánh nội chiến, thiên tai và sưu thuế nặng nề. | Về **điều kiện địa – lịch sử thuận lợi**: vương quốc Champa suy yếu nặng sau năm 1471; còn vùng đồng bằng Nam Bộ sau thời Phù Nam bị hoang hóa suốt nhiều thế kỷ, dân cư thưa thớt, triều đình Chân Lạp không có bộ máy quản lý và khai thác thực tế."},{"time":"1:25 – 3:25","label":"Phần 2: Diễn tiến mở mang lãnh thổ trên đất liền (Trục mốc vàng Bắc → Nam)","text":"Thứ hai, trên đất liền, công cuộc mở cõi diễn ra bài bản theo trục Bắc – Nam qua **3 chặng**. | **Nam Trung Bộ (Thế kỷ XVII)**: năm **1611**, chúa Nguyễn Hoàng vượt đèo Cù Mông lập **phủ Phú Yên** (Lưu thủ Văn Phong); năm **1653**, chúa Nguyễn Phúc Tần lập **dinh Thái Khang** (Khánh Hòa); năm **1693** (hoàn tất **1697**), chúa Nguyễn Phúc Chu lập trấn Thuận Thành rồi **phủ Bình Thuận**. | **Đông Nam Bộ – Gia Định**: đầu thế kỷ XVII lưu dân Việt khai hoang Đồng Nai; năm **1623** đặt trạm thu thuế tại Sài Gòn; năm **1679** đón hơn **3.000 di thần nhà Minh** (50 chiến thuyền, Dương Ngạn Địch – Trần Thượng Xuyên) khai phá Đồng Nai, Mỹ Tho. Mốc đỉnh cao là năm **1698**: Thống suất **Nguyễn Hữu Cảnh** lập **phủ Gia Định** gồm huyện Phước Long (Trấn Biên – Biên Hòa) và Tân Bình (Phiên Trấn – Sài Gòn), *\u0027đất rộng nghìn dặm, dân hơn 4 vạn hộ\u0027*, lập sổ đinh – sổ điền. | **Tây Nam Bộ – ĐBSCL (Thế kỷ XVIII)**: năm **1708** **Mạc Cửu** dâng đất lập **trấn Hà Tiên**; năm **1732** lập dinh Long Hồ (Vĩnh Long, Bến Tre); giai đoạn **1753 – 1757** chúa Nguyễn Phúc Khoát tiếp nhận Tầm Bôn, Lôi Lạp, Tầm Phong Long — hoàn chỉnh Đàng Trong gồm **12 dinh và 1 trấn**."},{"time":"3:25 – 4:25","label":"Phần 3: Diễn tiến xác lập \u0026 thực thi chủ quyền trên Biển Đông","text":"Thứ ba, song hành với đất liền, ngay từ đầu thế kỷ XVII các chúa Nguyễn đã tổ chức xác lập chủ quyền thực tế, hòa bình và liên tục trên **Biển Đông**: lập **đội Hoàng Sa** gồm 70 suất người xã An Vĩnh (Bình Sơn, Quảng Ngãi) — hằng năm tháng 2 ra đảo, tháng 8 về Cửa Eo nộp sản vật — kiêm quản **đội Bắc Hải** phụ trách Trường Sa, Côn Đảo và vùng biển vịnh Thái Lan. | Hoạt động nhà nước này được kiểm chứng khách quan qua **3 sử liệu vàng**: (1) Tư liệu Công ty Đông Ấn Hà Lan năm **1634** ghi nhận tàu *Grootebroek* đắm ở Hoàng Sa và thuyền trưởng đã trình báo chúa Nguyễn Phúc Nguyên; (2) Bản đồ *Toản tập Thiên Nam Tứ chí Lộ Đồ thư* của **Đỗ Bá năm 1686** ghi rõ *\u0027Bãi Cát Vàng\u0027* hằng năm cử 18 thuyền ra khai thác; và (3) tác phẩm ***Phủ biên tạp lục* của Lê Quý Đôn năm 1776**."},{"time":"4:25 – 4:50","label":"Chốt học thuật \u0026 Kết thúc","text":"Tóm lại, công cuộc mở cõi Đàng Trong đã tăng gần gấp đôi diện tích đất liền, biến đồng bằng sông Cửu Long thành vựa lúa khổng lồ, hình thành văn hóa Đàng Trong cởi mở đa tộc người (Việt – Chăm – Khmer – Hoa) và đặt nền tảng lịch sử – pháp lý vững chắc cho chủ quyền Hoàng Sa – Trường Sa hôm nay. | Em xin hết phần trình bày ạ."}],"followUps":[{"q":"Vì sao tư liệu tàu Hà Lan Grootebroek năm 1634 có giá trị pháp lý rất cao đối với chủ quyền Hoàng Sa?","a":"Thưa thầy/cô, vì đây là nguồn tư liệu độc lập, khách quan của người phương Tây từ đầu thế kỷ XVII — không phải sử Việt tự ghi — đã trực tiếp thừa nhận thẩm quyền quản lý và tài phán thực tế của chính quyền chúa Nguyễn đối với quần đảo Hoàng Sa."},{"q":"Chính sách khẩn hoang nào của các chúa Nguyễn giúp vùng đất Nam Bộ phát triển nhanh chóng như vậy?","a":"Thưa thầy/cô, đó là chính sách cực kỳ thông thoáng, tôn trọng sở hữu tư nhân — tiêu biểu như lệnh năm 1669 cho phép người dân khai khẩn rừng hoang thành ruộng được trưng làm \u0027bản bức tư điền\u0027 — kết hợp dung nạp hài hòa các cộng đồng lưu dân Việt, Chăm, Khmer và người Minh Hương."}]},{"num":14,"tier":"nhomB","cluster":"Cụm IV: Đàng Trong, Mạc Cao Bằng \u0026 Tây Sơn","title":"Đặc điểm và những chỉ báo hưng khởi của nền kinh tế hàng hóa và đô thị Việt Nam thế kỷ XVI-XVIII?","errata":"Đính chính tuyệt đối: Hội An và Thanh Hà thuộc ĐÀNG TRONG (tài liệu PDF cũ in nhầm sang Đàng Ngoài). Kẻ Chợ và Phố Hiến mới thuộc Đàng Ngoài!","segments":[{"time":"0:00 – 0:30","label":"Mở đầu \u0026 Đặt bối cảnh Toàn cầu hóa Sơ kỳ Cận đại","text":"Thưa thầy/cô, em xin trình bày Câu 14 về đặc điểm và những chỉ báo hưng khởi của kinh tế hàng hóa và đô thị Việt Nam thế kỷ XVI – XVIII. Đặt trong bối cảnh **Toàn cầu hóa Sơ kỳ Cận đại** (*Kỷ nguyên Thương mại*), giai đoạn này ghi nhận một nghịch lý đầy thú vị: dù chính trị phân liệt, kinh tế hàng hóa và đô thị lại đạt đỉnh cao hưng khởi nhất thời quân chủ. | Em xin trình bày 2 phần: **5 chỉ báo hưng khởi** cụ thể và **những đặc điểm bản chất** dưới góc nhìn mô hình *\u0027Tam thương\u0027*."},{"time":"0:30 – 3:05","label":"Phần 1: Năm \u0027chỉ báo hưng khởi\u0027 rõ nét (Định tính \u0026 Định lượng)","text":"Thứ nhất, sự hưng khởi của kinh tế hàng hóa và đô thị được đo lường qua **5 chỉ báo rất rõ nét**. | **Chỉ báo 1 — Sự chuyển dịch chính sách kinh tế của nhà nước**: do nhu cầu chiến tranh cần nguồn ngân khố lớn và vũ khí phương Tây, cả hai chính quyền Đàng Ngoài lẫn Đàng Trong đều tạm thời phá bỏ tư duy *\u0027trọng nông ức thương\u0027*, *\u0027bế quan tỏa cảng\u0027*, chủ động mở cửa giao thương với thương nhân ngoại quốc. | **Chỉ báo 2 — Sự bùng nổ thủ công nghiệp dân gian và chuyên môn hóa làng nghề**: hàng loạt làng nghề vươn lên sản xuất quy mô hàng hóa xuất khẩu như gốm Bát Tràng, Chu Đậu, Thổ Hà, Thanh Hà; dệt lụa Vạn Phúc, La Khê; rèn Vân Chàng; làm đường Quảng Nam – Quảng Ngãi; đồng thời xuất hiện nhiều nghề mới như khắc in ván gỗ, làm đường trắng, tranh sơn mài và mở rộng khai mỏ đồng (Tụ Long), bạc, kẽm. | **Chỉ báo 3 — Mở rộng mạng lưới nội thương liên vùng và tiền tệ hóa**: chợ làng, chợ tổng, chợ phủ mọc lên dày đặc, xuất hiện nhiều làng buôn chuyên nghiệp và tuyến giao thương liên vùng nhộn nhịp như chở thóc gạo Gia Định ra cung ứng miền Trung; tiền đồng và bạc lưu thông sôi động. | **Chỉ báo 4 — Hội nhập sâu vào mạng lưới hải thương quốc tế**: thương thuyền Trung Hoa, Nhật Bản (*Châu Ấn thuyền*), Xiêm cùng các công ty Đông Ấn phương Tây (Bồ Đào Nha, Hà Lan VOC, Anh EIC, Pháp) tấp nập lập thương điếm lâu dài; ta xuất khẩu tơ lụa, đường, gốm sứ, lâm sản quý và nhập bạc, đồng, len dạ, vũ khí. | **Chỉ báo 5 — Hưng khởi mạng lưới Đô thị – Thương cảng lưỡng cực ở cả hai Đàng**: Ở **Đàng Ngoài** nổi bật cặp lưỡng cực **Thăng Long – Kẻ Chợ** (36 phố phường, 8 chợ lớn) gắn với **Phố Hiến** (khoảng 2.000 nóc nhà, *\u0027Thứ nhất Kinh Kỳ, thứ nhì Phố Hiến\u0027*). Ở **Đàng Trong** nổi bật thương cảng quốc tế **Hội An** (sầm uất bậc nhất với phố Nhật, phố Phúc Kiến), **Thanh Hà** (*\u0027Đại Minh khách phố\u0027*), cùng Nước Mặn, Cù Lao Phố, Mỹ Tho, Bến Nghé và Hà Tiên."},{"time":"3:05 – 4:25","label":"Phần 2: Đặc điểm bản chất \u0026 Giới hạn qua mô hình \u0027Tam thương\u0027","text":"Thứ hai, phân tích sâu bản chất hiện tượng này qua mô hình ***\u0027Tam thương\u0027*** (Thương nghiệp – Thương nhân – Thương cảng), kinh tế hàng hóa và đô thị thế kỷ XVI – XVIII bộc lộ **3 đặc điểm – giới hạn lớn**. | Một là **tính chất \u0027nghịch lý\u0027 và tình thế**: sự hưng khởi gắn với nhu cầu mở cửa tình thế thời chiến chứ không xuất phát từ cải cách thể chế bảo vệ kinh tế thị trường lâu dài. | Hai là **sự khuyết thiếu khâu Thương nhân bản địa**: do định kiến Nho giáo *\u0027Sĩ – Nông – Công – Thương\u0027* và sự chèn ép, độc quyền của tầng lớp quan lại, thương nhân người Việt nhỏ bé và yếu vốn; toàn bộ mạch ngoại thương chủ yếu nằm trong tay Hoa kiều, thương nhân Nhật Bản và phương Tây → không thể hình thành giai cấp tư sản dân tộc độc lập. | Ba là **đô thị thiếu quyền tự trị thị dân và mang tính chất cảng cửa sông dễ suy tàn**: các đô thị đặt dưới sự kiểm soát chặt của quan lại phong kiến, lại nằm ở cửa sông dễ bị phù sa bồi lấp (như Phố Hiến, Hội An). Do đó từ nửa sau thế kỷ XVIII, khi nội chiến bùng phát và chính sách đóng cửa quay trở lại, hệ thống cảng thị nhanh chóng suy tàn."},{"time":"4:25 – 4:50","label":"Chốt học thuật \u0026 Kết thúc","text":"Tóm lại, 5 chỉ báo hưng khởi chứng minh tiềm năng phát triển rất năng động của kinh tế Việt Nam khi mở cửa hướng biển, nhưng những giới hạn của mô hình *\u0027Tam thương\u0027* cũng lý giải sâu sắc vì sao đô thị cổ truyền Việt Nam chưa thể tự chuyển hóa lên chủ nghĩa tư bản như châu Âu. | Em xin hết phần trình bày ạ."}],"followUps":[{"q":"Vì sao đô thị Việt Nam thế kỷ XVI–XVIII rất phồn thịnh nhưng không sản sinh ra chủ nghĩa tư bản như ở Tây Âu?","a":"Thưa thầy/cô, do thiếu 3 điều kiện nền tảng: đô thị không có quy chế tự trị thị dân mà lệ thuộc hoàn toàn vào nhà nước quân chủ; thương nhân bản địa yếu thế để ngoại thương rơi vào tay người Hoa và phương Tây; và sản xuất thủ công chủ yếu vẫn gắn chặt với nông nghiệp làng xã khép kín."},{"q":"So sánh nhanh sự khác nhau giữa đô thị Thăng Long – Kẻ Chợ và thương cảng Hội An?","a":"Thưa thầy/cô, Kẻ Chợ vừa là trung tâm chính trị – hành chính vừa là đô thị công thương nội địa lớn nhất Đàng Ngoài; còn Hội An là thương cảng quốc tế thuần túy hướng biển với mức độ hội nhập thương nhân ngoại quốc cực cao."}]},{"num":15,"tier":"nhomA","cluster":"Cụm IV: Đàng Trong, Mạc Cao Bằng \u0026 Tây Sơn","title":"Trình bày bối cảnh, phân tích sự tồn tại và các mối quan hệ của nhà Mạc trong giai đoạn ở Cao Bằng?","errata":"Tập trung hoàn toàn vào giai đoạn Cao Bằng kéo dài gần 85 năm (1592–1677, trải qua cả Minh lẫn Thanh sau 1644), KHÔNG lan man kể lại thời kỳ ở Thăng Long (1527–1592).","segments":[{"time":"0:00 – 0:30","label":"Mở đầu \u0026 Định vị hiện tượng lịch sử","text":"Thưa thầy/cô, em xin trình bày Câu 15 về bối cảnh, sự tồn tại và các mối quan hệ của **nhà Mạc giai đoạn ở Cao Bằng**. Sau khi mất kinh đô Thăng Long cuối năm **1592**, nhà Mạc không diệt vong ngay mà rút lên vùng biên viễn Cao Bằng, tiếp tục tồn tại **gần 85 năm (1592 – 1677)** — một hiện tượng cát cứ biên cương cực kỳ đặc biệt. | Em xin phân tích qua 3 phần: bối cảnh rút lên Cao Bằng, 4 nguyên nhân tồn tại dai dẳng, và 3 trục mối quan hệ dẫn tới hồi kết năm 1677."},{"time":"0:30 – 1:15","label":"Phần 1: Bối cảnh nhà Mạc rút lên Cao Bằng (1592 – 1594)","text":"Thứ nhất, về **bối cảnh hình thành**: cuối năm **1592**, đại quân Lê – Trịnh do **Trịnh Tùng** chỉ huy tổng công phá Thăng Long, bắt giết vua Mạc Mậu Hợp, chấm dứt vai trò Bắc triều của nhà Mạc ở đồng bằng Bắc Bộ. Không cam chịu thất bại, các tôn thất họ Mạc — khởi đầu là Mạc Kính Chỉ, sau đó trải qua **3 đời kế tiếp là Mạc Kính Cung (1593 – 1625), Mạc Kính Khoan (1623 – 1638) và Mạc Kính Vũ (1638 – 1677)** — đã tổ chức rút lên vùng núi **Cao Bằng**, chọn **thành Nà Lữ** làm đại bản doanh duy trì chính quyền cát cứ suốt gần ba thế hệ."},{"time":"1:15 – 2:35","label":"Phần 2: Phân tích 4 nguyên nhân giúp nhà Mạc tồn tại gần 85 năm ở Cao Bằng","text":"Thứ hai, nhà Mạc trụ vững gần 85 năm nhờ **4 nguyên nhân chiến lược**. | Một là **địa hình biên viễn hiểm trở**: Cao Bằng núi non trùng điệp (*\u0027dễ thủ khó công\u0027*), sát biên giới Quảng Tây nên quân Lê – Trịnh rất khó tiếp vận và đánh dài ngày. | Hai là **\u0027ô bảo hộ\u0027 ngoại giao Minh → Thanh**: theo sách lược *\u0027chia để trị\u0027*, nhà Minh phong họ Mạc làm **An Nam Đô thống sứ**, gây áp lực buộc Lê – Trịnh để đất Cao Bằng cho họ Mạc trú ngụ khiến chúa Trịnh ngại động binh lớn. | Ba là **chiến tranh Trịnh – Nguyễn (1627 – 1672)**: họ Trịnh phải dồn binh lực đối phó chúa Nguyễn nên chấp nhận hòa hoãn phía Bắc. | Bốn là **trị an mềm dẻo**: họ Mạc gắn kết tốt với thổ ty và nhân dân Tày, Nùng để ổn định căn cứ Nà Lữ."},{"time":"2:35 – 4:25","label":"Phần 3: Phân tích 3 trục mối quan hệ phức tạp \u0026 Hồi kết năm 1677","text":"Thứ ba, sự tồn vong của nhà Mạc xoay quanh **3 trục mối quan hệ**. | **Với Lê – Trịnh** (vừa đối đầu vừa hòa hoãn): ban đầu nhà Mạc nhiều lần đánh xuống chiếm lại Thăng Long (**1600, 1623**), còn Lê – Trịnh chinh phạt bắt Mạc Kính Cung (**1625**) và đánh Mạc Kính Vũ (**1667**); nhưng từ **1625**, **Mạc Kính Khoan** khôn khéo dâng biểu quy thuận, nộp cống đổi lấy quyền tự trị (được phong *Thái úy Thông quốc công*). | **Với phương Bắc (Minh → Thanh — trục sống còn)**: nhà Mạc triều cống Minh, rồi sau **1644** chuyển sang cầu phong Thanh (nhận sắc phong Đô thống sứ năm **1661**). Bước ngoặt chí mạng xảy ra trong **Loạn Tam Phiên (1673 – 1677)**: **Mạc Kính Vũ sai lầm ngả theo Ngô Tam Quế** chống vua **Khang Hi** nên mất sạch ô bảo hộ nhà Thanh! | **Với thổ ty và dân Cao Bằng**: tôn trọng tập quán, mở mang nông nghiệp, biên mậu, Nho – Phật học (để lại thành Nà Lữ, chùa Đà Quận). | **Hồi kết năm 1677**: khi đã đình chiến với chúa Nguyễn (1672) và tố cáo Mạc Kính Vũ với nhà Thanh, chúa Trịnh Tạc sai **Đinh Văn Tả và Nguyễn Hữu Đăng** phá tan Nà Lữ; Mạc Kính Vũ chạy sang Long Châu, khép lại hoàn toàn 150 năm vương triều Mạc."},{"time":"4:25 – 4:50","label":"Chốt học thuật \u0026 Kết thúc","text":"Tóm lại, gần 85 năm nhà Mạc ở Cao Bằng là lát cắt điển hình về sự chi phối của **địa – chính trị khu vực Đông Á** đối với nội tình Đại Việt, đồng thời ghi nhận những đóng góp kinh tế – văn hóa đáng kể của họ Mạc đối với vùng biên viễn Cao Bằng. | Em xin hết phần trình bày ạ."}],"followUps":[{"q":"Yếu tố nào mang tính quyết định nhất khiến nhà Mạc sụp đổ hoàn toàn năm 1677 chứ không phải sớm hơn?","a":"Thưa thầy/cô, đó là sự hội tụ đúng thời điểm của 2 biến số lớn: chiến tranh Trịnh – Nguyễn tạm đình chiến từ năm 1672 giúp chúa Trịnh rảnh tay dồn binh lực ra Bắc; và Mạc Kính Vũ mắc sai lầm chết người khi theo Ngô Tam Quế trong Loạn Tam Phiên khiến vua Khang Hi rút bỏ hoàn toàn sự bảo trợ ngoại giao."},{"q":"Sự tồn tại của nhà Mạc ở Cao Bằng để lại dấu ấn tích cực nào đối với vùng đất biên viễn này?","a":"Thưa thầy/cô, nhà Mạc đã góp phần thúc đẩy khai hoang, phát triển thương mại biên mậu, truyền bá giáo dục Nho học – Phật học, tăng cường giao lưu văn hóa miền xuôi – miền núi và để lại nhiều di tích quý giá tại Cao Bằng như thành cổ Nà Lữ, chùa Đà Quận."}]},{"num":16,"tier":"nhomC","cluster":"Cụm IV: Đàng Trong, Mạc Cao Bằng \u0026 Tây Sơn","title":"Khái quát các giai đoạn, trình bày thành tựu và phân tích đóng góp của phong trào Tây Sơn?","errata":"Dùng chuẩn thuật ngữ sử học: Tây Sơn \u0027đặt nền tảng / bước đầu thống nhất về mặt lãnh thổ\u0027, còn \u0027hoàn thành thống nhất về mặt nhà nước\u0027 là triều Nguyễn (1802) và hành chính (1831–1832).","segments":[{"time":"0:00 – 0:30","label":"Mở đầu \u0026 Định vị phong trào","text":"Thưa thầy/cô, em xin trình bày Câu 16 về các giai đoạn, thành tựu và đóng góp của **phong trào Tây Sơn (1771 – 1789**, vương triều kéo dài đến **1802**). Đây là **phong trào nông dân vĩ đại nhất lịch sử Việt Nam** đã vươn tầm từ khởi nghĩa nông dân địa phương lên hoàn thành trọn vẹn hai sứ mệnh dân tộc lớn nhất thế kỷ XVIII. | Em xin trình bày theo 3 phần: khái quát 5 giai đoạn, thành tựu – 3 đóng góp lịch sử cốt lõi và nhìn nhận khách quan hạn chế."},{"time":"0:30 – 2:00","label":"Phần 1: Khái quát 5 giai đoạn chính (1771 – 1792)","text":"Thứ nhất, phong trào Tây Sơn phát triển thần tốc qua **5 giai đoạn chính**. | Giai đoạn 1 (**1771 – 1773**): trước sự lũng đoạn của quyền thần Trương Phúc Loan ở Đàng Trong, ba anh em **Nguyễn Nhạc, Nguyễn Huệ, Nguyễn Lữ** dựng cờ khởi nghĩa ở Tây Sơn thượng đạo (Bình Định), giải phóng Quy Nhơn – Quảng Ngãi. | Giai đoạn 2 (**1773 – 1783**): khôn khéo tạm hòa với quân Trịnh ở phía Bắc để tập trung lực lượng tiến công Gia Định, căn bản **lật đổ chính quyền chúa Nguyễn** ở Đàng Trong. | Giai đoạn 3 (**tháng 1/1785**): khi Nguyễn Ánh cầu viện **5 vạn quân Xiêm**, Nguyễn Huệ tổ chức trận phục kích quyết chiến chiến lược **Rạch Gầm – Xoài Mút** (Tiền Giang), đánh tan giặc Xiêm chỉ trong một ngày. | Giai đoạn 4 (**1786 – 1788**): tiến quân ra Bắc với khẩu hiệu *\u0027Phù Lê diệt Trịnh\u0027*, **lật đổ chính quyền chúa Trịnh** tồn tại hơn 200 năm và xóa bỏ triều Lê mạt khi Lê Chiêu Thống rước giặc ngoại xâm. | Giai đoạn 5 (**1788 – 1792**): Nguyễn Huệ lên ngôi **Hoàng đế Quang Trung**, hành quân thần tốc đại phá **29 vạn quân Mãn Thanh** tại **Ngọc Hồi – Đống Đa (mùng 5 Tết Kỷ Dậu 1789)**, rồi bắt tay tiến hành công cuộc cải cách xây dựng đất nước."},{"time":"2:00 – 4:10","label":"Phần 2: Thành tựu \u0026 Phân tích 3 đóng góp lịch sử lớn","text":"Thứ hai, từ tiến trình đó, phong trào Tây Sơn để lại **3 đóng góp lịch sử mang tầm vóc thời đại**. | **Đóng góp 1 — Xóa bỏ cục diện chia cắt hơn 200 năm, đặt nền tảng thống nhất đất nước**: bằng việc đập tan cả ba tập đoàn phong kiến mục nát Nguyễn – Trịnh – Lê, Tây Sơn đã xóa nhòa giới tuyến sông Gianh – Lũy Thầy, ngăn chặn nguy cơ đất nước bị chia cắt vĩnh viễn thành hai quốc gia riêng biệt. *(Lưu ý dùng chuẩn thuật ngữ: Tây Sơn đã đặt nền tảng và bước đầu thống nhất về lãnh thổ, mở đường cho sự hoàn thiện thống nhất nhà nước đầu thế kỷ XIX)*. | **Đóng góp 2 — Đánh tan hai thế lực ngoại xâm lớn ở cả hai đầu đất nước (Xiêm 1785 và Thanh 1789)**: bảo vệ nguyên vẹn chủ quyền lãnh thổ — đặc biệt là vùng đất Nam Bộ mới khai phá — đồng thời nâng nghệ thuật quân sự Việt Nam lên đỉnh cao với lối đánh **lui binh chiến thuật, hành quân thần tốc, bất ngờ và hỏa công áp đảo**. | **Đóng góp 3 — Công cuộc cải cách tiến bộ và tầm nhìn dân tộc của vua Quang Trung (1788 – 1792)**: ban hành ***Chiếu khuyến nông* (1789)** giúp nông nghiệp phục hồi nhanh chóng ngay năm 1791; **bãi bỏ chính sách \u0027ức thương\u0027**, chủ trương *\u0027mở cửa ải, thông chợ búa\u0027* mở rộng giao thương; rộng lòng trọng dụng trí thức cựu thần như Ngô Thì Nhậm, Phan Huy Ích, Nguyễn Thiếp; và đặc biệt mang tính cách mạng là **đưa chữ Nôm thành văn tự chính thức** trong hành chính, giáo dục, khoa cử cùng việc lập **Sùng Chính viện** dịch kinh sách."},{"time":"4:10 – 4:50","label":"Phần 3: Nhìn nhận hạn chế \u0026 Chốt học thuật","text":"Tuy nhiên, nhìn nhận khách quan, phong trào cũng bộc lộ **giới hạn dẫn tới sụp đổ năm 1802**: mâu thuẫn chia rẽ nội bộ giữa 3 anh em chia đất cai quản, chính sách Thẻ bài gây gò bó, để Nguyễn Ánh chiếm lại căn cứ Gia Định, và đặc biệt là sự ra đi đột ngột quá sớm của vua Quang Trung năm **1792** khi Quang Toản còn nhỏ. | Dù ngắn ngủi, phong trào Tây Sơn mãi là minh chứng hào hùng cho sức mạnh quật khởi của quần chúng nông dân khi gắn liền với lợi ích tối cao của độc lập và thống nhất dân tộc. | Em xin hết phần trình bày ạ."}],"followUps":[{"q":"Điểm giống nhau nổi bật nhất trong nghệ thuật quân sự của Nguyễn Huệ ở trận Rạch Gầm – Xoài Mút (1785) và Ngọc Hồi – Đống Đa (1789) là gì?","a":"Thưa thầy/cô, cả hai chiến thắng đều hội tụ 4 nguyên tắc xuất sắc: chủ động lui binh chiến thuật bảo toàn lực lượng và dụ địch kiêu ngạo (Trương Văn Đa ở Gia Định, Ngô Thì Nhậm ở Tam Điệp); hành quân thần tốc, tuyển quân và hậu cần tại chỗ; chọn đúng địa bàn quyết chiến tạo bất ngờ; và đánh nhanh thắng nhanh bằng hỏa công mạnh mẽ."},{"q":"Vì sao những cải cách rất tiến bộ của vua Quang Trung không duy trì được lâu dài?","a":"Thưa thầy/cô, vì phạm vi thực thi chủ yếu mới từ Phú Xuân ra Bắc (chưa ổn định được Nam Bộ), một số biện pháp như chế độ Thẻ bài triển khai hơi gấp gáp gây gò bó, và quan trọng nhất là quá phụ thuộc vào tầm vóc cá nhân vua Quang Trung nên bị đứt gãy ngay khi ông băng hà năm 1792."}]},{"num":17,"tier":"nhomC","cluster":"Cụm V: Triều Nguyễn \u0026 Di sản UNESCO","title":"Đặc điểm nổi bật của tổ chức bộ máy nhà nước quân chủ chuyên chế thời Nguyễn (nửa đầu thế kỷ XIX)?","errata":"Phân biệt rõ phạm vi Câu 17 (toàn cảnh đặc điểm bộ máy quân chủ chuyên chế Nguyễn suốt nửa đầu TK XIX: Gia Long + Minh Mệnh + Luật Gia Long + Quân đội + Tính bảo thủ) với Câu 19 (xoáy sâu riêng cuộc cải cách hành chính Minh Mệnh 1820–1841).","segments":[{"time":"0:00 – 0:30","label":"Mở đầu \u0026 Định vị mô hình","text":"Thưa thầy/cô, em xin trình bày Câu 17 về những đặc điểm nổi bật của tổ chức bộ máy nhà nước quân chủ chuyên chế thời Nguyễn nửa đầu thế kỷ XIX. Từ năm **1802**, lần đầu tiên trong lịch sử một vương triều thống nhất kiểm soát trọn vẹn lãnh thổ từ Ải Nam Quan đến Mũi Cà Mau (quốc hiệu **Việt Nam** năm 1804, **Đại Nam** năm 1838). Kế thừa khuôn mẫu Lê Sơ và tham khảo nhà Thanh, triều Nguyễn đã thiết lập **mô hình quân chủ chuyên chế tập quyền cao độ nhất lịch sử Việt Nam**. | Em xin phân tích qua **5 đặc điểm nổi bật**."},{"time":"0:30 – 1:15","label":"Đặc điểm 1: Tập trung quyền lực tuyệt đối vào Hoàng đế gắn với lệ \u0027Tứ bất\u0027","text":"Đặc điểm thứ nhất là **quyền lực tập trung tuyệt đối vào tay Hoàng đế gắn với định chế \u0027Tứ bất\u0027**. Nhà vua trực tiếp nắm trọn quyền lập pháp, hành pháp, tư pháp và thống lĩnh quân đội tối cao. Rút kinh nghiệm sâu sắc từ nạn ngoại thích và quyền thần tiếm ngôi thời Hồ, Mạc, Trịnh, triều Nguyễn đặt ra lệ ***\u0027Tứ bất\u0027***: **không lập Tể tướng, không lập Hoàng hậu, không lấy Trạng nguyên và không phong tước vương cho người ngoài hoàng tộc** — nhằm khóa chặt mọi kẽ hở phân tán quyền lực ngay từ thượng tầng."},{"time":"1:15 – 2:20","label":"Đặc điểm 2: Bộ máy Trung ương tinh vi, chuyên môn hóa cao và kiểm soát chéo","text":"Đặc điểm thứ hai là **bộ máy Trung ương được tổ chức tinh vi, chuyên môn hóa sâu và có cơ chế giám sát – tham mưu chéo chặt chẽ**. Hoàng đế trực tiếp điều hành **Lục bộ** (Lại, Hộ, Lễ, Binh, Hình, Công), **Lục tự, Lục khoa** cùng các cơ quan chuyên môn như Quốc sử quán (1821), Quốc Tử Giám, Khâm thiên giám. | Đặc biệt dưới thời Minh Mệnh, triều đình hoàn thiện **bộ ba cơ quan quyền lực then chốt**: **Nội các (1829)** lo văn thư, ấn tín, châu bản; **Đô sát viện (1832)** kết hợp Lục khoa và Giám sát ngự sử 16 đạo thanh tra độc lập, được quyền đàn hặc chéo lẫn nhau; và **Cơ mật viện (1834)** tham mưu tối mật về quốc phòng, ngoại giao. Đồng thời, triều đình quy định **thời hạn xử lý công vụ rất nghiêm (1 – 3 – 10 ngày)** và duy trì chế độ **đình nghị, công đồng** (mở rộng đến quan tứ phẩm) để hạn chế quyết định cực đoan cục bộ."},{"time":"2:20 – 3:25","label":"Đặc điểm 3: Chuyển hóa Địa phương từ phân quyền quân quản sang thống nhất 30 tỉnh","text":"Đặc điểm thứ ba là **sự chuyển đổi mạnh mẽ tổ chức hành chính địa phương từ phân quyền quân quản thời Gia Long sang tập quyền thống nhất thời Minh Mệnh**. Thời **Gia Long (1802 – 1820)**, do tình thế hậu chiến, bên cạnh 27 doanh/trấn triều đình buộc phải duy trì 2 khu trung gian lớn là **Bắc Thành (1802)** và **Gia Định Thành (1808)** do các công thần võ tướng như Nguyễn Văn Thành, Lê Văn Duyệt làm Tổng trấn — tạo tình trạng *\u0027đuôi to khó vẫy\u0027*. | Đến cải cách **Minh Mệnh (1831 – 1832)**, triều đình xóa bỏ hoàn toàn Bắc Thành, Gia Định Thành; chia cả nước thành **30 tỉnh và 1 phủ Thừa Thiên** trực thuộc trung ương (với Tổng đốc/Tuần phủ cùng 2 ty Bố chính – Án sát và Lãnh binh kiềm chế nhau), rồi từ năm **1835** bãi bỏ thổ quan thế tập miền núi, đặt **Lưu quan**."},{"time":"3:25 – 4:25","label":"Đặc điểm 4 \u0026 5: Pháp trị hà khắc, quân đội lớn \u0026 Tính chất bảo thủ Nho giáo","text":"Đặc điểm thứ tư là **dựa vào nền pháp trị hà khắc và đội quân thường trực quy mô lớn**. Triều đình ban hành bộ ***Hoàng Việt luật lệ* (Luật Gia Long, 1815, gồm 398 điều)** phỏng theo Luật Thanh với hình phạt rất nghiêm khắc nhằm bảo vệ uy quyền tuyệt đối của Hoàng đế; đồng thời duy trì quân đội thường trực trên **20 vạn người** đủ 4 binh chủng bộ, thủy, pháo, tượng. | Đặc điểm thứ năm là **tính chất bảo thủ, độc tôn Nho giáo cực đoan và mâu thuẫn gay gắt với xã hội**. Triều đình áp đặt *Thập điều huấn dụ* (1834), thực thi chính sách đối ngoại khép kín *\u0027bế quan tỏa cảng\u0027*, *\u0027cấm đạo\u0027*, kết hợp chế độ sưu dịch nặng nề (60 ngày/năm) khiến mâu thuẫn xã hội dâng cao với **hơn 400 cuộc khởi nghĩa** nổ ra suốt nửa đầu thế kỷ XIX."},{"time":"4:25 – 4:50","label":"Chốt học thuật \u0026 Kết thúc","text":"Tóm lại, bộ máy nhà nước thời Nguyễn đạt đến đỉnh cao về kỹ thuật quản trị tập quyền thống nhất trên lãnh thổ rộng lớn nhất lịch sử, nhưng sự bảo thủ khép kín đã khiến thể chế này không thể thích ứng trước thách thức xâm lược của thực dân phương Tây năm 1858. | Em xin hết phần trình bày ạ."}],"followUps":[{"q":"Vì sao vua Gia Long chọn Phú Xuân (Huế) làm kinh đô thay vì Thăng Long?","a":"Thưa thầy/cô, do 3 lý do chiến lược: Phú Xuân nằm ở trung tâm hình học thuận lợi quản lý dải đất thống nhất dài Bắc – Nam; vốn là thủ phủ truyền thống gần 200 năm của chúa Nguyễn có cơ sở xã hội ủng hộ vững chắc, tránh tâm lý hoài Lê ở Bắc Hà; và có địa thế phong thủy – phòng thủ thuận lợi dễ xây kinh thành kiểu Vauban."},{"q":"Cơ chế \u0027đình nghị\u0027 và \u0027công đồng\u0027 trong bộ máy quân chủ chuyên chế thời Nguyễn có ý nghĩa gì?","a":"Thưa thầy/cô, dù vua nắm quyền tối cao, nhưng đình nghị và công đồng (thời Minh Mệnh mở rộng tới quan tứ phẩm) đóng vai trò cơ chế tham vấn tập thể cho các đại sự quốc gia, giúp hạn chế sai sót chủ quan cá nhân và thói quan liêu cục bộ."}]},{"num":18,"tier":"nhomC","cluster":"Cụm V: Triều Nguyễn \u0026 Di sản UNESCO","title":"Chính sách ruộng đất và kinh tế nông nghiệp dưới thời Nguyễn (nửa đầu thế kỷ XIX)?","errata":"Thuộc lòng 4 số liệu vàng: Tư điền Nam Kỳ 1836 = 92,5%; Công điền cả nước 1840 = \u003e17% (580.363 / 3.396.584 mẫu); Nguyễn Công Trứ 1828–29 = 33.590 mẫu; 1820–1847 tăng 1.174.961 mẫu; Thí điểm Bình Định = 1839.","segments":[{"time":"0:00 – 0:30","label":"Mở đầu \u0026 Bối cảnh nông thôn đầu thế kỷ XIX","text":"Thưa thầy/cô, em xin trình bày Câu 18 về chính sách ruộng đất và kinh tế nông nghiệp dưới thời Nguyễn nửa đầu thế kỷ XIX. Bước ra khỏi hàng trăm năm nội chiến với cảnh nông thôn tiêu điều — riêng năm **1806 Bắc Hà có tới 370 làng xã phiêu tán** — triều Nguyễn xác định nông nghiệp là quốc sách hàng đầu (***\u0027dĩ nông vi bản\u0027***). | Em xin phân tích **4 nhóm chính sách lớn** kèm hệ thống số liệu lịch sử và đánh giá hai mặt khách quan."},{"time":"0:30 – 1:15","label":"Chính sách 1: Đo đạc ruộng đất \u0026 lập hệ thống Địa bạ quy củ (1803 – 1836)","text":"Thứ nhất là **chính sách đo đạc ruộng đất và lập hệ thống Địa bạ** — thành tựu quản trị đất đai đầy đủ và chi tiết nhất lịch sử quân chủ Việt Nam. Ngay đầu triều, Gia Long tổ chức đo đạc lập địa bạ toàn bộ Bắc Hà (**1803 – 1805**); đến thời Minh Mệnh tiếp tục bổ sung năm 1832 và đặc biệt năm **1836** cử các đại thần Trương Đăng Quế, Nguyễn Kim Bảng, Tôn Thất Bạch hoàn thành bộ **địa bạ 6 tỉnh Nam Kỳ với diện tích trên 630.075 mẫu**, chấm dứt tình trạng ước lượng *\u0027dây, thửa\u0027* lộn xộn trước đó."},{"time":"1:15 – 2:25","label":"Chính sách 2: Phép Quân điền (1804) \u0026 Thí điểm cắt 1/2 ruộng tư Bình Định (1839)","text":"Thứ hai là **phép Quân điền và nỗ lực phục hồi công điền**. Năm **1804**, Gia Long tái lập phép Quân điền 3 năm chia lại ruộng công một lần; tuy nhiên trên thực tế, **tư hữu hóa ruộng đất đã chiếm áp đảo tuyệt đối**: tư điền Bắc Bộ chiếm 65–70%, còn ở **Nam Kỳ năm 1836 tư điền lên tới 92,5%**. Theo báo cáo của Bộ Hộ năm **1840**, trên tổng số **3.396.584 mẫu** ruộng cả nước, tư điền chiếm tới 2.816.221 mẫu, còn **công điền chỉ còn vỏn vẹn 580.363 mẫu (trên 17%)** — khiến phép quân điền mang tính tượng trưng. | Trước thực trạng đó, năm **1838 – 1839**, theo đề nghị Tổng đốc Vũ Xuân Cẩn, vua Minh Mệnh đã cho **thí điểm tại Bình Định** (nơi có 71.000 mẫu tư mà chỉ có 5.000 mẫu công): sai Vũ Xuân Cẩn và Doãn Uẩn **cắt một nửa ruộng tư** tại 645/678 thôn ấp sung làm công điền chia cho binh dân. Dù rất quyết liệt, nhưng biện pháp hành chính cưỡng bức này đi ngược xu thế tư hữu nên sang thời Tự Đức năm **1852** lại bị cường hào bao chiếm, thất bại về lâu dài."},{"time":"2:25 – 3:30","label":"Chính sách 3: Khai hoang mở rộng diện tích (Tư nhân – Đồn điền – Dinh điền)","text":"Thứ ba là **chính sách khai hoang đa dạng qua 3 hình thức: tư nhân, đồn điền và dinh điền**, tạo nên điểm sáng rực rỡ nhất của nông nghiệp thời Nguyễn. | Đột phá nhất là **chính sách Dinh điền (Doanh điền)** năm **1828** do **Nguyễn Công Trứ** đề xuất: nhà nước cấp vốn làm nhà, trâu bò, nông cụ và 6 tháng lương cho dân nghèo khai phá đất bãi ven biển — chỉ trong 1 năm (**1828 – 1829**) đã khai khẩn được **33.590 mẫu**, lập nên hai huyện trù phú **Tiền Hải** (hơn 18.960 mẫu, Thái Bình) và **Kim Sơn** (14.620 mẫu, Ninh Bình), sau mở rộng ra Quảng Yên (1832). | Song song đó, hình thức **Đồn điền** phát triển mạnh ở Nam Kỳ — tiêu biểu năm **1853** Nguyễn Tri Phương và Phan Thanh Giản lập hệ thống đồn điền dọc sông Vĩnh Tế theo mô hình *\u0027ngụ binh ư nông\u0027*. Nhờ vậy, chỉ trong 27 năm (**1820 – 1847**), tổng diện tích canh tác cả nước tăng thêm tới **1.174.961 mẫu**."},{"time":"3:30 – 4:50","label":"Chính sách 4: Thủy lợi tương phản Bắc – Nam \u0026 Chốt đánh giá hai mặt","text":"Thứ tư là **công tác thủy lợi – đê điều với sự tương phản rất rõ giữa hai miền**. Ở **Bắc Bộ**, dù năm 1809 lập nha Đê chính nhưng triều đình nhiều thập niên lúng túng tranh luận *\u0027giữ đê\u0027* hay *\u0027bỏ đê\u0027* thiếu quyết sách dứt điểm, dẫn tới vỡ đê ngập lụt liên miên. Ngược lại, ở **Nam Bộ** triều Nguyễn thành công vang dội với hệ thống kênh đào huyết mạch kết hợp thoát lũ, tưới tiêu, giao thương và quốc phòng như kênh Thoại Hà, An Thông, Bảo Định và đại công trình **kênh Vĩnh Tế** (khởi công 1819, dài 205,5 dặm nối Châu Đốc – Hà Tiên). | Đánh giá tổng quát: triều Nguyễn đạt thành tựu lớn về đo đạc địa bạ và khai hoang thêm hơn 1,17 triệu mẫu ruộng, song không giải quyết được mâu thuẫn ruộng đất ngày càng gay gắt khi công điền suy kiệt, nạn vỡ đê Bắc Bộ kéo dài và tư duy *\u0027trọng nông ức thương\u0027* kìm hãm hiện đại hóa kinh tế. | Em xin hết phần trình bày ạ."}],"followUps":[{"q":"Vì sao thí điểm cắt 1/2 ruộng tư sung công điền ở Bình Định (1839) thất bại về lâu dài?","a":"Thưa thầy/cô, vì đó là biện pháp hành chính cưỡng bức đi ngược lại quy luật phát triển tất yếu của sở hữu tư hữu ruộng đất trong xã hội Việt Nam thế kỷ XIX; thêm vào đó bộ máy cơ sở bị địa chủ và cường hào lũng đoạn nên ruộng tốt nhanh chóng bị bao chiếm trở lại vào thời Tự Đức."},{"q":"Điểm sáng tạo cốt lõi của mô hình Dinh điền Nguyễn Công Trứ (1828–1829) là gì?","a":"Thưa thầy/cô, đó là sự kết hợp rất thực tế giữa vai trò \u0027bà đỡ\u0027 của nhà nước (ứng trước vốn làm nhà, nông cụ, trâu bò, 6 tháng lương và miễn thuế ban đầu) với sức lao động của nông dân nghèo không ruộng, biến bãi bồi ven biển thành đơn vị hành chính ổn định lâu dài."}]},{"num":19,"tier":"nhomA","cluster":"Cụm V: Triều Nguyễn \u0026 Di sản UNESCO","title":"Trình bày nội dung, phân tích nguyên nhân và ý nghĩa của cuộc cải cách hành chính dưới thời Minh Mệnh (1820-1841)?","errata":"Tập trung hoàn toàn vào Cải cách hành chính (Trung ương – 30 tỉnh Địa phương – Lưu quan miền núi – Hồi tỵ), KHÔNG nói lan sang ruộng đất; nhớ chốt so sánh nhanh với Lê Thánh Tông.","segments":[{"time":"0:00 – 0:30","label":"Mở đầu \u0026 Định vị tầm vóc","text":"Thưa thầy/cô, em xin trình bày Câu 19 về nguyên nhân, nội dung và ý nghĩa cuộc cải cách hành chính dưới thời vua **Minh Mệnh (1820 – 1841)**. Với cao trào vào hai năm **1831 – 1832**, đây là cuộc cải cách hành chính sâu rộng, bài bản và hiện đại nhất trong lịch sử quân chủ Việt Nam. | Em xin trình bày mạch lạc theo 3 phần: nguyên nhân, nội dung toàn diện trên 3 cấp độ và ý nghĩa – đánh giá hai mặt."},{"time":"0:30 – 1:25","label":"Phần 1: Nguyên nhân tiến hành cải cách hành chính","text":"Thứ nhất, cuộc cải cách xuất phát từ **3 nguyên nhân trực tiếp và sâu xa**. | Một là yêu cầu **khắc phục bất cập nghiêm trọng của mô hình phân quyền quân quản thời Gia Long**: việc duy trì hai khu hành chính trung gian quá lớn là **Bắc Thành** (11 trấn phía Bắc) và **Gia Định Thành** (5 trấn phía Nam) giao cho các công thần võ tướng như Nguyễn Văn Thành, Lê Văn Duyệt làm Tổng trấn nắm quyền lực rất lớn đã tạo thế *\u0027đuôi to khó vẫy\u0027*, thiếu thống nhất Bắc – Trung – Nam và tiềm ẩn nguy cơ cát cứ — minh chứng rõ nét qua cuộc nổi dậy Lê Văn Khôi (1833 – 1835). | Hai là **nhu cầu quản trị lãnh thổ thống nhất rộng gấp đôi** các triều trước từ Lạng Sơn đến Cà Mau mà hệ thống doanh/trấn cũ kỹ không thể đáp ứng. | Ba là **bản lĩnh và tầm nhìn tập quyền của Minh Mệnh**: vị vua có học vấn uyên bác, kỷ luật hành chính nghiêm minh, kiên quyết thay thế quyền lực võ tướng bằng bộ máy quan liêu văn chức chuyên nghiệp trực thuộc Hoàng đế."},{"time":"1:25 – 3:45","label":"Phần 2: Nội dung cuộc cải cách (Trung ương – Địa phương – Quan chế)","text":"Thứ hai, cải cách được triển khai đồng bộ trên **3 cấp độ**. | **Ở Trung ương (chuyên môn hóa và kiểm soát chéo)**: lập **Nội các (1829)** quản lý văn thư, ấn tín, châu bản; lập **Đô sát viện (1832)** phối hợp **Lục khoa** và **Giám sát ngự sử 16 đạo** thanh tra độc lập, **được đàn hặc chéo lẫn nhau** kể cả can gián vua; lập **Cơ mật viện (1834)** gồm 4 đại thần tham mưu tối mật quốc phòng, ngoại giao. Đồng thời hoàn thiện Lục bộ, Lục tự, mở rộng đình nghị đến quan tứ phẩm và áp đặt **thời hạn xử lý công vụ 1 – 3 – 10 ngày**. | **Ở Địa phương (bước ngoặt 1831 – 1832)**: xóa bỏ Bắc Thành, Gia Định Thành và chức Tổng trấn — năm **1831** đổi từ Quảng Trị ra Bắc thành **18 tỉnh**, năm **1832** đổi từ Quảng Nam vào Nam thành **12 tỉnh**, chia cả nước thành **30 tỉnh và 1 phủ Thừa Thiên** trực thuộc trung ương! Mỗi tỉnh do **Tổng đốc** (2 tỉnh) hoặc **Tuần phủ** (1 tỉnh) đứng đầu, dưới có hai ty độc lập **Bố chính ty** (hành chính – tài chính), **Án sát ty** (tư pháp – thanh tra) và **Lãnh binh** (quân sự) kiềm chế chéo; dưới tỉnh thống nhất 4 cấp *phủ – huyện/châu – tổng – xã*. | **Ở miền núi và quan chế**: từ **1835** bãi bỏ **thổ quan thế tập**, đặt **Lưu quan** luân chuyển; mở rộng **Luật Hồi tỵ** cực chặt (cấm làm quan ở quê hương, quê mẹ, quê vợ và cấm người thân chung cơ quan) gắn với khảo khóa, dưỡng liêm."},{"time":"3:45 – 4:50","label":"Phần 3: Ý nghĩa lịch sử, hạn chế \u0026 Chốt học thuật","text":"Thứ ba, về ý nghĩa lịch sử: cuộc cải cách đã **hoàn tất triệt để quá trình thống nhất quốc gia về thiết chế hành chính**, xóa sạch tàn dư chia cắt Bắc – Nam, nâng cao hiệu lực quản trị và triệt tiêu nguy cơ cát cứ võ tướng. Đặc biệt mang giá trị trường tồn là **mô hình 30 tỉnh của Minh Mệnh chính là tiền đề trực tiếp định hình bản đồ đơn vị hành chính cấp tỉnh của Việt Nam hiện đại** — hầu hết tên tỉnh ngày nay xuất hiện từ mốc 1831 – 1832! | Dẫu vậy, cuộc cải cách vẫn có **hạn chế**: áp đặt chế độ Lưu quan vội vã ở miền núi phía Bắc gây phản kháng dữ dội (như khởi nghĩa Nông Văn Vân 1833 – 1835), và toàn bộ cải cách chỉ dừng lại ở kỹ thuật hành chính bên trong khung phong kiến bảo thủ mà không mở cửa canh tân đất nước. | So với Lê Thánh Tông thế kỷ XV, cải cách Minh Mệnh kế thừa tinh thần tập quyền kiểm soát chéo nhưng vận hành ở tầm vóc lãnh thổ gấp đôi với cấp tỉnh và bộ ba *Nội các – Đô sát – Cơ mật* hiện đại hơn hẳn. | Em xin hết phần trình bày ạ."}],"followUps":[{"q":"Vì sao chính sách \u0027Lưu quan\u0027 (1835) của Minh Mệnh ở miền núi phía Bắc vấp phải sự phản kháng dữ dội như khởi nghĩa Nông Văn Vân?","a":"Thưa thầy/cô, vì việc xóa bỏ đột ngột chế độ thổ ty thế tập đã tồn tại hàng thế kỷ đụng chạm trực tiếp đến quyền lợi truyền thống của các tù trưởng địa phương, đồng thời thiếu bước đệm chuyển tiếp phù hợp với tập quán và tâm lý của đồng bào dân tộc thiểu số miền núi."},{"q":"Cải cách Minh Mệnh có điểm gì vượt trội hơn cải cách hành chính Lê Thánh Tông (1471)?","a":"Thưa thầy/cô, vượt trội ở 3 điểm: quản trị lãnh thổ thống nhất rộng gấp đôi; xây dựng cấp Tỉnh hiện đại (30 tỉnh + Bố chính/Án sát/Lãnh binh) thay cho đạo thừa tuyên; và hoàn thiện bộ ba cơ quan trung ương Nội các – Đô sát viện – Cơ mật viện có quyền đàn hặc chéo cùng kỷ luật thời hạn 1–3–10 ngày tinh vi hơn."}]},{"num":20,"tier":"nhomA","cluster":"Cụm V: Triều Nguyễn \u0026 Di sản UNESCO","title":"Lựa chọn 01 di sản văn hoá của vương triều Nguyễn được UNESCO công nhận để mô tả (nội dung, hiện trạng), phân tích ý nghĩa và đề xuất bảo tồn?","errata":"Cập nhật mới nhất: Triều Nguyễn hiện có đủ 06 di sản được UNESCO vinh danh sau khi \u0027Những bản đúc nổi trên chín đỉnh đồng ở Hoàng cung Huế\u0027 (Cửu Đỉnh) được ghi danh vào tháng 5/2024!","segments":[{"time":"0:00 – 0:35","label":"Mở đầu — Điểm danh đủ 6 di sản UNESCO \u0026 Chốt lựa chọn chủ lực","text":"Thưa thầy/cô, em xin trình bày Câu 20 về di sản văn hóa của vương triều Nguyễn được UNESCO công nhận. Vương triều Nguyễn để lại kho tàng di sản đồ sộ nhất còn hiện hữu ở Việt Nam, tính đến nay có tới **06 di sản được UNESCO vinh danh** gồm: *Quần thể di tích Cố đô Huế* (1993), *Nhã nhạc cung đình Huế* (2003), *Mộc bản triều Nguyễn* (2009), *Châu bản triều Nguyễn* (2014/2017), *Thơ văn trên kiến trúc cung đình Huế* (2016), và mới nhất là ***Những bản đúc nổi trên Cửu Đỉnh – Hoàng cung Huế* (tháng 5/2024)**. | Sau đây em xin chọn phân tích sâu **Quần thể di tích Cố đô Huế** — Di sản Văn hóa Thế giới đầu tiên của Việt Nam — theo đúng 4 nội dung đề bài yêu cầu."},{"time":"0:35 – 1:40","label":"Phần 1: Mô tả nội dung di sản Quần thể di tích Cố đô Huế (UNESCO 11/12/1993)","text":"Thứ nhất, về **nội dung**: được UNESCO công nhận ngày **11/12/1993**, Cố đô Huế khởi xây từ năm **1805** (Gia Long), hoàn thiện thời Minh Mệnh và các vua sau — nổi bật ở sự giao thoa tuyệt đỉnh giữa **kiến trúc phòng thủ Vauban phương Tây** với **triết lý quy hoạch phương Đông và phong thủy Huế** (sông Hương minh đường, núi Ngự Bình bình phong, cồn Hến tả thanh long, cồn Dã Viên hữu bạch hổ). | Cấu trúc gồm **3 vòng thành đồng tâm**: **Kinh thành** (chu vi ~10 km, 10 cửa, 24 pháo đài Vauban), **Hoàng thành/Đại Nội** (~2,5 km với **Ngọ Môn, Điện Thái Hòa, Thế Tổ Miếu và Cửu Đỉnh**), và **Tử Cấm thành** (Điện Kiến Trung, Cần Chánh); bao quanh là quần thể **lăng tẩm các vua Nguyễn** hòa điệu thiên nhiên cùng đàn Nam Giao, chùa Thiên Mụ."},{"time":"1:40 – 2:45","label":"Phần 2: Đánh giá hiện trạng bảo tồn hiện nay (Thành tựu \u0026 Thách thức)","text":"Thứ hai, về **hiện trạng**: sau đổ nát chiến tranh (1947, 1968), Huế đã chuyển từ cứu nguy khẩn cấp sang **phục hồi bền vững** — tiêu biểu là phục dựng **Điện Kiến Trung**, hoàn tất tu bổ **Điện Thái Hòa cuối năm 2024**, di dời hàng nghìn hộ dân **Thượng Thành – Eo Bầu** giải phóng di tích và ứng dụng số hóa 3D. | Tuy nhiên còn **3 thách thức lớn**: **biến đổi khí hậu miền Trung** (mưa lũ kéo dài, ẩm cao làm mục gỗ lim, bong pháp lam); nhiều công trình lõi như Điện Cần Chánh còn chờ nguồn lực dài hạn trong khi **thiếu hụt nghệ nhân truyền thống**; và áp lực giữ **tính nguyên gốc (*authenticity*)** trước du lịch đại trà."},{"time":"2:45 – 3:30","label":"Phần 3: Phân tích ý nghĩa lịch sử – văn hóa – đương đại","text":"Thứ ba, về **ý nghĩa**: đây là chứng tích vật chất nguyên vẹn nhất về kinh đô của nhà nước Việt Nam thống nhất đầu tiên từ Bắc chí Nam (gắn biểu tượng chủ quyền Biển Đông trên Cửu Đỉnh); là kiệt tác giao lưu kiến trúc Đông – Tây; đồng thời là hạt nhân bản sắc Huế, tạo sinh kế du lịch bền vững và sức mạnh mềm văn hóa quốc gia."},{"time":"3:30 – 4:50","label":"Phần 4: Đề xuất 4 nhóm giải pháp bảo tồn \u0026 Chốt học thuật","text":"Thứ tư, em đề xuất **4 giải pháp bảo tồn**: (1) **Bảo tồn nguyên gốc gắn công nghệ số** — tuân thủ Công ước 1972 và Hiến chương Venice, đẩy mạnh **quét 3D LiDAR tạo \u0027Bản sao số\u0027 (Digital Twin)** phục vụ trùng tu chính xác; (2) **Thích ứng biến đổi khí hậu** — khơi thông sông Ngự Hà, hào hộ thành, dùng vật liệu chống ẩm sinh học; (3) **Đào tạo nghệ nhân kế cận** — đãi ngộ nghệ nhân mộc, nề ngõa, pháp lam, khảm sành sứ gắn với đào tạo đại học; và (4) **Công nghiệp văn hóa gắn cộng đồng** — kết hợp Nhã nhạc, tour đêm Hoàng cung AR/VR và chia sẻ lợi ích du lịch để người dân tự giác bảo vệ di sản. | Tóm lại, bảo tồn Cố đô Huế là làm sống động di sản triều Nguyễn cho phát triển bền vững hôm nay. | Em xin hết phần trình bày ạ."}],"followUps":[{"q":"Ngoài Cố đô Huế, em hãy nói nhanh về 01 Di sản Tư liệu triều Nguyễn được UNESCO công nhận và ý nghĩa chủ quyền của nó?","a":"Thưa thầy/cô, em xin nêu Châu bản triều Nguyễn (ghi danh năm 2014 và 2017) hoặc Mộc bản triều Nguyễn (2009): đây là hệ thống văn bản hành chính gốc có bút tích châu phê mực son của các Hoàng đế Nguyễn và ván khắc in quốc sử, lưu giữ những chứng cứ pháp lý gốc xác thực hoạt động thực thi chủ quyền liên tục của nhà nước Việt Nam đối với Hoàng Sa và Trường Sa."},{"q":"Trong trùng tu di sản kiến trúc như Điện Thái Hòa hay Điện Kiến Trung, nguyên tắc tối thượng nào tuyệt đối không được vi phạm?","a":"Thưa thầy/cô, đó là nguyên tắc \u0027tính nguyên gốc / tính xác thực\u0027 (authenticity) theo Công ước UNESCO 1972 và Hiến chương Venice: phải tôn trọng tối đa cấu trúc, vật liệu, kỹ thuật thủ công truyền thống và tư liệu khảo cổ gốc, không tùy tiện làm mới sai lệch lịch sử hay bê tông hóa di tích."}]}];
+
+    const ERRATA_9 = [
+      { tag: "Câu 1", title: "Nguồn gốc Thục Phán", detail: "Thục Phán ('Tục păn') là thủ lĩnh liên minh Tây Âu phía Bắc Văn Lang, KHÔNG phải người nước Ba Thục (Tứ Xuyên)." },
+      { tag: "Câu 4", title: "Sự kiện năm 931 của Dương Đình Nghệ", detail: "Năm 931 là Dương Đình Nghệ đánh đuổi quân Nam Hán lần 1 (ông bị Kiều Công Tiễn sát hại năm 937)." },
+      { tag: "Câu 6", title: "Năm lập nhà Lý & 3 vòng thành Thăng Long", detail: "Lập triều Lý năm 1009 (không phải 1010). 3 vòng thành thời Lý là Đại La – Hoàng thành (Long Thành) – Cấm thành (KHÔNG dùng 'Long Phượng thành' của thời Trần)." },
+      { tag: "Câu 7", title: "Số đời vua triều Trần (1226–1400)", detail: "Chuẩn là 12 đời vua chính thống (Trần Thái Tông → Trần Thiếu Đế), không phải 14." },
+      { tag: "Câu 11", title: "Niên đại Lê Thánh Tông & Quảng Nam", detail: "1442–1497 là năm sinh–mất; trị vì 1460–1497; Dụ Hiệu định quan chế & lập đạo Quảng Nam năm 1471 (không phải 1487)." },
+      { tag: "Câu 12", title: "Thế hệ Trịnh Kiểm – Trịnh Tùng & Lê Trang Tông", detail: "Trịnh Tùng là CON Trịnh Kiểm. Vua mất 1548 là Lê Trang Tông (Lê Thế Tông mất 1599). Mạc ở Thăng Long đối đầu nhà MINH." },
+      { tag: "Câu 14", title: "Vị trí Hội An & Thanh Hà", detail: "Hội An và Thanh Hà thuộc ĐÀNG TRONG (tài liệu PDF cũ in nhầm Đàng Ngoài). Kẻ Chợ & Phố Hiến thuộc Đàng Ngoài." },
+      { tag: "Câu 15", title: "Nhà Mạc Cao Bằng & Loạn Tam Phiên", detail: "Tồn tại gần 85 năm (1592–1677, thành Nà Lữ), trải qua Minh → Thanh (1644); sụp đổ năm 1677 do Mạc Kính Vũ theo Ngô Tam Quế mất ô bảo hộ vua Khang Hi." },
+      { tag: "Câu 18 & 20", title: "4 số liệu ruộng đất Nguyễn & 6 Di sản UNESCO", detail: "Tư điền Nam Kỳ 92,5%; Công điền 1840 >17%; Nguyễn Công Trứ 33.590 mẫu; Bình Định 1839. Triều Nguyễn hiện có 6 di sản UNESCO (cập nhật Cửu Đỉnh tháng 5/2024!)." }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      { q: "Năm 931 trong lịch sử đầu thế kỷ X gắn với sự kiện nào?", opts: ["Dương Đình Nghệ đánh đuổi quân Nam Hán lần 1, khôi phục tự chủ", "Dương Đình Nghệ bị Kiều Công Tiễn sát hại", "Ngô Quyền đại thắng Bạch Đằng", "Khúc Thừa Dụ tự xưng Tiết độ sứ"], ans: 0, exp: "Năm 931 là năm Dương Đình Nghệ đánh thắng quân Nam Hán khôi phục tự chủ; ông bị Kiều Công Tiễn sát hại vào năm 937 (Câu 4)." },
+      { q: "Bằng chứng khảo cổ học đắt giá nhất ngay trong lòng Thành cổ Luy Lâu (Bắc Ninh) chứng minh mô thức văn hóa Việt – Hán là gì?", opts: ["Hàng nghìn mảnh khuôn đúc trống đồng Đông Sơn nằm cạnh phế tích gạch Hán", "Bia Tiến sĩ đầu tiên của nước ta", "Đình làng gỗ chạm rồng thời Lý", "Đồng tiền La Mã thời Antoninus Pius"], ans: 0, exp: "Các đợt khai quật Việt – Nhật ngay trong trị sở Luy Lâu phát hiện hàng nghìn mảnh khuôn đúc trống đồng Đông Sơn tồn tại song hành cùng kiến trúc gạch Hán (Câu 3)." },
+      { q: "Vương triều Lý được thành lập vào năm nào?", opts: ["1010", "1009", "1005", "1054"], ans: 1, exp: "Lý Công Uẩn lên ngôi tháng 11/1009; năm 1010 là năm dời đô ra Thăng Long và năm 1054 đặt quốc hiệu Đại Việt (Câu 6)." },
+      { q: "Trong giai đoạn 1226 – 1400, vương triều Trần có bao nhiêu đời vua chính thống?", opts: ["9 đời vua", "10 đời vua", "12 đời vua", "14 đời vua"], ans: 2, exp: "Triều Trần (1226–1400) có đúng 12 đời vua chính thống từ Trần Thái Tông đến Trần Thiếu Đế; 14 là cộng thêm 2 vua Hậu Trần chống Minh (Câu 7)." },
+      { q: "Đỉnh cao cải cách hành chính Lê Thánh Tông (Dụ Hiệu định quan chế & lập đủ 13 đạo thừa tuyên) diễn ra vào năm nào?", opts: ["1442", "1460", "1471", "1487"], ans: 2, exp: "Năm 1471 ban hành Dụ Hiệu định quan chế, lập thêm đạo Quảng Nam nâng tổng số lên 13 đạo thừa tuyên với Tam ty kiềm chế nhau (Câu 11)." },
+      { q: "Đô thị – thương cảng Hội An và Thanh Hà thế kỷ XVI – XVIII thuộc vùng nào?", opts: ["Đàng Ngoài", "Đàng Trong", "Cả hai đều thuộc Phủ chúa Trịnh", "Thuộc nhà Mạc ở Cao Bằng"], ans: 1, exp: "Cần đính chính lỗi tài liệu cũ: Hội An và Thanh Hà thuộc ĐÀNG TRONG; còn Kẻ Chợ và Phố Hiến thuộc Đàng Ngoài (Câu 14)." },
+      { q: "Sai lầm chiến lược nào khiến nhà Mạc ở Cao Bằng (1592–1677) mất hoàn toàn sự bảo trợ của nhà Thanh và bị tiêu diệt năm 1677?", opts: ["Đem quân đánh chiếm Quảng Tây", "Mạc Kính Vũ ngả theo Ngô Tam Quế trong Loạn Tam Phiên (1673–1677)", "Không chịu dâng biểu quy thuận nhà Minh năm 1540", "Liên minh với chúa Nguyễn Đàng Trong"], ans: 1, exp: "Trong Loạn Tam Phiên (1673–1677), Mạc Kính Vũ theo Ngô Tam Quế chống vua Khang Hi nên nhà Thanh bỏ rơi, tạo điều kiện cho Đinh Văn Tả và Nguyễn Hữu Đăng hạ thành Nà Lữ năm 1677 (Câu 15)." },
+      { q: "Bộ 3 sử liệu vàng chứng minh chúa Nguyễn thực thi chủ quyền liên tục ở Hoàng Sa – Trường Sa gồm những mốc nào?", opts: ["1611, 1653, 1698", "1634 (tàu Hà Lan Grootebroek), 1686 (Bản đồ Đỗ Bá), 1776 (Phủ biên tạp lục)", "1558, 1623, 1708", "1802, 1815, 1836"], ans: 1, exp: "Ba sử liệu vàng gồm tư liệu tàu Hà Lan Grootebroek (1634), Bản đồ Đỗ Bá (1686) và Phủ biên tạp lục của Lê Quý Đôn (1776) (Câu 13)." },
+      { q: "Tỉ lệ tư điền ở 6 tỉnh Nam Kỳ theo Địa bạ năm 1836 và tỉ lệ công điền cả nước năm 1840 thời Nguyễn là bao nhiêu?", opts: ["Tư điền Nam Kỳ 50% – Công điền cả nước 45%", "Tư điền Nam Kỳ 92,5% – Công điền cả nước chỉ còn >17%", "Tư điền Nam Kỳ 70% – Công điền cả nước 35%", "Tư điền Nam Kỳ 80% – Công điền cả nước 30%"], ans: 1, exp: "Nam Kỳ năm 1836 tư điền chiếm tới 92,5%; báo cáo Bộ Hộ 1840 cho thấy công điền cả nước chỉ còn 580.363 / 3.396.584 mẫu (>17%) (Câu 18)." },
+      { q: "Thí điểm cắt 1/2 ruộng tư sung công điền dưới thời Minh Mệnh được tiến hành ở tỉnh nào và năm nào?", opts: ["Nghệ An (1828)", "Bình Định (1839)", "Gia Định (1836)", "Thái Bình (1829)"], ans: 1, exp: "Năm 1838–1839, Minh Mệnh sai Vũ Xuân Cẩn và Doãn Uẩn thí điểm cắt 1/2 ruộng tư tại 645/678 thôn ấp ở Bình Định (Câu 18)." },
+      { q: "Cải cách hành chính địa phương Minh Mệnh (1831–1832) xóa bỏ Bắc Thành, Gia Định Thành và chia cả nước thành bao nhiêu đơn vị cấp tỉnh?", opts: ["13 đạo thừa tuyên", "24 lộ/phủ", "30 tỉnh và 1 phủ Thừa Thiên", "27 doanh/trấn"], ans: 2, exp: "1831 đổi phía Bắc thành 18 tỉnh, 1832 đổi phía Nam thành 12 tỉnh → tổng 30 tỉnh và 1 phủ Thừa Thiên, tiền đề bản đồ cấp tỉnh hiện đại (Câu 19)." },
+      { q: "Tính đến sau tháng 5/2024, vương triều Nguyễn có tổng cộng bao nhiêu di sản được UNESCO vinh danh và di sản mới nhất là gì?", opts: ["4 di sản — mới nhất là Châu bản", "5 di sản — mới nhất là Thơ văn cung đình", "6 di sản — mới nhất là Bản đúc nổi trên Cửu Đỉnh (5/2024)", "3 di sản — mới nhất là Mộc bản"], ans: 2, exp: "Triều Nguyễn hiện có 06 di sản UNESCO: Cố đô Huế (1993), Nhã nhạc (2003), Mộc bản (2009), Châu bản (2014/17), Thơ văn (2016) và Cửu Đỉnh (5/2024) (Câu 20)." },
+      { q: "Theo sử học hiện đại, Thục Phán (An Dương Vương) có nguồn gốc từ đâu?", opts: ["Hoàng tử nước Ba Thục ở Tứ Xuyên (Trung Quốc)", "Thủ lĩnh người Việt ('Tục păn') của liên minh Tây Âu phía Bắc Văn Lang", "Thủ lĩnh Vương quốc Phù Nam", "Quan lại nhà Tần chạy sang phương Nam"], ans: 1, exp: "Truyền thuyết Tày 'Cẩu chúa cheng vùa' và sử học hiện đại khẳng định Thục Phán là thủ lĩnh Tây Âu phía Bắc Văn Lang, bác bỏ ghi chép cũ gắn với Ba Thục (Câu 1)." },
+      { q: "Cơ quan nào dưới thời Minh Mệnh được lập năm 1832 có quyền phối hợp Lục khoa và Giám sát ngự sử 16 đạo để đàn hặc chéo lẫn nhau?", opts: ["Nội các", "Đô sát viện", "Cơ mật viện", "Thừa ty"], ans: 1, exp: "Bộ ba Trung ương Minh Mệnh: Nội các (1829) – Đô sát viện (1832, thanh tra đàn hặc chéo) – Cơ mật viện (1834, quốc phòng & ngoại giao) (Câu 19)." },
+      { q: "Công cuộc Dinh điền của Nguyễn Công Trứ (1828–1829) khai khẩn được bao nhiêu mẫu và lập nên hai huyện nào?", opts: ["33.590 mẫu — Tiền Hải (Thái Bình) & Kim Sơn (Ninh Bình)", "630.075 mẫu — Gia Định & Biên Hòa", "71.000 mẫu — Quy Nhơn & Phú Yên", "100.000 mẫu — Hồng Châu & Đông Triều"], ans: 0, exp: "Chỉ trong 1 năm (1828–1829), Nguyễn Công Trứ khai khẩn 33.590 mẫu, lập huyện Tiền Hải (>18.960 mẫu) và Kim Sơn (14.620 mẫu) (Câu 18)." },
+      { q: "Mốc năm 1698 của Thống suất Nguyễn Hữu Cảnh gắn với sự kiện trọng đại nào ở Đàng Trong?", opts: ["Lập phủ Phú Yên", "Đón 3.000 di thần nhà Minh", "Lập phủ Gia Định (Trấn Biên & Phiên Trấn), mở đất nghìn dặm với >4 vạn hộ", "Tiếp nhận trấn Hà Tiên từ Mạc Cửu"], ans: 2, exp: "Năm 1698 Nguyễn Hữu Cảnh lập phủ Gia Định (huyện Phước Long / Trấn Biên và huyện Tân Bình / Phiên Trấn), chính thức xác lập bộ máy hành chính ở Nam Bộ (Câu 13)." }
+    ];
+
+    const ROADMAP_28 = [
+      { iso: "2026-12-16", label: "T4 16/12", learn: "Câu 1 + Câu 2", recall: "Khởi động bản đồ 20 câu", out: "Nói bấm giờ C1, C2 ≤5p", qs: [1, 2] },
+      { iso: "2026-12-17", label: "T5 17/12", learn: "Câu 3 (Mới) + Câu 4", recall: "Ôn D+1: Câu 1, 2", out: "Thuộc Luy Lâu, mộ gạch & mốc 938", qs: [3, 4] },
+      { iso: "2026-12-18", label: "T6 18/12", learn: "Câu 5 + Câu 6 (Sâu)", recall: "Ôn D+1: Câu 3, 4", out: "Trục Ngô–Đinh–Tiền Lê → Thân dân Lý", qs: [5, 6] },
+      { iso: "2026-12-19", label: "T7 19/12", learn: "Câu 7 (Sâu) + Câu 9", recall: "Ôn D+1: C5,6 • D+3: C1,2", out: "Phân biệt Lý thân dân vs Trần đơn tộc", qs: [7, 9] },
+      { iso: "2026-12-20", label: "CN 20/12", learn: "Tổng hợp Cụm I & II", recall: "Ôn D+3: C3,4 • D+1: C7,9", out: "Bốc thăm nói 2 câu chế độ Phòng thi thật", qs: [3, 5, 6, 7] },
+      { iso: "2026-12-21", label: "T2 21/12", learn: "Câu 10 + Câu 11 (Sâu)", recall: "Ôn D+3: Câu 5, 6", out: "Thuộc Dụ 1471, Tam ty, Hồi tỵ, 5.370 quan", qs: [10, 11] },
+      { iso: "2026-12-22", label: "T3 22/12", learn: "Câu 8 (Mới) + Câu 12", recall: "Ôn D+1: C10,11 • D+7: C1–3", out: "Nói mượt minh chứng TK XVI–đầu XIX", qs: [8, 12] },
+      { iso: "2026-12-23", label: "T4 23/12", learn: "Câu 13 + Câu 14 (Sâu)", recall: "Ôn D+1: C8,12 • D+7: C4,5", out: "6 mốc Nam tiến, 3 sử liệu Hoàng Sa & 5 chỉ báo", qs: [13, 14] },
+      { iso: "2026-12-24", label: "T5 24/12", learn: "Câu 15 (Mới) + Câu 16", recall: "Ôn D+1: C13,14 • D+3: C10,11", out: "Tam giác Mạc Cao Bằng ↔ Lê–Trịnh ↔ Thanh", qs: [15, 16] },
+      { iso: "2026-12-25", label: "T6 25/12", learn: "Câu 17 + Câu 18", recall: "Ôn D+1: C15,16 • D+3: C8,12", out: "4 số liệu vàng ruộng đất & Bình Định 1839", qs: [17, 18] },
+      { iso: "2026-12-26", label: "T7 26/12", learn: "Câu 19 (Mới — Minh Mệnh)", recall: "Ôn D+1: C17,18 • D+7: C6,7,9", out: "So sánh trực tiếp Lê Thánh Tông vs Minh Mệnh", qs: [19, 11] },
+      { iso: "2026-12-27", label: "CN 27/12", learn: "Câu 20 (Mới — Di sản UNESCO)", recall: "Ôn D+1: C19 • D+3: C15,16", out: "Nói đủ 6 di sản (Cửu Đỉnh 5/2024) & Cố đô Huế", qs: [20] },
+      { iso: "2026-12-28", label: "T2 28/12", learn: "Tổng hợp Cụm III & IV", recall: "Ôn D+7: C8,10–12 • D+3: C17,18", out: "Bấm giờ 5p câu khó nhất (C8, C15)", qs: [8, 15] },
+      { iso: "2026-12-29", label: "T3 29/12", learn: "Tổng hợp Cụm V (Triều Nguyễn)", recall: "Ôn D+3: C19,20 • D+7: C13,14", out: "Khóa chặt toàn bộ số liệu triều Nguyễn", qs: [17, 18, 19, 20] },
+      { iso: "2026-12-30", label: "T4 30/12", learn: "Interleaving: Trục Nhà nước", recall: "D+14: Cụm I (Câu 1–4)", out: "Nối liền 1→5→6→7→11→17→19", qs: [5, 6, 7, 11, 19] },
+      { iso: "2026-12-31", label: "T5 31/12", learn: "Interleaving: Văn hóa & Di sản", recall: "D+7: Câu 15–18", out: "Đối chiếu C2 ↔ C3 ↔ C9 ↔ C20", qs: [2, 3, 9, 20] },
+      { iso: "2027-01-01", label: "T6 01/01", learn: "Interleaving: Lãnh thổ & Kinh tế", recall: "D+7: Câu 19, 20", out: "Luyện 20 thẻ Hỏi phụ 30 giây đầu tiên", qs: [8, 13, 14, 15] },
+      { iso: "2027-01-02", label: "T7 02/01", learn: "Tăng cường 5 câu Nhóm A Mới", recall: "Luyện 20 thẻ Hỏi phụ còn lại", out: "5 câu Nhóm A đều đạt ≥9,0đ Rubric", qs: [3, 8, 15, 19, 20] },
+      { iso: "2027-01-03", label: "CN 03/01", learn: "Nghỉ phục hồi não bộ (Active Rest)", recall: "Chơi 1 lượt Quiz 16 câu Đính chính", out: "Tránh quá tải nhận thức", qs: [3, 15, 20] },
+      { iso: "2027-01-04", label: "T2 04/01", learn: "Thực chiến Vòng 1 (Đề lẻ)", recall: "Bốc ngẫu nhiên 4 câu lẻ (chế độ 3)", out: "Mỗi câu ≤5p + 2 hỏi phụ 30s", qs: [1, 3, 11, 15] },
+      { iso: "2027-01-05", label: "T3 05/01", learn: "Thực chiến Vòng 1 (Đề chẵn)", recall: "Bốc ngẫu nhiên 4 câu chẵn (chế độ 3)", out: "Ghi chú câu dưới 8,0đ để vá", qs: [2, 8, 14, 20] },
+      { iso: "2027-01-06", label: "T4 06/01", learn: "Thi thử trọn vẹn 4 câu", recall: "Chế độ Phòng thi thật 5:00", out: "Đảm bảo 100% đúng nhịp 4'45\"–5'00\"", qs: [4, 6, 12, 18] },
+      { iso: "2027-01-07", label: "T5 07/01", learn: "Thi thử trọn vẹn 4 câu", recall: "Chế độ Phòng thi thật 5:00", out: "Kiểm tra trích dẫn chính sử gốc", qs: [5, 7, 10, 16] },
+      { iso: "2027-01-08", label: "T6 08/01", learn: "Thi thử 4 câu dài / chuyên sâu", recall: "Ôn lại 9 Điểm Đính chính", out: "Luyện thêm chế độ Cắt khẩn cấp 3:00", qs: [9, 13, 17, 19] },
+      { iso: "2027-01-09", label: "T7 09/01", learn: "Hoàn tất phủ kín 20/20 lượt bấm giờ", recall: "Chấm Rubric toàn bộ 20 câu", out: "20/20 câu đều có kỷ lục ≤5 phút", qs: [3, 8, 15, 20] },
+      { iso: "2027-01-10", label: "CN 10/01", learn: "Vá 4 câu yếu nhất cá nhân", recall: "Lọc thẻ 'Chưa thuộc' & 'Luyện lại'", out: "Xóa sạch điểm mù nhận thức", qs: [3, 15, 19, 20] },
+      { iso: "2027-01-11", label: "T2 11/01", learn: "Speed Recall 20 câu (Chế độ 2)", recall: "Quét Từ khóa vàng 2 phút/câu", out: "Phản xạ bật khung <10 giây", qs: [1, 6, 11, 19] },
+      { iso: "2027-01-12", label: "T3 12/01", learn: "Ôn nhẹ (Taper Day)", recall: "Quiz 16 câu + 9 Đính chính • Dừng 21h", out: "Ngủ sớm đủ 7,5–8 tiếng!", qs: [3, 8, 15, 20] },
+      { iso: "2027-01-13", label: "T4 13/01", learn: "★ NGÀY THI VẤN ĐÁP CHÍNH THỨC", recall: "Bình tĩnh • Giao tiếp mắt • Chuẩn 5 phút", out: "Chinh phục điểm 9–10 HIS 2061!", qs: [1, 20] }
+    ];
+
+    const CLUSTERS = [
+      { name: "Cụm I: Khởi nguyên & Việt–Hán", qs: [1, 2, 3, 4], color: "var(--chart-1)" },
+      { name: "Cụm II: Thể chế & VH TK X–XIV", qs: [5, 6, 7, 9], color: "var(--chart-2)" },
+      { name: "Cụm III: Lê Sơ & Phân liệt", qs: [10, 11, 8, 12], color: "var(--chart-3)" },
+      { name: "Cụm IV: Đàng Trong, Mạc & Tây Sơn", qs: [13, 14, 15, 16], color: "var(--chart-4)" },
+      { name: "Cụm V: Triều Nguyễn & UNESCO", qs: [17, 18, 19, 20], color: "var(--chart-5)" }
+    ];
+
+    // ==================== STATE & STORAGE ====================
+    const STORE_KEY = "his2061_oral5m_v1";
+    let state = {
+      status: {},      // { 1: 'new'|'learning'|'mastered' }
+      bestSec: {},     // { 1: 285 }
+      rubric: {},      // { 1: 9.5 }
+      fuState: {}      // { "1_0": 'ok'|'weak' }
+    };
+    try {
+      const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+      if (saved) state = Object.assign(state, saved);
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+      updateMasteryHeader();
+    }
+
+    let currentTab = "studio";
+    let currentQNum = 1;
+    let listFilter = "all";
+    let searchQuery = "";
+    let recallMode = "full"; // 'full' | 'cloze' | 'blind'
+
+    // Timer state
+    let timerRunning = false;
+    let timerSeconds = 0;
+    let timerTarget = 300;
+    let timerInterval = null;
+
+    // Follow-up Deck state
+    let fuDeck = [];
+    let fuIndex = 0;
+    let fuSec = 30;
+    let fuInterval = null;
+
+    // Quiz state
+    let quizIdx = 0;
+    let quizCorrect = 0;
+    let quizAnswered = 0;
+    let quizLocked = false;
+
+    // ==================== HELPERS ====================
+    function countWords(q) {
+      const txt = q.segments.map(s => s.text).join(" ").replace(/\*\*|\*|\||`/g, "");
+      return txt.trim().split(/\s+/).filter(Boolean).length;
+    }
+    function fmtTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+    function parseTimeRange(rangeStr) {
+      const m = rangeStr.match(/(\d+):(\d+)\s*[–-]\s*(\d+):(\d+)/);
+      if (!m) return [0, 300];
+      return [parseInt(m[1])*60 + parseInt(m[2]), parseInt(m[3])*60 + parseInt(m[4])];
+    }
+    function escapeHtml(s) {
+      return (s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+    }
+
+    // Render inline bold/italic/pause with Cloze wrapping on plain fragments
+    function renderRichScript(text) {
+      let html = "";
+      let i = 0;
+      let bold = false, italic = false;
+      let buf = "";
+      function flush() {
+        if (!buf) return;
+        const esc = escapeHtml(buf);
+        if (bold && italic) html += `<span class="kw-highlight italic">${esc}</span>`;
+        else if (bold)      html += `<span class="kw-highlight">${esc}</span>`;
+        else if (italic)    html += `<em class="prose-frag">${esc}</em>`;
+        else                html += `<span class="prose-frag">${esc}</span>`;
+        buf = "";
+      }
+      while (i < text.length) {
+        if (text.slice(i, i+3) === "***") { flush(); bold = !bold; italic = !italic; i += 3; }
+        else if (text.slice(i, i+2) === "**") { flush(); bold = !bold; i += 2; }
+        else if (text[i] === "*") { flush(); italic = !italic; i += 1; }
+        else if (text[i] === "|") { flush(); html += `<span class="pause-pipe" title="Dừng 1 giây lấy hơi &amp; nhìn mắt hội đồng">|</span>`; i += 1; }
+        else { buf += text[i]; i += 1; }
+      }
+      flush();
+      return html;
+    }
+
+    function tierMeta(tier) {
+      if (tier === "nhomA") return { label: "Nhóm A • Mới", style: "background: color-mix(in srgb, var(--error) 15%, transparent); color: var(--error);" };
+      if (tier === "nhomB") return { label: "Nhóm B • Sâu", style: "background: color-mix(in srgb, var(--warning) 16%, transparent); color: var(--warning);" };
+      return { label: "Nhóm C • Nền tảng", style: "background: color-mix(in srgb, var(--success) 15%, transparent); color: var(--success);" };
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const exam = new Date("2027-01-13T08:00:00+07:00");
+      const diffDays = Math.max(0, Math.ceil((exam - now) / (1000 * 60 * 60 * 24)));
+      document.getElementById("countdown-badge").textContent =
+        diffDays > 0 ? `Còn ${diffDays} ngày đến kỳ thi 13/01/2027` : "🎓 Hôm nay là ngày thi 13/01/2027!";
+    }
+
+    function updateMasteryHeader() {
+      const count = SCRIPTS_DATA.filter(q => state.status[q.num] === "mastered").length;
+      document.getElementById("mastery-counter").textContent = `${count}/20`;
+    }
+
+    // ==================== TAB SWITCHING ====================
+    function switchTab(tab) {
+      currentTab = tab;
+      ["studio", "followups", "quiz", "roadmap"].forEach(t => {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+      });
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.style.background = active ? "var(--primary)" : "var(--content)";
+        btn.style.color = active ? "var(--primary-foreground)" : "var(--foreground)";
+        btn.style.border = active ? "1px solid var(--primary)" : "1px solid var(--border)";
+      });
+      if (tab === "followups") buildFuDeck();
+      if (tab === "quiz") renderQuiz();
+      if (tab === "roadmap") renderRoadmap();
+    }
+
+    // ==================== STUDIO: LIST & QUESTION ====================
+    function renderList() {
+      document.querySelectorAll(".filter-btn").forEach(b => {
+        const active = b.dataset.filter === listFilter;
+        b.style.background = active ? "var(--primary)" : "var(--content)";
+        b.style.color = active ? "var(--primary-foreground)" : "var(--muted-foreground)";
+      });
+
+      const qLower = searchQuery.trim().toLowerCase();
+      const filtered = SCRIPTS_DATA.filter(q => {
+        if (listFilter === "nhomA" && q.tier !== "nhomA") return false;
+        if (listFilter === "nhomB" && q.tier !== "nhomB") return false;
+        if (listFilter === "nhomC" && q.tier !== "nhomC") return false;
+        if (listFilter === "todo" && state.status[q.num] === "mastered") return false;
+        if (qLower) {
+          const hay = (`câu ${q.num} ${q.title} ${q.cluster} ` + q.segments.map(s=>s.text).join(" ")).toLowerCase();
+          if (!hay.includes(qLower)) return false;
+        }
+        return true;
+      });
+
+      const listEl = document.getElementById("question-list");
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="text-xs text-[var(--muted-foreground)] p-3 text-center">Không tìm thấy câu phù hợp.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(q => {
+        const active = q.num === currentQNum;
+        const st = state.status[q.num] || "new";
+        const dot = st === "mastered" ? "🟢" : st === "learning" ? "🟡" : "⚪";
+        const tm = tierMeta(q.tier);
+        const rec = state.bestSec[q.num] ? ` • ${fmtTime(state.bestSec[q.num])}` : "";
+        return `
+          <button data-qnum="${q.num}" class="q-item w-full text-left p-2.5 rounded-lg border transition cursor-pointer ${active ? 'border-[var(--primary)] bg-[var(--content)]' : 'border-[var(--card-border)] hover:bg-[var(--content)]'}">
+            <div class="flex items-center justify-between gap-1 text-xs mb-1">
+              <span class="font-bold">${dot} Câu ${q.num}${rec}</span>
+              <span class="px-1.5 py-0.5 rounded text-xs font-semibold" style="${tm.style}">${tm.label.split('•')[0].trim()}</span>
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] line-clamp-2 leading-snug">${escapeHtml(q.title)}</div>
+          </button>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".q-item").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectQuestion(parseInt(btn.dataset.qnum));
+          // On mobile, jump straight to main view
+          if (window.innerWidth < 1024) {
+            document.getElementById("studio-sidebar").classList.add("hidden");
+            document.getElementById("studio-main").classList.remove("hidden");
+          }
+        });
+      });
+    }
+
+    function selectQuestion(num) {
+      currentQNum = num;
+      resetTimer();
+      renderList();
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = SCRIPTS_DATA.find(x => x.num === currentQNum) || SCRIPTS_DATA[0];
+      const tm = tierMeta(q.tier);
+      const words = countWords(q);
+      const estSec = Math.round((words / 155) * 60);
+
+      const tBadge = document.getElementById("q-tier-badge");
+      tBadge.textContent = tm.label;
+      tBadge.setAttribute("style", tm.style);
+      document.getElementById("q-cluster-badge").textContent = q.cluster;
+      document.getElementById("q-length-badge").textContent = `${words} tiếng (~${fmtTime(estSec)})`;
+      document.getElementById("q-title").textContent = `Câu ${q.num}. ${q.title}`;
+      document.getElementById("footer-q-pos").textContent = `Câu ${q.num} / 20`;
+      document.getElementById("mob-q-indicator").textContent = `Câu ${q.num}/20`;
+      document.getElementById("status-select").value = state.status[q.num] || "new";
+
+      const best = state.bestSec[q.num];
+      const rb = state.rubric[q.num];
+      document.getElementById("timer-best-record").textContent =
+        (best ? `Kỷ lục: ${fmtTime(best)} ${best <= 310 ? '(✓ Đạt 5p)' : '(⚠ Quá 5p)'}` : "Chưa lưu lượt nói") +
+        (rb !== undefined ? ` • Rubric: ${rb.toFixed(1)}/10đ` : "");
+
+      // Recall mode buttons style
+      document.querySelectorAll(".recall-btn").forEach(b => {
+        const active = b.dataset.recall === recallMode;
+        b.style.background = active ? "var(--primary)" : "var(--content)";
+        b.style.color = active ? "var(--primary-foreground)" : "var(--foreground)";
+        b.style.border = active ? "1px solid var(--primary)" : "1px solid var(--border)";
+      });
+
+      const hintBanner = document.getElementById("recall-hint-banner");
+      if (recallMode === "cloze") {
+        hintBanner.classList.remove("hidden");
+        hintBanner.textContent = "🧠 Chế độ Active Recall: Văn nối đang được che mờ, chỉ giữ sáng Từ khóa vàng. Bấm vào bất kỳ đoạn nào để hé xem/ẩn lại kiểm tra!";
+      } else if (recallMode === "blind") {
+        hintBanner.classList.remove("hidden");
+        hintBanner.textContent = "🎤 Chế độ Phòng thi thật: Toàn bộ kịch bản đã ẩn. Hãy bấm 'Bắt đầu nói' và tự trình bày theo các chặng thời gian, rồi bấm từng đoạn để đối chiếu!";
+      } else {
+        hintBanner.classList.add("hidden");
+      }
+
+      // Render segments
+      const segsEl = document.getElementById("segments-container");
+      segsEl.innerHTML = q.segments.map((seg, idx) => {
+        const range = parseTimeRange(seg.time);
+        const isFirst = idx === 0;
+        const isLast = idx === q.segments.length - 1;
+        const accent = isFirst ? "var(--primary)" : isLast ? "var(--success)" : "var(--error)";
+        const richHtml = renderRichScript(seg.text);
+
+        if (recallMode === "blind") {
+          return `
+            <div class="seg-card rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-2 transition" data-start="${range[0]}" data-end="${range[1]}">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="text-xs font-bold" style="color:${accent}">[${seg.time}] ${escapeHtml(seg.label)}</div>
+                <button class="blind-toggle px-2 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] text-xs font-medium cursor-pointer">👁️ Hé đối chiếu</button>
+              </div>
+              <div class="blind-body hidden script-body text-sm pt-1 border-t border-[var(--card-border)]">${richHtml}</div>
+            </div>
+          `;
+        }
+
+        const extraCls = recallMode === "cloze" ? "cloze-dim cursor-pointer" : "";
+        return `
+          <div class="seg-card rounded-xl border border-[var(--border)] bg-[var(--content)] p-3.5 space-y-1.5 transition ${extraCls}" data-start="${range[0]}" data-end="${range[1]}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="text-xs font-bold" style="color:${accent}">[${seg.time}] ${escapeHtml(seg.label)}</div>
+              ${recallMode === "cloze" ? '<span class="text-xs text-[var(--muted-foreground)]">Bấm để hé xem</span>' : ''}
+            </div>
+            <div class="script-body text-sm">${richHtml}</div>
+          </div>
+        `;
+      }).join("");
+
+      if (recallMode === "cloze") {
+        segsEl.querySelectorAll(".cloze-dim").forEach(card => {
+          card.addEventListener("click", () => card.classList.toggle("revealed"));
+        });
+      } else if (recallMode === "blind") {
+        segsEl.querySelectorAll(".blind-toggle").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const body = btn.closest(".seg-card").querySelector(".blind-body");
+            const hidden = body.classList.toggle("hidden");
+            btn.textContent = hidden ? "👁️ Hé đối chiếu" : "Ẩn lại";
+          });
+        });
+      }
+
+      // Errata box
+      const errBox = document.getElementById("errata-box");
+      if (q.errata) {
+        errBox.classList.remove("hidden");
+        document.getElementById("errata-text").textContent = q.errata;
+      } else {
+        errBox.classList.add("hidden");
+      }
+
+      // Inline follow-ups (click to expand answer)
+      const fuEl = document.getElementById("inline-followups");
+      fuEl.innerHTML = q.followUps.map((fu, idx) => `
+        <details class="rounded-lg bg-[var(--content)] border border-[var(--border)] p-3">
+          <summary class="text-xs sm:text-sm font-semibold cursor-pointer">
+            <span class="text-[var(--error)] font-bold">Hỏi phụ ${idx+1}:</span> ${escapeHtml(fu.q)}
+          </summary>
+          <p class="mt-2 pt-2 border-t border-[var(--card-border)] text-xs sm:text-sm leading-relaxed">
+            <span class="font-bold text-[var(--success)]">Đáp mẫu (25s):</span> ${escapeHtml(fu.a)}
+          </p>
+        </details>
+      `).join("");
+
+      // Reset rubric checkboxes
+      document.querySelectorAll(".rubric-chk").forEach(c => c.checked = false);
+      updateRubricPreview();
+      highlightActiveSegment();
+    }
+
+    // ==================== 5-MINUTE SMART TIMER ====================
+    function updateTimerUI() {
+      const disp = document.getElementById("timer-display");
+      const phaseEl = document.getElementById("timer-phase-label");
+      const bar = document.getElementById("timer-progress-bar");
+      disp.textContent = fmtTime(timerSeconds);
+
+      const pct = Math.min(100, (timerSeconds / timerTarget) * 100);
+      bar.style.width = pct + "%";
+
+      if (timerSeconds === 0 && !timerRunning) {
+        phaseEl.textContent = `Sẵn sàng bấm giờ ${fmtTime(timerTarget)}`;
+        phaseEl.style.color = "var(--primary)";
+        bar.style.background = "var(--primary)";
+        disp.style.color = "var(--foreground)";
+      } else if (timerSeconds > timerTarget) {
+        phaseEl.textContent = `⚠ Quá mốc ${fmtTime(timerTarget)} — Cần nén gọn kết bài ngay!`;
+        phaseEl.style.color = "var(--error)";
+        bar.style.background = "var(--error)";
+        disp.style.color = "var(--error)";
+      } else if (timerSeconds >= timerTarget - 25) {
+        phaseEl.textContent = "⏳ Còn dưới 25 giây — Chốt học thuật & nhường lời!";
+        phaseEl.style.color = "var(--warning)";
+        bar.style.background = "var(--warning)";
+        disp.style.color = "var(--warning)";
+      } else if (timerSeconds < 30) {
+        phaseEl.textContent = "🎯 Chặng Mở đầu & Báo lộ trình (0:00 – 0:30)";
+        phaseEl.style.color = "var(--primary)";
+        bar.style.background = "var(--primary)";
+        disp.style.color = "var(--foreground)";
+      } else if (timerSeconds < timerTarget - 45) {
+        phaseEl.textContent = "🔥 Chặng Khung xương & Dẫn chứng vàng";
+        phaseEl.style.color = "var(--chart-2)";
+        bar.style.background = "var(--chart-2)";
+        disp.style.color = "var(--foreground)";
+      } else {
+        phaseEl.textContent = "✅ Chặng Chốt đánh giá học thuật hai mặt";
+        phaseEl.style.color = "var(--success)";
+        bar.style.background = "var(--success)";
+        disp.style.color = "var(--success)";
+      }
+      highlightActiveSegment();
+    }
+
+    function highlightActiveSegment() {
+      const cards = document.querySelectorAll("#segments-container .seg-card");
+      cards.forEach(c => c.classList.remove("seg-active"));
+      if (!timerRunning && timerSeconds === 0) return;
+      const scale = timerTarget / 300;
+      cards.forEach(c => {
+        const st = parseInt(c.dataset.start) * scale;
+        const en = parseInt(c.dataset.end) * scale;
+        if (timerSeconds >= st && timerSeconds < en) c.classList.add("seg-active");
+      });
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("btn-timer-toggle");
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btn.textContent = "▶ Tiếp tục";
+      } else {
+        timerRunning = true;
+        btn.textContent = "⏸ Tạm dừng";
+        timerInterval = setInterval(() => {
+          timerSeconds++;
+          updateTimerUI();
+        }, 1000);
+      }
+      updateTimerUI();
+    }
+
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = 0;
+      document.getElementById("btn-timer-toggle").textContent = "▶ Bắt đầu nói";
+      updateTimerUI();
+    }
+
+    function saveSpeakingRecord() {
+      if (timerSeconds < 5) {
+        document.getElementById("timer-phase-label").textContent = "Hãy bấm giờ nói ít nhất vài giây trước khi lưu!";
+        return;
+      }
+      if (timerRunning) toggleTimer();
+      state.bestSec[currentQNum] = timerSeconds;
+      if (timerSeconds <= 310 && state.status[currentQNum] !== "mastered") {
+        state.status[currentQNum] = "learning";
+      }
+      saveState();
+      renderList();
+      renderQuestion();
+    }
+
+    function updateRubricPreview() {
+      let sum = 0;
+      document.querySelectorAll(".rubric-chk:checked").forEach(c => sum += parseFloat(c.dataset.pts));
+      document.getElementById("rubric-score-badge").textContent = `${sum.toFixed(1)} / 10,0đ`;
+      const v = document.getElementById("rubric-verdict");
+      if (sum >= 9) { v.textContent = "🌟 Xuất sắc — Sẵn sàng vào phòng thi!"; v.style.color = "var(--success)"; }
+      else if (sum >= 7.5) { v.textContent = "👍 Khá giỏi — Luyện thêm 1 lượt nữa là chạm 9–10!"; v.style.color = "var(--primary)"; }
+      else if (sum > 0) { v.textContent = "📌 Cần củng cố thêm dẫn chứng / tốc độ 5 phút"; v.style.color = "var(--warning)"; }
+      else { v.textContent = "Tích các tiêu chí bạn vừa đạt được"; v.style.color = "var(--muted-foreground)"; }
+      return sum;
+    }
+
+    // ==================== TAB 2: 40 FOLLOW-UP FLASHCARDS ====================
+    function buildFuDeck(shuffle = false) {
+      const mode = document.getElementById("fu-filter").value;
+      const items = [];
+      SCRIPTS_DATA.forEach(q => {
+        if (mode === "nhomA" && q.tier !== "nhomA") return;
+        if (mode === "nhomB" && q.tier !== "nhomB") return;
+        if (mode === "current" && q.num !== currentQNum) return;
+        q.followUps.forEach((fu, i) => {
+          const key = `${q.num}_${i}`;
+          if (mode === "weak" && state.fuState[key] !== "weak") return;
+          items.push({ key, qNum: q.num, qTitle: q.title, tier: q.tier, idx: i+1, q: fu.q, a: fu.a });
+        });
+      });
+      if (shuffle) {
+        for (let i = items.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [items[i], items[j]] = [items[j], items[i]];
+        }
+      }
+      fuDeck = items;
+      fuIndex = 0;
+      renderFuCard();
+    }
+
+    function stopFuTimer() {
+      clearInterval(fuInterval);
+      fuInterval = null;
+      fuSec = 30;
+      const cd = document.getElementById("fu-countdown");
+      cd.textContent = "30s";
+      cd.style.color = "var(--foreground)";
+      document.getElementById("btn-fu-timer").textContent = "▶ Bấm 30s";
+    }
+
+    function renderFuCard() {
+      stopFuTimer();
+      const wrap = document.getElementById("fu-answer-wrap");
+      wrap.classList.add("hidden");
+      if (!fuDeck.length) {
+        document.getElementById("fu-meta").textContent = "0 thẻ";
+        document.getElementById("fu-question").textContent = "Không có thẻ nào trong bộ lọc này (tuyệt vời nếu bạn đang lọc 'Cần luyện lại'!).";
+        document.getElementById("fu-answer").textContent = "";
+        return;
+      }
+      const item = fuDeck[fuIndex];
+      const st = state.fuState[item.key];
+      const badge = st === "ok" ? " • ✓ Đã mượt" : st === "weak" ? " • ↻ Cần luyện" : "";
+      document.getElementById("fu-meta").textContent = `Thẻ ${fuIndex+1}/${fuDeck.length} — Câu ${item.qNum} (Hỏi phụ ${item.idx})${badge}`;
+      document.getElementById("fu-question").textContent = item.q;
+      document.getElementById("fu-answer").textContent = item.a;
+      const okCount = Object.values(state.fuState).filter(v => v === "ok").length;
+      document.getElementById("fu-mastered-stat").textContent = `Đã phản xạ mượt: ${okCount}/40 thẻ`;
+    }
+
+    // ==================== TAB 3: QUIZ & 9 ERRATA ====================
+    function renderErrataList() {
+      document.getElementById("errata-list-view").innerHTML = ERRATA_9.map(e => `
+        <div class="p-2.5 rounded-lg bg-[var(--content)] border border-[var(--card-border)] space-y-0.5">
+          <div class="font-bold text-[var(--primary)]">${e.tag} — ${escapeHtml(e.title)}</div>
+          <div class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(e.detail)}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderQuiz() {
+      const area = document.getElementById("quiz-area");
+      document.getElementById("quiz-score").textContent = `Điểm: ${quizCorrect}/${quizAnswered}`;
+      if (quizIdx >= QUIZ_QUESTIONS.length) {
+        const pct = Math.round((quizCorrect / QUIZ_QUESTIONS.length) * 100);
+        area.innerHTML = `
+          <div class="rounded-xl bg-[var(--content)] border border-[var(--border)] p-5 text-center space-y-2">
+            <div class="text-2xl font-bold text-[var(--primary)]">${quizCorrect} / ${QUIZ_QUESTIONS.length} (${pct}%)</div>
+            <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+              ${pct >= 85 ? "Tuyệt vời! Bạn đã khóa chặt toàn bộ niên biểu vàng & 9 điểm đính chính sử liệu." : "Hãy xem lại các câu sai ở bảng 9 Đính chính bên cạnh rồi chơi lại thêm 1 vòng nhé!"}
+            </p>
+            <button id="btn-quiz-again" class="mt-2 px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">Chơi lại vòng mới</button>
+          </div>
+        `;
+        document.getElementById("btn-quiz-again").addEventListener("click", restartQuiz);
+        return;
+      }
+
+      const item = QUIZ_QUESTIONS[quizIdx];
+      quizLocked = false;
+      area.innerHTML = `
+        <div class="text-xs font-bold text-[var(--primary)]">Câu ${quizIdx+1} / ${QUIZ_QUESTIONS.length}</div>
+        <div class="text-sm sm:text-base font-bold leading-relaxed">${escapeHtml(item.q)}</div>
+        <div class="space-y-2">
+          ${item.opts.map((opt, idx) => `
+            <button data-opt="${idx}" class="quiz-opt w-full text-left px-3.5 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--content)] hover:border-[var(--primary)] text-xs sm:text-sm transition cursor-pointer">
+              <span class="font-bold mr-1.5">${String.fromCharCode(65+idx)}.</span>${escapeHtml(opt)}
+            </button>
+          `).join("")}
+        </div>
+        <div id="quiz-feedback" class="hidden rounded-lg p-3 text-xs sm:text-sm leading-relaxed"></div>
+        <div class="flex justify-end">
+          <button id="btn-quiz-next" class="hidden px-4 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-bold cursor-pointer">Câu tiếp →</button>
+        </div>
+      `;
+
+      area.querySelectorAll(".quiz-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (quizLocked) return;
+          quizLocked = true;
+          quizAnswered++;
+          const chosen = parseInt(btn.dataset.opt);
+          const right = chosen === item.ans;
+          if (right) quizCorrect++;
+          document.getElementById("quiz-score").textContent = `Điểm: ${quizCorrect}/${quizAnswered}`;
+
+          area.querySelectorAll(".quiz-opt").forEach((b, idx) => {
+            if (idx === item.ans) {
+              b.style.borderColor = "var(--success)";
+              b.style.background = "color-mix(in srgb, var(--success) 15%, transparent)";
+            } else if (idx === chosen && !right) {
+              b.style.borderColor = "var(--error)";
+              b.style.background = "color-mix(in srgb, var(--error) 15%, transparent)";
+            }
+          });
+          const fb = document.getElementById("quiz-feedback");
+          fb.classList.remove("hidden");
+          fb.style.background = right ? "color-mix(in srgb, var(--success) 12%, transparent)" : "color-mix(in srgb, var(--error) 12%, transparent)";
+          fb.innerHTML = `<span class="font-bold">${right ? "✅ Chính xác!" : "❌ Chưa chính xác."}</span> ${escapeHtml(item.exp)}`;
+          document.getElementById("btn-quiz-next").classList.remove("hidden");
+        });
+      });
+
+      document.getElementById("btn-quiz-next").addEventListener("click", () => {
+        quizIdx++;
+        renderQuiz();
+      });
+    }
+
+    function restartQuiz() {
+      quizIdx = 0; quizCorrect = 0; quizAnswered = 0; quizLocked = false;
+      renderQuiz();
+    }
+
+    // ==================== TAB 4: ROADMAP & ANALYTICS ====================
+    function localIsoDate() {
+      const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+    }
+
+    function renderRoadmap() {
+      const todayIso = localIsoDate();
+      const todayRow = ROADMAP_28.find(r => r.iso === todayIso) || ROADMAP_28[2];
+
+      document.getElementById("today-date-pill").textContent = todayRow.label;
+      document.getElementById("today-plan-title").textContent = `${todayRow.learn}  •  ${todayRow.recall}`;
+      document.getElementById("today-plan-desc").textContent = `Đầu ra bắt buộc hôm nay: ${todayRow.out} (Mỗi câu bấm giờ chuẩn 4'45"–5'00" + lật 2 câu hỏi phụ).`;
+      document.getElementById("today-quick-buttons").innerHTML = todayRow.qs.map(n => `
+        <button data-jump="${n}" class="jump-q-btn px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold cursor-pointer">
+          🎤 Luyện ngay Câu ${n}
+        </button>
+      `).join("");
+
+      document.querySelectorAll(".jump-q-btn").forEach(b => {
+        b.addEventListener("click", () => {
+          selectQuestion(parseInt(b.dataset.jump));
+          switchTab("studio");
+        });
+      });
+
+      // Cluster cards
+      document.getElementById("cluster-progress-grid").innerHTML = CLUSTERS.map(cl => {
+        const done = cl.qs.filter(n => state.status[n] === "mastered").length;
+        const pct = Math.round((done / cl.qs.length) * 100);
+        return `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+            <div class="text-xs font-bold leading-snug">${cl.name}</div>
+            <div class="w-full h-2 rounded-full bg-[var(--content)] overflow-hidden">
+              <div class="h-full rounded-full" style="width:${pct}%; background:${cl.color};"></div>
+            </div>
+            <div class="flex justify-between text-xs text-[var(--muted-foreground)] font-mono">
+              <span>Câu ${cl.qs.join(", ")}</span>
+              <span class="font-bold text-[var(--foreground)]">${done}/${cl.qs.length}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Schedule table
+      document.getElementById("roadmap-tbody").innerHTML = ROADMAP_28.map(r => {
+        const isToday = r.iso === todayIso;
+        return `
+          <tr style="${isToday ? 'background: color-mix(in srgb, var(--primary) 12%, transparent);' : ''}">
+            <td class="py-2 px-2 font-mono font-bold whitespace-nowrap">${isToday ? '👉 ' : ''}${r.label}</td>
+            <td class="py-2 px-2 font-semibold">${escapeHtml(r.learn)}</td>
+            <td class="py-2 px-2 text-[var(--muted-foreground)]">${escapeHtml(r.recall)}</td>
+            <td class="py-2 px-2 text-[var(--muted-foreground)]">${escapeHtml(r.out)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // ==================== EVENT WIRING ====================
+    document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.querySelectorAll(".filter-btn").forEach(b => b.addEventListener("click", () => { listFilter = b.dataset.filter; renderList(); }));
+    document.getElementById("search-input").addEventListener("input", e => { searchQuery = e.target.value; renderList(); });
+
+    document.querySelectorAll(".recall-btn").forEach(b => b.addEventListener("click", () => { recallMode = b.dataset.recall; renderQuestion(); }));
+    document.getElementById("status-select").addEventListener("change", e => {
+      state.status[currentQNum] = e.target.value;
+      saveState();
+      renderList();
+    });
+
+    document.getElementById("btn-timer-toggle").addEventListener("click", toggleTimer);
+    document.getElementById("btn-timer-reset").addEventListener("click", resetTimer);
+    document.getElementById("btn-timer-save").addEventListener("click", saveSpeakingRecord);
+    document.getElementById("timer-target-select").addEventListener("change", e => {
+      timerTarget = parseInt(e.target.value);
+      updateTimerUI();
+    });
+
+    document.querySelectorAll(".rubric-chk").forEach(c => c.addEventListener("change", updateRubricPreview));
+    document.getElementById("btn-save-rubric").addEventListener("click", () => {
+      const score = updateRubricPreview();
+      state.rubric[currentQNum] = score;
+      if (score >= 8.5) state.status[currentQNum] = "mastered";
+      saveState();
+      renderList();
+      renderQuestion();
+    });
+
+    function goPrev() { selectQuestion(currentQNum > 1 ? currentQNum - 1 : 20); }
+    function goNext() { selectQuestion(currentQNum < 20 ? currentQNum + 1 : 1); }
+    document.getElementById("btn-prev-q").addEventListener("click", goPrev);
+    document.getElementById("btn-next-q").addEventListener("click", goNext);
+    document.getElementById("btn-prev-mob").addEventListener("click", goPrev);
+    document.getElementById("btn-next-mob").addEventListener("click", goNext);
+
+    document.getElementById("btn-show-list-mobile").addEventListener("click", () => {
+      document.getElementById("studio-sidebar").classList.remove("hidden");
+      document.getElementById("studio-main").classList.add("hidden");
+    });
+    document.getElementById("btn-hide-list-mobile").addEventListener("click", () => {
+      document.getElementById("studio-sidebar").classList.add("hidden");
+      document.getElementById("studio-main").classList.remove("hidden");
+    });
+
+    // Random Exam Draw (prioritizes unmastered questions)
+    document.getElementById("btn-random-top").addEventListener("click", () => {
+      const pool = SCRIPTS_DATA.filter(q => state.status[q.num] !== "mastered");
+      const pickFrom = pool.length ? pool : SCRIPTS_DATA;
+      const chosen = pickFrom[Math.floor(Math.random() * pickFrom.length)];
+      recallMode = "blind";
+      selectQuestion(chosen.num);
+      switchTab("studio");
+      if (window.innerWidth < 1024) {
+        document.getElementById("studio-sidebar").classList.add("hidden");
+        document.getElementById("studio-main").classList.remove("hidden");
+      }
+    });
+
+    document.getElementById("btn-jump-q-fu").addEventListener("click", () => {
+      document.getElementById("fu-filter").value = "current";
+      switchTab("followups");
+    });
+
+    // Follow-up Deck events
+    document.getElementById("fu-filter").addEventListener("change", () => buildFuDeck(false));
+    document.getElementById("btn-fu-shuffle").addEventListener("click", () => buildFuDeck(true));
+    document.getElementById("btn-fu-reveal").addEventListener("click", () => {
+      document.getElementById("fu-answer-wrap").classList.toggle("hidden");
+    });
+    document.getElementById("btn-fu-prev").addEventListener("click", () => {
+      if (!fuDeck.length) return;
+      fuIndex = (fuIndex - 1 + fuDeck.length) % fuDeck.length;
+      renderFuCard();
+    });
+    document.getElementById("btn-fu-next").addEventListener("click", () => {
+      if (!fuDeck.length) return;
+      fuIndex = (fuIndex + 1) % fuDeck.length;
+      renderFuCard();
+    });
+    document.getElementById("btn-fu-ok").addEventListener("click", () => {
+      if (!fuDeck.length) return;
+      state.fuState[fuDeck[fuIndex].key] = "ok";
+      saveState();
+      fuIndex = (fuIndex + 1) % fuDeck.length;
+      renderFuCard();
+    });
+    document.getElementById("btn-fu-weak").addEventListener("click", () => {
+      if (!fuDeck.length) return;
+      state.fuState[fuDeck[fuIndex].key] = "weak";
+      saveState();
+      fuIndex = (fuIndex + 1) % fuDeck.length;
+      renderFuCard();
+    });
+    document.getElementById("btn-fu-timer").addEventListener("click", () => {
+      if (fuInterval) { stopFuTimer(); return; }
+      fuSec = 30;
+      const cd = document.getElementById("fu-countdown");
+      document.getElementById("btn-fu-timer").textContent = "⏹ Dừng";
+      fuInterval = setInterval(() => {
+        fuSec--;
+        cd.textContent = fuSec + "s";
+        if (fuSec <= 5) cd.style.color = "var(--error)";
+        else if (fuSec <= 10) cd.style.color = "var(--warning)";
+        if (fuSec <= 0) {
+          clearInterval(fuInterval);
+          fuInterval = null;
+          cd.textContent = "Hết 30s!";
+          document.getElementById("btn-fu-timer").textContent = "↻ Bấm lại";
+        }
+      }, 1000);
+    });
+
+    document.getElementById("btn-quiz-restart").addEventListener("click", restartQuiz);
+    document.getElementById("btn-reset-progress").addEventListener("click", () => {
+      state = { status: {}, bestSec: {}, rubric: {}, fuState: {} };
+      saveState();
+      renderList();
+      renderQuestion();
+      renderRoadmap();
+    });
+
+    // Responsive initial state on narrow viewports: show detail first so script is immediately usable
+    if (window.innerWidth < 1024) {
+      document.getElementById("studio-sidebar").classList.add("hidden");
+    }
+
+    // ==================== INIT ====================
+    updateCountdown();
+    updateMasteryHeader();
+    renderErrataList();
+    // Auto-select today's scheduled question (18/12 -> Câu 5) or Câu 1
+    const todayIsoInit = localIsoDate();
+    const todayRec = ROADMAP_28.find(r => r.iso === todayIsoInit);
+    currentQNum = (todayRec && todayRec.qs.length) ? todayRec.qs[0] : 1;
+    switchTab("studio");
+    selectQuestion(currentQNum);
+  </script>
+<footer class="max-w-7xl mx-auto px-3 sm:px-5 py-4 mt-4 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] flex flex-wrap justify-between gap-2"><span>© Tác giả: <strong class="text-[var(--foreground)]">Phượng Tiến Quang</strong> • HIS 2061 Exam Hub</span><a href="./index.html" class="text-[var(--primary)] font-semibold no-underline">← Quay lại Trang chủ Hub</a></footer>
+  <script>
+    (function () {
+      var btn = document.getElementById('hub-theme-toggle');
+      if (!btn) return;
+      function sync() { btn.textContent = document.documentElement.classList.contains('dark') ? '☀️' : '🌙'; }
+      sync();
+      btn.addEventListener('click', function () {
+        var isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('his2061_hub_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        sync();
+      });
+    })();
+  </script>
+</body>
+</html>
